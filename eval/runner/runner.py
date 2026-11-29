@@ -165,11 +165,17 @@ def check_split(paths: list[Path], *, allow_test: bool = False) -> str:
     if split == "test":
         if not allow_test:
             raise RunnerError("test 시나리오는 최종 실행에서만 돌린다 (4단계 4-2). 최종 실행이면 --allow-test를 준다")
-        from eval.lock import lock_errors
+        from eval.lock import TEST_DIR, lock_errors, read_lock
 
         locked = lock_errors()
         if locked:
             raise RunnerError(f"test 세트가 잠금과 다르다: {locked[:3]}")
+        # 잠근 폴더의 파일만 돌린다. 다른 자리에 둔 split: test 복사본은 잠금과 견줄 수 없고, 돌려도 채점기가 거부해
+        # 비용만 쓴다 (PR #45 리뷰). 잠근 파일 가운데 일부만 고르는 것은 된다
+        files = (read_lock() or {}).get("files") or {}
+        outside = sorted(str(p) for p in paths if p.resolve().parent != TEST_DIR.resolve() or p.name not in files)
+        if outside:
+            raise RunnerError(f"잠근 test 세트의 파일이 아니다: {outside[:3]}")
     return split
 
 

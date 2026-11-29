@@ -536,6 +536,13 @@ def test_test_split_is_refused_before_any_call(tmp_path):
     # 잠근 test 세트 그대로면 최종 실행 옵션으로 돌릴 수 있다
     real = sorted((Path(__file__).resolve().parents[1] / "eval" / "scenarios" / "test").glob("*.yaml"))[:2]
     assert check_split(real, allow_test=True) == "test"
+    # 다른 자리에 둔 test 복사본은 내용이 같아도 돌리지 않는다. 잠근 폴더의 파일만 받는다 (PR #45 리뷰)
+    copy = tmp_path / real[0].name
+    copy.write_bytes(real[0].read_bytes())
+    with pytest.raises(RunnerError, match="잠근 test 세트의 파일이 아니다"):
+        check_split([copy], allow_test=True)
+    with pytest.raises(RunnerError, match="잠근 test 세트의 파일이 아니다"):
+        check_split([path], allow_test=True)
 
 
 def test_string_list_items_are_type_checked(db, seed):
