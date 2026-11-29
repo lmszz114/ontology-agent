@@ -46,6 +46,24 @@ def test_only_extracted_facts_replace_k_relations():
     assert dep["source"] == "extracted" and dep["source_doc_ids"] == ["PM-01"]
 
 
+def test_expect_comes_from_a_candidate_that_agrees_with_the_voted_required_value():
+    """확정 조건 설명은 다수결로 고른 required 값과 같은 값으로 말한 후보에서 가져온다 (cext-v2, 4단계 2-2).
+    v1은 값과 상관없이 먼저 나온 후보의 문장을 써서 required와 설명이 어긋날 수 있었다."""
+    batch = [cand("CHECKED_BY", "C02", "E02", {"required": False, "expect": "참고로만 본다"}, doc="PM-01"),
+             cand("CHECKED_BY", "C02", "E02", {"required": True, "expect": "지급 기록이 없다"}, doc="PM-02"),
+             cand("CHECKED_BY", "C02", "E02", {"required": True, "expect": "기록 없음"}, doc="PM-03")]
+    g, stats = cext.build_cext_graph(SEED, batch)
+    assert rels(g, "CHECKED_BY") == [("C02", "E02", {"required": True, "expect": "지급 기록이 없다"})]
+    assert stats["voted_slots"] == 1
+    # 고른 값으로 말한 후보에 설명이 없으면 다른 값의 설명을 빌려 쓰지 않는다
+    batch = [cand("CHECKED_BY", "C02", "E02", {"required": False, "expect": "참고로만 본다"}, doc="PM-01"),
+             cand("CHECKED_BY", "C02", "E02", {"required": True}, doc="PM-02"),
+             cand("CHECKED_BY", "C02", "E02", {"required": True}, doc="PM-03")]
+    g, _ = cext.build_cext_graph(SEED, batch)
+    assert rels(g, "CHECKED_BY") == [("C02", "E02", {"required": True})]
+    assert cext.BUILDER_VERSION == "cext-v2"
+
+
 def test_defaults_and_dropped_candidates():
     batch = [cand("MAY_BE_CAUSED_BY", "S1", "C02"),  # prior 없음 -> 중간
              cand("CHECKED_BY", "C02", "E02", {"expect": "기록 없음"}),  # required 없음 -> 확정 조건

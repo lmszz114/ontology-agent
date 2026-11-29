@@ -518,11 +518,24 @@ def test_later_reports_do_not_count_for_an_earlier_one(db, seed):
 
 
 def test_test_split_is_refused_before_any_call(tmp_path):
-    from eval.runner.runner import RunnerError, check_dev_only
+    """test 시나리오는 최종 실행 옵션 없이는 돌리지 않는다. dev와 test를 한 실행에 섞지도 않는다 (4단계 4-2, M8 준비)."""
+    from eval.runner.runner import RunnerError, check_split
     path = tmp_path / "SC-T.yaml"
     path.write_text("split: test\n", encoding="utf-8")
-    with pytest.raises(RunnerError, match="dev 시나리오만"):
-        check_dev_only([path])
+    with pytest.raises(RunnerError, match="최종 실행에서만"):
+        check_split([path])
+    dev = tmp_path / "SC-D.yaml"
+    dev.write_text("split: dev\n", encoding="utf-8")
+    assert check_split([dev]) == "dev"
+    with pytest.raises(RunnerError, match="섞을 수 없다"):
+        check_split([dev, path], allow_test=True)
+    other = tmp_path / "SC-X.yaml"
+    other.write_text("split: train\n", encoding="utf-8")
+    with pytest.raises(RunnerError, match="dev나 test가 아닌"):
+        check_split([other])
+    # 잠근 test 세트 그대로면 최종 실행 옵션으로 돌릴 수 있다
+    real = sorted((Path(__file__).resolve().parents[1] / "eval" / "scenarios" / "test").glob("*.yaml"))[:2]
+    assert check_split(real, allow_test=True) == "test"
 
 
 def test_string_list_items_are_type_checked(db, seed):

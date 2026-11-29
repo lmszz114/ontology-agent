@@ -148,15 +148,29 @@ def _status_entries(status: str) -> list[list[str]]:
     return entries
 
 
-def check_dev_only(paths: list[Path]) -> None:
-    """dev 시나리오만 받는다. test 세트는 최종 실행(M8)에만 쓴다 (4단계 4-2). 파일을 직접 지정해도 막는다.
+def check_split(paths: list[Path], *, allow_test: bool = False) -> str:
+    """돌릴 시나리오의 세트를 확인하고 그 이름을 돌려준다. 키 확인과 LLM 호출 전에 부른다.
 
-    키 확인과 LLM 호출 전에 부른다.
+    한 번의 실행은 한 세트만 돈다. test 세트는 최종 실행(M8)에만 쓰므로 (4단계 4-2) allow_test 없이는 막는다.
+    파일을 직접 지정해도 같다. test는 잠금(eval/scenarios/test-lock.yaml)과 같아야 돌린다
     """
-    for path in paths:
-        split = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("split")
-        if split != "dev":
-            raise RunnerError(f"{path}: dev 시나리오만 돌릴 수 있다 (split={split})")
+    splits = {path: (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("split") for path in paths}
+    unknown = sorted(f"{p}(split={v})" for p, v in splits.items() if v not in ("dev", "test"))
+    if unknown:
+        raise RunnerError(f"dev나 test가 아닌 시나리오다: {unknown}")
+    found = set(splits.values())
+    if len(found) != 1:
+        raise RunnerError("dev와 test를 한 실행에 섞을 수 없다. 세트마다 따로 돌린다")
+    (split,) = found
+    if split == "test":
+        if not allow_test:
+            raise RunnerError("test 시나리오는 최종 실행에서만 돌린다 (4단계 4-2). 최종 실행이면 --allow-test를 준다")
+        from eval.lock import lock_errors
+
+        locked = lock_errors()
+        if locked:
+            raise RunnerError(f"test 세트가 잠금과 다르다: {locked[:3]}")
+    return split
 
 
 def plan(paths: list[Path], *, out: Path, reps: int, resume: bool, expected: dict) -> list[tuple[int, Path]]:
