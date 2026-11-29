@@ -86,6 +86,15 @@ def test_writes_full_result_on_the_first_ticket_and_a_pointer_on_bundled_ones():
     assert "INC-1" in text_of(writes[1]["comment"]) and "대표 티켓 IVNZ-1" in text_of(writes[1]["comment"])
     unconfirmed = text_of(writes[2]["comment"])
     assert "원인을 확정하지 못했다" in unconfirmed and "사람 확인이 필요한 것" in unconfirmed
+    # 원인을 확정하지 못했으면 남은 가설의 조회 근거를 남긴다 (PR #43 리뷰). 배제한 가설의 근거는 쓰지 않는다
+    open_case = output([0], root_cause=None, hypotheses=[
+        {"cause_id": "C02", "status": "candidate", "findings": [
+            {"check_id": "E02", "result": "inconclusive", "detail": "지급 기록 조회가 늦는다"}]},
+        {"cause_id": "C01", "status": "ruled_out", "findings": [
+            {"check_id": "E01", "result": "rule_out", "detail": "결제 승인은 정상이다"}]}])
+    text = text_of(tickets.diagnosis_comment(open_case, NAMES, []))
+    assert "우편함 지급 누락 (C02) 가설, E02 (불명확): 지급 기록 조회가 늦는다" in text
+    assert "결제 승인은 정상이다" not in text and "배제한 원인: C01" in text
     assert "분류하지 못했다" in text_of(writes[3]["comment"]) and "증상 8개" in text_of(writes[3]["comment"])
     assert writes[0]["comment"]["type"] == "doc" and writes[0]["comment"]["version"] == 1
     # 반려로 뺀 절차는 절차 줄에서 빼고 따로 쓴다
@@ -162,3 +171,14 @@ def test_client_reports_refusals_and_reads_credentials_only_from_env():
     real = JiraClient("https://example.atlassian.net/", env={"JSM_EMAIL": "a@b.c", "JSM_API_TOKEN": "t"})
     assert real.http.auth._auth_header == httpx.BasicAuth("a@b.c", "t")._auth_header
     assert str(real.http.base_url) == "https://example.atlassian.net"
+
+
+def test_batch_is_capped_so_one_run_stays_within_the_tested_input_size():
+    """한 번의 진단에 넣는 티켓 수를 제한한다 (PR #43 리뷰). 넘는 티켓은 남겨 두고 이른 것부터 넣는다."""
+    found = [issue(f"IVNZ-{n}", f"2026-11-29T21:{n:02d}:00.000+0900") for n in range(1, 31)]
+    situation = {"reports": [{}, {}]}
+    assert [i["key"] for i in intake.take_batch(found, situation, 10)] == [f"IVNZ-{n}" for n in range(1, 11)]
+    assert len(intake.take_batch(found, situation, 50)) == intake.MAX_REPORTS - 2  # 가상 제보 2건을 뺀 자리
+    assert len(intake.take_batch(found[:3], situation, 10)) == 3
+    with pytest.raises(JiraError, match="1보다 작다"):
+        intake.take_batch(found, {"reports": [{}] * 20}, 10)

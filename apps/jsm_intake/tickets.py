@@ -93,10 +93,14 @@ def diagnosis_comment(output: dict, names: dict, bundled: list[str]) -> dict:
     else:
         top = [h["cause_id"] for h in output.get("hypotheses") or [] if h.get("status") == "candidate"]
         blocks.append(_paragraph("원인을 확정하지 못했다. 남은 가설: " + (", ".join(_named(names, c) for c in top) or "없음")))
-    findings = [f for h in output.get("hypotheses") or [] if h["cause_id"] == cause for f in h.get("findings") or []]
-    if findings:
-        blocks.append(_bullets([f"{f['check_id']} ({RESULT_WORDS.get(f['result'], f['result'])}): {f['detail']}"
-                                for f in findings]))
+    # 확정했으면 그 원인의 근거를, 확정하지 못했으면 남은 가설마다 조회한 근거를 남긴다. 넘겨받은 사람이 조회 결과를 볼 수 있다
+    shown = [h for h in output.get("hypotheses") or []
+             if (h["cause_id"] == cause if cause else h.get("status") == "candidate") and h.get("findings")]
+    lines = [(f"{_named(names, h['cause_id'])} 가설, " if not cause else "")
+             + f"{f['check_id']} ({RESULT_WORDS.get(f['result'], f['result'])}): {f['detail']}"
+             for h in shown for f in h["findings"]]
+    if lines:
+        blocks.append(_bullets(lines))
     ruled_out = [h["cause_id"] for h in output.get("hypotheses") or [] if h.get("status") == "ruled_out"]
     if ruled_out:
         blocks.append(_paragraph("배제한 원인: " + ", ".join(_named(names, c) for c in ruled_out)))

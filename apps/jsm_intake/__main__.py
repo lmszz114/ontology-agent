@@ -30,6 +30,10 @@ from common.packages import PackageError
 from ontology.db import get_driver
 
 FIELDS = ["summary", "description", "created", "reporter", "labels"]
+# 한 번의 진단에 넣는 제보 수의 한도 (가상 채널 제보 포함). 그래프는 제보마다 접수 단계를 차례로 돌아 실행 단계 한도
+# (run_demo의 recursion_limit 200)에 닿을 수 있고, 제보가 많을수록 LLM 비용도 는다. 평가에서 돌려 본 가장 큰 입력이
+# 제보 20건이다 (dev SC-S3-02). 넘는 티켓은 처리 표시 없이 남겨 다음 실행에서 다시 찾는다 (PR #43 리뷰)
+MAX_REPORTS = 20
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -42,6 +46,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--approve", default="terminal", choices=["terminal", "slack"])
     p.add_argument("--interval", type=int, default=30, help="조회 간격(초)")
     p.add_argument("--max-runs", type=int, default=1, help="진단을 돌릴 횟수. 채우면 끝난다")
+    p.add_argument("--max-tickets", type=int, default=10, help="한 번의 진단에 넣을 티켓 수 (이른 것부터)")
     p.add_argument("--include-existing", action="store_true", help="시작 전에 만든 티켓도 처리한다")
     return p.parse_args(argv)
 
@@ -57,6 +62,15 @@ def new_tickets(client: JiraClient, project: str, *, since: datetime | None, don
     if since is not None:
         found = [i for i in found if tickets.created_at(i["fields"]["created"]) >= since]
     return sorted(found, key=lambda i: tickets.created_at(i["fields"]["created"]))
+
+
+def take_batch(found: list[dict], situation: dict, max_tickets: int) -> list[dict]:
+    """이번 진단에 넣을 티켓. 이른 것부터 한도까지 고른다."""
+    room = MAX_REPORTS - len(situation.get("reports") or [])
+    limit = min(max_tickets, room)
+    if limit < 1:
+        raise JiraError(f"한 번에 넣을 티켓 수가 1보다 작다 (--max-tickets {max_tickets}, 남는 자리 {room})")
+    return found[:limit]
 
 
 def build_scenario(situation: dict, found: list[dict]) -> tuple[dict, int]:
@@ -99,6 +113,10 @@ def main(argv=None) -> int:
             if not found:
                 time.sleep(args.interval)
                 continue
+            batch = take_batch(found, situation, args.max_tickets)
+            if len(batch) < len(found):
+                print(f"\n새 티켓 {len(found)}건 가운데 이른 {len(batch)}건만 이번 진단에 넣는다. 나머지는 남겨 둔다")
+            found = batch
             keys = [i["key"] for i in found]
             print(f"\n새 티켓 {len(found)}건: {', '.join(keys)}. 진단을 시작한다", flush=True)
             done.update(keys)  # 실패해도 같은 티켓으로 다시 돌지 않는다
