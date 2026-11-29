@@ -9,7 +9,7 @@ interrupt) 승인권자의 승인, 반려를 받아 이어간다. 반려되면 �
 승인은 터미널(기본) 또는 슬랙 승인 버튼(--approve slack, apps/slack_app, M7 PR 2)으로 받는다. 둘 다 같은 그래프에
 승인 판단 목록을 넘긴다. 슬랙은 SLACK_BOT_TOKEN, SLACK_APP_TOKEN, SLACK_APPROVAL_CHANNEL 환경 변수가 필요하다.
 JSM 접수(M7 PR 3)도 같은 그래프를 다른 입력으로 쓴다.
-지금은 모의 도구가 시나리오 파일의 environment로 답한다. 데모용 가상 데이터는 M7 PR 3에서 만든다.
+모의 도구는 시나리오 파일의 environment로 답한다. JSM 접수(apps/jsm_intake)는 데모 상황 파일(demo/situations)을 넘긴다.
 LLM을 부르므로 비용이 든다. test 세트는 돌릴 수 없다 (4단계 4-2).
 """
 
@@ -41,7 +41,7 @@ CHECKPOINTS = ROOT / ".cache" / "demo" / "checkpoints.sqlite"
 
 
 def parse_args(argv=None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="진단 에이전트 데모 모드 (터미널 승인)")
+    p = argparse.ArgumentParser(description="진단 에이전트 데모 모드 (승인은 터미널 또는 슬랙)")
     p.add_argument("--scenario", required=True, help="제보와 environment가 있는 dev 시나리오 파일")
     p.add_argument("--org", default="org-a")
     p.add_argument("--config", default="C", choices=sorted(KNOWLEDGE))
@@ -74,6 +74,22 @@ def load_names(driver) -> dict:
     return {r["id"]: r["name"] for r in records if r["id"] and r["name"]}
 
 
+async def _run_graph(graph, reports: list[dict], run_config: dict, decide) -> dict:
+    """그래프를 끝까지 돌린다. 승인 대기로 멈출 때마다 decide로 판단을 받아 이어간다."""
+    state = await graph.ainvoke(initial_state(reports), config=run_config)
+    while state.get("__interrupt__"):
+        payload = state["__interrupt__"][0].value
+        print(f"\n승인 대기: 사건 {payload['incident_id']}")
+        for run in payload["pending"]:
+            waiting = [t for t in run["required_approver_teams"] if t not in (run.get("approved_by_teams") or [])]
+            print(f"  {run['action_id']} ({run['run_id']}): 승인을 기다리는 팀 {waiting}", flush=True)
+        decisions = decide(payload)
+        if inspect.isawaitable(decisions):
+            decisions = await decisions
+        state = await graph.ainvoke(Command(resume=decisions), config=run_config)
+    return state
+
+
 async def run_demo(scenario: dict, scenario_path: Path, *, org: str, config: str, decide=None,
                    approve: str = "terminal", checkpoints: Path = CHECKPOINTS) -> dict:
     """decide(멈춘 내용) -> 승인 판단 목록. 주지 않으면 approve에 따라 터미널이나 슬랙에서 받는다."""
@@ -101,18 +117,13 @@ async def run_demo(scenario: dict, scenario_path: Path, *, org: str, config: str
                 with tracer.run("diagnosis", session_id=thread, tags=[f"config:{config}", "mode:demo"],
                                 metadata={"scenario": scenario["id"], "config": config, "org": org,
                                           "prompt_version": PROMPT_VERSION}, input={"reports": scenario["reports"]}):
-                    state = await graph.ainvoke(initial_state(scenario["reports"]), config=run_config)
-                    while state.get("__interrupt__"):
-                        payload = state["__interrupt__"][0].value
-                        print(f"\n승인 대기: 사건 {payload['incident_id']}")
-                        for run in payload["pending"]:
-                            waiting = [t for t in run["required_approver_teams"]
-                                       if t not in (run.get("approved_by_teams") or [])]
-                            print(f"  {run['action_id']} ({run['run_id']}): 승인을 기다리는 팀 {waiting}", flush=True)
-                        decisions = decide(payload)
-                        if inspect.isawaitable(decisions):
-                            decisions = await decisions
-                        state = await graph.ainvoke(Command(resume=decisions), config=run_config)
+                    try:
+                        state = await _run_graph(graph, scenario["reports"], run_config, decide)
+                    except BaseException:
+                        # 승인 대기 뒤에 진단이 오류로 끝나도 슬랙에 눌러도 반응 없는 버튼을 남기지 않는다 (M7 점검)
+                        if approver is not None:
+                            await approver.finish()
+                        raise
                     if approver is not None:
                         await approver.finish(state.get("outputs") or [])
                 cost = sum(r.cost["total"] for r in deps.llm_results)

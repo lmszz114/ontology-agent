@@ -59,9 +59,13 @@ class SlackApprover:
                 channel=self.channel, thread_ts=thread["ts"], text=text,
                 blocks=messages.request_blocks(payload, run, key[1], self.names))
             self.open[key] = {"ts": sent["ts"], "text": text}
-        decisions = [await self.clicks.get()]
-        while not self.clicks.empty():
-            decisions.append(self.clicks.get_nowait())
+        # 이번에 기다리는 요청의 판단만 돌려준다. 앞 사건에서 늦게 눌린 판단이 큐에 남아 있으면 버린다 (M7 점검)
+        decisions: list[dict] = []
+        while not decisions:
+            batch = [await self.clicks.get()]
+            while not self.clicks.empty():
+                batch.append(self.clicks.get_nowait())
+            decisions = [d for d in batch if (d["run_id"], d["team_id"]) in wanted]
         return decisions
 
     async def handle(self, body: dict) -> bool:
@@ -77,6 +81,10 @@ class SlackApprover:
         await self.clicks.put({k: click[k] for k in ("run_id", "team_id", "decision")})
         await self._mark(message, messages.decision_note(click["decision"], click["team_id"], click["user_id"],
                                                          self.names))
+        if click["decision"] == "reject":
+            # 한 팀이 반려하면 그 조치는 끝난다. 다른 팀의 버튼을 바로 떼어 뒤늦은 누름을 받지 않는다 (M7 점검)
+            for other in [k for k in self.open if k[0] == click["run_id"]]:
+                await self._close(other, "더 받지 않는다. 다른 승인권자가 반려했다")
         return True
 
     async def finish(self, outputs=()) -> None:

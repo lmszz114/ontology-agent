@@ -149,9 +149,14 @@ def main(argv=None) -> int:
         client = JiraClient(args.site)
         key = state_key(args.site, args.project)
         since = start_since(key, datetime.now(tickets.KST), args.include_existing)
+        first_poll = True
         print(f"JSM 프로젝트 {args.project}를 {args.interval}초마다 조회한다. 새 티켓을 기다린다", flush=True)
         while runs < args.max_runs:
             found = new_tickets(client, args.project, since=since, done=done)
+            if not found and first_poll:
+                # 앞 실행이 남긴 티켓을 사람이 처리했으면 기준 시각이 쓸모없다. 지워서 다음 실행이 옛 시각부터 찾지 않게 한다 (M7 점검)
+                write_pending(key, [])
+            first_poll = False
             if not found:
                 time.sleep(args.interval)
                 continue
