@@ -173,12 +173,40 @@ def test_client_reports_refusals_and_reads_credentials_only_from_env():
     assert str(real.http.base_url) == "https://example.atlassian.net"
 
 
-def test_batch_is_capped_so_one_run_stays_within_the_tested_input_size():
-    """한 번의 진단에 넣는 티켓 수를 제한한다 (PR #43 리뷰). 넘는 티켓은 남겨 두고 이른 것부터 넣는다."""
+def test_batch_is_capped_so_one_run_stays_within_the_graph_step_limit():
+    """한 번의 진단에 넣는 티켓 수를 제한한다 (PR #43 리뷰). 제보가 모두 다른 사건이 돼도 그래프 실행 단계 한도 안이다."""
+    from agents.diagnosis.graph import MAX_HYPOTHESES
+
+    assert intake.STEPS_PER_INCIDENT == 7 + MAX_HYPOTHESES  # check 말고 사건마다 도는 노드가 7개다
+    worst = intake.MAX_REPORTS * (intake.STEPS_PER_REPORT + intake.STEPS_PER_INCIDENT) + 1
+    assert worst <= intake.STEP_LIMIT < worst + intake.STEPS_PER_REPORT + intake.STEPS_PER_INCIDENT
     found = [issue(f"IVNZ-{n}", f"2026-11-29T21:{n:02d}:00.000+0900") for n in range(1, 31)]
     situation = {"reports": [{}, {}]}
     assert [i["key"] for i in intake.take_batch(found, situation, 10)] == [f"IVNZ-{n}" for n in range(1, 11)]
     assert len(intake.take_batch(found, situation, 50)) == intake.MAX_REPORTS - 2  # 가상 제보 2건을 뺀 자리
     assert len(intake.take_batch(found[:3], situation, 10)) == 3
     with pytest.raises(JiraError, match="1보다 작다"):
-        intake.take_batch(found, {"reports": [{}] * 20}, 10)
+        intake.take_batch(found, {"reports": [{}] * intake.MAX_REPORTS}, 10)
+
+
+def test_tickets_left_over_by_the_cap_are_found_by_the_next_run(tmp_path):
+    """한도 때문에 남긴 티켓은 다음 실행이 다시 찾는다. 시작 전부터 있던 다른 티켓은 여전히 보지 않는다 (PR #43 리뷰)."""
+    state = tmp_path / "state" / "jsm_intake.json"
+    now = datetime.fromisoformat("2026-11-29T22:00:00+09:00")
+    assert intake.start_since("IVNZ", now, False, state) == now  # 남긴 것이 없으면 시작 시각부터
+    left = [issue("IVNZ-12", "2026-11-29T21:12:00.000+0900"), issue("IVNZ-11", "2026-11-29T21:11:00.000+0900")]
+    intake.write_pending("IVNZ", left, state)
+    since = intake.start_since("IVNZ", now, False, state)
+    assert since == datetime.fromisoformat("2026-11-29T21:11:00+09:00")
+    assert intake.start_since("OTHER", now, False, state) == now  # 프로젝트마다 따로 둔다
+    assert intake.start_since("IVNZ", now, True, state) is None
+
+    def handler(request):
+        return httpx.Response(200, json={"issues": left + [issue("IVNZ-3", "2026-11-29T20:00:00.000+0900")]})
+
+    found = intake.new_tickets(fake_jira(handler), "IVNZ", since=since, done=set())
+    assert [i["key"] for i in found] == ["IVNZ-11", "IVNZ-12"]  # 더 앞에 만든 IVNZ-3은 뺀다
+    intake.write_pending("IVNZ", [], state)  # 남긴 것 없이 끝나면 지운다
+    assert intake.start_since("IVNZ", now, False, state) == now
+    state.write_text("깨진 파일", encoding="utf-8")
+    assert intake.start_since("IVNZ", now, False, state) == now
