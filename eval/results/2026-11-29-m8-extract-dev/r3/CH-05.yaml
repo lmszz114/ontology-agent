@@ -1,0 +1,132 @@
+document_id: CH-05
+run_id: 2026-11-29-m8-extract-dev-r3
+candidates:
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: 경매장
+    id: SY14
+  object:
+    type: System
+    name: DB
+    id: SY11
+  props: {}
+  evidence_spans:
+  - 의존하는 쪽이 경매장이고요. DB에 문제가 생기면 경매장이 영향을 받는 구조입니다
+  confidence: 0.95
+  match: existing
+  reviewers:
+  - TM03
+  - TM10
+- relation: OBSERVED_IN
+  subject:
+    type: SymptomType
+    name: 경매장 응답 느림
+    id: S7
+  object:
+    type: System
+    name: 경매장
+    id: SY14
+  props: {}
+  evidence_spans:
+  - 방금 경매장 응답 느리다는 제보 또 올라왔던데 봤어요?
+  confidence: 0.6
+  match: existing
+  reviewers:
+  - TM03
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: DB 부하
+    id: C19
+  object:
+    type: EvidenceCheck
+    name: DB 자원 및 네트워크 지표 조회
+    id: E09
+  props:
+    required: true
+    expect: 자원 및 네트워크 지표에 이상 징후가 나타난다
+  evidence_spans:
+  - DB 부하인지는 자원, 네트워크 지표 조회로 확인해요. 거기서 이상 징후 있는지 보면 됩니다
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM10
+- relation: ALIAS
+  subject:
+    type: System
+    name: 거래소
+    id: SY14
+  object:
+    type: Name
+    name: 경매장
+    id: null
+  props: {}
+  evidence_spans:
+  - 의존하는 쪽이 경매장이고요. DB에 문제가 생기면 경매장이 영향을 받는 구조입니다
+  confidence: 0.95
+  match: new
+  reviewers:
+  - TM03
+- relation: ALIAS
+  subject:
+    type: System
+    name: 게임 DB
+    id: SY11
+  object:
+    type: Name
+    name: DB
+    id: null
+  props: {}
+  evidence_spans:
+  - 의존하는 쪽이 경매장이고요. DB에 문제가 생기면 경매장이 영향을 받는 구조입니다
+  confidence: 0.95
+  match: new
+  reviewers:
+  - TM03
+  - TM10
+- relation: ALIAS
+  subject:
+    type: Cause
+    name: 게임 DB 부하
+    id: C19
+  object:
+    type: Name
+    name: DB 부하
+    id: null
+  props: {}
+  evidence_spans:
+  - DB 부하인지는 자원, 네트워크 지표 조회로 확인해요. 거기서 이상 징후 있는지 보면 됩니다
+  confidence: 0.7
+  match: new
+  reviewers:
+  - TM10
+dropped: []
+stats:
+  raw: 3
+  names_by_code: 0
+  names_to_llm: 5
+  names_by_llm: 5
+  kept: 6
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1333
+    output: 2249
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0012831000000000001
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 2703
+    output: 372
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0004563
+  stop_reason: end_turn
+cost_usd: 0.001739
