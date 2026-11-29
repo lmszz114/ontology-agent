@@ -241,3 +241,27 @@ def test_reject_closes_the_other_teams_buttons_and_late_clicks_are_dropped():
         assert await asyncio.wait_for(second, 1) == [{"run_id": "AR-2", "team_id": "TM05", "decision": "approve"}]
 
     asyncio.run(go())
+
+
+def test_reject_closes_other_teams_before_any_wait():
+    """반려한 메시지를 고치는 사이에 다른 팀이 눌러도 받지 않는다 (PR #44 리뷰)."""
+    async def go():
+        slack = FakeSlack()
+        approver = SlackApprover(slack, "C123", NAMES)
+        waiting = asyncio.create_task(approver.decide(payload(run(teams=("TM05", "TM09")))))
+        await asyncio.sleep(0)
+        update, late = slack.chat_update, []
+
+        async def click_during_update(**kwargs):
+            slack.chat_update = update
+            late.append(await approver.handle(click("AR-1", "TM09")))  # TM05의 반려를 표시하는 사이에 TM09가 누른다
+            return await update(**kwargs)
+
+        slack.chat_update = click_during_update
+        assert await approver.handle(click("AR-1", "TM05", messages.REJECT))
+        assert late == [False]
+        assert await waiting == [{"run_id": "AR-1", "team_id": "TM05", "decision": "reject"}]
+        assert approver.clicks.empty() and not approver.open
+        assert not any("승인. 누른 사람" in u["text"] for u in slack.updated)
+
+    asyncio.run(go())
