@@ -1,9 +1,10 @@
 """추출 실행 명령 (설계 5단계 5장, 4단계 5-2, M4 PR 4).
 
 실행: python -m agents.extraction.run --out eval/results/<폴더> [--reps 3] [--only PM-01,CH-04] [--resume] [--allow-dirty]
+      python -m agents.extraction.run --split test --allow-test --reps 3 --out eval/results/<폴더>   (M8 최종 실행)
 
-dev 문서만 돈다. test 문서는 M8 최종 실행에서 처음 추출한다 (4단계 4-2). 문서는 먼저 python -m eval.corpus.load --split dev로
-개발용 Neo4j에 적재한다. 결과는 <폴더>/rN/<문서 id>.yaml에 문서마다 남기고, 후보는 실행 ID <폴더 이름>-rN으로
+한 번의 실행은 한 세트의 문서만 돈다 (기본 dev). test 문서는 M8 최종 실행에서 처음 추출하므로 (4단계 4-2) --allow-test
+없이는 막는다. 문서는 먼저 python -m eval.corpus.load --split <세트>로 개발용 Neo4j에 적재한다. 결과는 <폴더>/rN/<문서 id>.yaml에 문서마다 남기고, 후보는 실행 ID <폴더 이름>-rN으로
 개발용 Neo4j에도 쓴다. 채점은 결과 파일로 한다 (python -m eval.grader.extraction <폴더>).
 """
 
@@ -36,7 +37,9 @@ SAME = ("org", "split", "prompt_version", "git_commit", "git_dirty", "seed_hash"
 
 
 def parse_args(argv=None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="dev 문서에서 지식 후보 추출 (Haiku 5.5)")
+    p = argparse.ArgumentParser(description="현장 문서에서 지식 후보 추출 (Haiku 5.5)")
+    p.add_argument("--split", default="dev", choices=["dev", "test"], help="문서 세트 (기본 dev)")
+    p.add_argument("--allow-test", action="store_true", help="test 문서 추출 (M8 최종 실행에서만)")
     p.add_argument("--out", required=True, help="eval/results 아래 새 폴더")
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--only", help="쉼표로 나눈 문서 id")
@@ -50,18 +53,23 @@ def _hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def documents(only: str | None) -> list[dict]:
-    dev = [d for d in load_plan() if d["split"] == "dev"]
+def documents(only: str | None, split: str = "dev", allow_test: bool = False) -> list[dict]:
+    """돌릴 문서. 한 세트 안에서만 고른다. test 세트는 allow_test(최종 실행)일 때만 연다."""
+    if split == "test" and not allow_test:
+        raise RunnerError("test 문서는 M8 최종 실행에서만 추출한다 (4단계 4-2). 최종 실행이면 --allow-test를 준다")
+    chosen = [d for d in load_plan() if d["split"] == split]
     if not only:
-        return dev
+        return chosen
     wanted = set(only.split(","))
     known = {d["id"] for d in load_plan()}
     if wanted - known:
         raise RunnerError(f"설계표에 없는 문서 id다: {sorted(wanted - known)}")
-    test = sorted(i for i in wanted if next(d for d in load_plan() if d["id"] == i)["split"] != "dev")
-    if test:
-        raise RunnerError(f"test 문서는 M8 최종 실행에서만 추출한다 (4단계 4-2): {test}")
-    return [d for d in dev if d["id"] in wanted]
+    other = sorted(wanted - {d["id"] for d in chosen})
+    if other:
+        if split == "dev":
+            raise RunnerError(f"test 문서는 M8 최종 실행에서만 추출한다 (4단계 4-2): {other}")
+        raise RunnerError(f"{split} 세트가 아닌 문서다. 세트마다 따로 돌린다: {other}")
+    return [d for d in chosen if d["id"] in wanted]
 
 
 def prepare(args) -> tuple[Path, dict, list[dict]]:
@@ -78,7 +86,7 @@ def prepare(args) -> tuple[Path, dict, list[dict]]:
         raise RunnerError("--reps는 1 이상이다")
     if args.resume and args.allow_dirty:
         raise RunnerError("--resume과 --allow-dirty는 함께 쓸 수 없다. 커밋하고 이어 돌린다")
-    docs = documents(args.only)
+    docs = documents(args.only, args.split, args.allow_test)
     git = git_state(out, inputs=[PLAN_PATH, *(doc_path(d) for d in docs)])
     if git.dirty and not args.allow_dirty:
         raise RunnerError("커밋하지 않은 변경이 있다. 커밋하고 돌리거나 --allow-dirty를 준다:\n  " + "\n  ".join(git.changed))
@@ -88,7 +96,7 @@ def prepare(args) -> tuple[Path, dict, list[dict]]:
     except (PackageError, ValueError) as exc:
         raise RunnerError(f"배포 패키지를 쓸 수 없다: {exc}") from exc
     config = package.models
-    meta = {"org": args.org, "split": "dev", "prompt_version": PROMPT_VERSION, "git_commit": git.commit,
+    meta = {"org": args.org, "split": args.split, "prompt_version": PROMPT_VERSION, "git_commit": git.commit,
             "git_dirty": git.dirty, "seed_hash": seed_hash(package.seed), "plan_hash": _hash(PLAN_PATH),
             "models": {t: config.model_for(t) for t in ("extraction", "normalization")}, "package": package.record()}
     run_file = out / "run.yaml"
@@ -110,7 +118,8 @@ def check_documents(driver, docs: list[dict]) -> None:
         rows = {r["id"]: r["text"] for r in s.run("MATCH (d:Document) RETURN d.id AS id, d.text AS text")}
     bad = [d["id"] for d in docs if rows.get(d["id"]) != doc_path(d).read_text(encoding="utf-8")]
     if bad:
-        raise RunnerError(f"개발용 그래프의 문서가 원문과 다르거나 없다. python -m eval.corpus.load --split dev --reset: {bad}")
+        raise RunnerError("개발용 그래프의 문서가 원문과 다르거나 없다. python -m eval.corpus.load --split <세트> --reset으로 "
+                          f"다시 적재한다 (test는 --allow-test): {bad}")
 
 
 def main(argv=None) -> int:

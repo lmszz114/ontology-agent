@@ -98,6 +98,16 @@ def test_run_rejects_test_documents_and_bad_folders(monkeypatch, capsys):
     test_doc = next(d["id"] for d in PLAN if d["split"] == "test")
     assert run.main(["--out", "eval/results/x-extract", "--only", test_doc]) == 1
     assert "M8" in capsys.readouterr().err
+    # test 세트 전체도 최종 실행 옵션 없이는 막는다. 옵션이 있으면 test 문서 44개만 고르고 dev 문서는 섞지 않는다 (M8 준비)
+    assert run.main(["--out", "eval/results/x-extract", "--split", "test"]) == 1
+    assert "--allow-test" in capsys.readouterr().err
+    chosen = run.documents(None, "test", allow_test=True)
+    assert len(chosen) == 44 and {d["split"] for d in chosen} == {"test"}
+    assert len(run.documents(None)) == 30
+    dev_doc = next(d["id"] for d in PLAN if d["split"] == "dev")
+    with pytest.raises(run.RunnerError, match="세트마다 따로"):
+        run.documents(dev_doc, "test", allow_test=True)
+    assert [d["id"] for d in run.documents(test_doc, "test", allow_test=True)] == [test_doc]
     assert run.main(["--out", "/tmp/elsewhere"]) == 1
     assert run.main(["--out", "eval/results/a b"]) == 1
     # 실행 ID는 폴더 이름이라 eval/results 바로 아래 폴더만 받는다 (PR #30 리뷰)

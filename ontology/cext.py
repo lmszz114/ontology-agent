@@ -44,7 +44,9 @@ from ontology.db import get_driver
 from ontology.load import SEED_META, Graph, build_graph, write_graph
 from ontology.seed import load_seed, seed_hash
 
-BUILDER_VERSION = "cext-v1"
+# cext-v2 (M8 준비): 확정 조건 설명(expect)을 다수결로 고른 required 값과 같은 후보에서 가져온다. v1은 값과 상관없이
+# 먼저 나온 후보의 문장을 써서 둘이 어긋날 수 있었다 (4단계 2-2 알려진 문제). 버전이 바뀌어 v1 결과는 그 커밋에서 채점한다
+BUILDER_VERSION = "cext-v2"
 EXT_URI_DEFAULT = "bolt://localhost:7689"
 EXTRACTED = ("OWNS", "DEPENDS_ON", "OBSERVED_IN", "MAY_BE_CAUSED_BY", "LOCATED_IN", "CHECKED_BY", "RESOLVED_BY")
 DEFAULT_PRIOR = "중간"
@@ -156,6 +158,7 @@ def build_cext_graph(seed: dict, candidates: list[dict]) -> tuple[Graph, dict]:
 
     # (관계, 시작, 끝, 속성 JSON) -> {순서, 문서 목록}
     facts: dict[tuple, dict] = {}
+    # (원인, 판정 근거, required 값) -> 그 값으로 말한 후보 가운데 먼저 나온 것의 확정 조건 설명
     expects: dict[tuple, str] = {}
     for c in sorted(candidates, key=lambda c: c["_order"]):
         rel, s, o = c["relation"], c["subject"], c["object"]
@@ -179,7 +182,8 @@ def build_cext_graph(seed: dict, candidates: list[dict]) -> tuple[Graph, dict]:
         elif rel == "CHECKED_BY":
             required = p.get("required")
             stats["default_required"] += required is None
-            # 확정 조건 설명(expect)은 문서마다 말이 달라 값 비교와 다수결에서 뺀다. 먼저 나온 후보의 문장을 쓴다
+            # 확정 조건 설명(expect)은 문서마다 말이 달라 값 비교와 다수결에서 뺀다. 다수결로 고른 required 값과
+            # 같은 값으로 말한 후보 가운데 먼저 나온 것의 문장을 쓴다
             props = {"required": True if required is None else bool(required)}
         elif rel == "RESOLVED_BY":
             if p.get("condition"):
@@ -190,7 +194,7 @@ def build_cext_graph(seed: dict, candidates: list[dict]) -> tuple[Graph, dict]:
         entry = facts.setdefault(key, {"order": c["_order"], "docs": set()})
         entry["docs"].add(c["document_id"])
         if rel == "CHECKED_BY" and p.get("expect"):
-            expects.setdefault((s["id"], o["id"]), p["expect"])
+            expects.setdefault((s["id"], o["id"], props["required"]), p["expect"])
 
     # 하나만 있어야 하는 자리는 가장 많이 나온 값 하나로 줄인다
     slots: dict[tuple, list] = defaultdict(list)
@@ -220,8 +224,8 @@ def build_cext_graph(seed: dict, candidates: list[dict]) -> tuple[Graph, dict]:
             if args:
                 props = props | {"args": json.dumps(args, ensure_ascii=False, sort_keys=True)}
                 stats["args_from_location"] += 1
-        if rel == "CHECKED_BY" and (start, end) in expects:
-            props = props | {"expect": expects[(start, end)]}
+        if rel == "CHECKED_BY" and (start, end, props["required"]) in expects:
+            props = props | {"expect": expects[(start, end, props["required"])]}
         clean = {k: v for k, v in props.items() if v is not None}
         g.rels[rel].append({"start": start, "end": end,
                             "props": clean | {"source": "extracted", "source_doc_ids": docs}})

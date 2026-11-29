@@ -11,7 +11,10 @@
 - 개발용 그래프에 적재한 시드가 지금 시드 파일과 다르면 돌리지 않는다 (python -m ontology.load로 다시 적재)
 - --cext-from: 구성 C-ext의 추출 결과 폴더. 반복 N은 추출 반복 rN의 후보로 만든 그래프로 진단한다 (M4 PR 6 결정 1).
   그래프는 반복을 시작할 때 C-ext DB(NEO4J_EXT_URI, 7689)에 다시 적재한다. 개발용 DB는 건드리지 않는다
-test 세트는 돌릴 수 없다 (4단계 4-2). 실행 전에 비용 승인 지점(CLAUDE.md 5장)을 확인한다.
+- --split: 그 세트에서 --org 조직 설정의 시나리오만 돈다. test 세트에는 가상 회사 B의 T7이 섞여 있어 조직마다 따로 돌린다
+- --allow-test: test 세트는 최종 실행(M8)에만 쓴다 (4단계 4-2). 이 옵션 없이는 막는다. 결과를 본 뒤 프롬프트나 코드를
+  고쳐 다시 돌리지 않는다. 중간에 끊기면 같은 커밋에서 --resume으로 잇는다 (M8 계획, 사용자 결정)
+실행 전에 비용 승인 지점(CLAUDE.md 5장)을 확인한다.
 """
 
 import argparse
@@ -30,7 +33,7 @@ from common.tracing import Tracer
 from eval.runner.runner import (
     ROOT,
     RunnerError,
-    check_dev_only,
+    check_split,
     check_out_dir,
     git_state,
     plan,
@@ -56,12 +59,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--resume", action="store_true", help="결과가 있는 시나리오는 건너뛴다")
     parser.add_argument("--allow-dirty", action="store_true", help="커밋하지 않은 변경이 있어도 돌린다")
     parser.add_argument("--cext-from", help="구성 C-ext의 추출 결과 폴더 (eval/results 아래)")
+    parser.add_argument("--allow-test", action="store_true", help="test 세트 실행 (M8 최종 실행에서만)")
     args = parser.parse_args(argv)
     if (args.config in EXT_CONFIGS) != bool(args.cext_from):
         parser.error("--cext-from은 구성 C-ext에만, C-ext에는 반드시 준다")
-    if args.split == "test":
+    if args.split == "test" and not args.allow_test:
         # test 세트는 최종 실행(M8)에만 쓴다 (4단계 4-2). 실수로 돌리지 않게 막는다
-        parser.error("test 세트는 최종 실행에서만 쓴다")
+        parser.error("test 세트는 최종 실행에서만 쓴다. 최종 실행이면 --allow-test를 준다")
     return args
 
 
@@ -70,9 +74,14 @@ def prepare(args: argparse.Namespace):
     if args.scenario:
         paths = [Path(p) for p in args.scenario]
     else:
-        paths = sorted((ROOT / "eval" / "scenarios" / args.split).glob("*.yaml"))
+        # 세트 전체를 줄 때는 이 조직 설정의 시나리오만 고른다. test 세트에는 가상 회사 B의 T7이 섞여 있고,
+        # 한 번의 실행은 한 조직의 시드와 배포 패키지로 돈다 (M6, M8 준비)
         load_scenarios(args.split)  # 형식이 틀린 파일이 있으면 여기서 멈춘다
-    check_dev_only(paths)
+        paths = [p for p in sorted((ROOT / "eval" / "scenarios" / args.split).glob("*.yaml"))
+                 if scenario_org(yaml.safe_load(p.read_text(encoding="utf-8"))) == args.org]
+        if not paths:
+            raise RunnerError(f"{args.split} 세트에 조직 설정 {args.org}의 시나리오가 없다")
+    split = check_split(paths, allow_test=args.allow_test)
     check_orgs(paths, args.org)
     out = Path(args.out)
     check_out_dir(out)
@@ -90,7 +99,7 @@ def prepare(args: argparse.Namespace):
     except (PackageError, ValueError) as exc:
         raise RunnerError(f"배포 패키지를 쓸 수 없다: {exc}") from exc
     seed = seed_hash(package.seed)
-    expected = {"config": args.config, "org": args.org, "split": "dev", "prompt_version": PROMPT_VERSION,
+    expected = {"config": args.config, "org": args.org, "split": split, "prompt_version": PROMPT_VERSION,
                 "git_commit": git.commit, "git_dirty": git.dirty, "seed_hash": seed, "package": package.record()}
     if args.cext_from:
         check_cext(args, out)

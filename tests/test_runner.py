@@ -169,6 +169,25 @@ def test_cli_allow_dirty_reaches_plan(tmp_path, monkeypatch):
                                     "--allow-dirty", "--resume"]))
 
 
+def test_final_run_takes_the_test_set_one_org_at_a_time(tmp_path, monkeypatch):
+    """최종 실행(M8): --allow-test로 test 세트를 돌린다. 세트 전체를 주면 --org 조직 설정의 시나리오만 고른다.
+    test 세트에는 가상 회사 B의 T7 3건이 섞여 있다. LLM은 부르지 않고 실행 목록까지만 본다."""
+    monkeypatch.setattr(cli, "check_out_dir", lambda out: None)
+    monkeypatch.setattr(cli, "git_state", lambda out, inputs=(): GitState("abc", False, []))
+    base = ["--config", "C", "--split", "test", "--allow-test", "--out", str(tmp_path)]
+    _, _, todo, _ = cli.prepare(cli.parse_args(base + ["--reps", "3"]))
+    names = [p.stem for _, p in todo]
+    assert len(todo) == 32 * 3 and not any(n.startswith("SC-T7") for n in names)
+    _, _, todo_b, _ = cli.prepare(cli.parse_args(base + ["--org", "org-b"]))
+    assert [p.stem for _, p in todo_b] == ["SC-T7-01", "SC-T7-02", "SC-T7-03"]
+    # 파일을 직접 지정해도 최종 실행 옵션이 없으면 막는다
+    with pytest.raises(RunnerError, match="최종 실행에서만"):
+        cli.prepare(cli.parse_args(["--config", "C", "--scenario", str(todo[0][1]), "--out", str(tmp_path)]))
+    # dev 전체는 가상 회사 A의 15건이다
+    _, _, dev, _ = cli.prepare(cli.parse_args(["--config", "C", "--split", "dev", "--out", str(tmp_path)]))
+    assert len(dev) == 15
+
+
 @pytest.mark.parametrize("out", ["", "agents", "eval/results", "eval/resultsx/a", "eval/results/../../agents", "../x"])
 def test_out_dir_outside_results_is_refused(out):
     """결과 폴더 밖은 변경 검사에서 빠지므로 결과 폴더는 eval/results 아래 새 폴더만 받는다 (M3 점검 2 리뷰)."""
