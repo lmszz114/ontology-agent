@@ -88,6 +88,10 @@ def test_writes_full_result_on_the_first_ticket_and_a_pointer_on_bundled_ones():
     assert "원인을 확정하지 못했다" in unconfirmed and "사람 확인이 필요한 것" in unconfirmed
     assert "분류하지 못했다" in text_of(writes[3]["comment"]) and "증상 8개" in text_of(writes[3]["comment"])
     assert writes[0]["comment"]["type"] == "doc" and writes[0]["comment"]["version"] == 1
+    # 반려로 뺀 절차는 절차 줄에서 빼고 따로 쓴다
+    rejected = text_of(tickets.diagnosis_comment(output([0], procedures=["P1", "P6"], excluded_procedures=["P6"]),
+                                                  NAMES | {"P1": "장애 접수와 분류"}, []))
+    assert "절차: 장애 접수와 분류 (P1)\n" in rejected and "반려로 뺀 절차: 보상 지급 (P6)" in rejected
 
 
 def fake_jira(handler) -> JiraClient:

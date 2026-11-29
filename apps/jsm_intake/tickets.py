@@ -76,7 +76,7 @@ def _doc(blocks: list[dict]) -> dict:
     return {"type": "doc", "version": 1, "content": blocks}
 
 
-FOOTER = "진단 에이전트가 자동으로 쓴 댓글이다. 조치 실행은 시뮬레이션이고 고위험 조치는 승인권자의 승인을 거쳤다."
+FOOTER = "진단 에이전트가 자동으로 쓴 댓글이다. 조치 실행은 시뮬레이션이고, 고위험 조치는 승인권자가 승인한 것만 실행한다."
 
 
 def diagnosis_comment(output: dict, names: dict, bundled: list[str]) -> dict:
@@ -103,11 +103,13 @@ def diagnosis_comment(output: dict, names: dict, bundled: list[str]) -> dict:
 
     blocks.append(_heading("담당과 절차"))
     collaborators = ", ".join(_named(names, c["team_id"]) for c in output.get("collaborators") or [])
+    # 출력의 절차 목록은 고른 절차를 그대로 둔다. 반려로 뺀 절차는 따로 보여 준다 (실제 데모에서 같은 절차가 두 줄에 나왔다)
+    excluded = output.get("excluded_procedures") or []
+    kept = [p for p in output.get("procedures") or [] if p not in excluded]
     blocks.append(_bullets([f"담당 팀: {_named(names, output.get('primary_team'))}"]
                            + ([f"협업 팀: {collaborators}"] if collaborators else [])
-                           + ["절차: " + (", ".join(_named(names, p) for p in output.get("procedures") or []) or "없음")]
-                           + (["반려로 뺀 절차: " + ", ".join(_named(names, p) for p in output["excluded_procedures"])]
-                              if output.get("excluded_procedures") else [])))
+                           + ["절차: " + (", ".join(_named(names, p) for p in kept) or "없음")]
+                           + (["반려로 뺀 절차: " + ", ".join(_named(names, p) for p in excluded)] if excluded else [])))
 
     blocks.append(_heading("조치"))
     actions = []
