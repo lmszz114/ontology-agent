@@ -96,8 +96,10 @@ def test_posts_one_request_per_approver_team_and_returns_the_clicked_decision():
         decisions = await waiting
         assert decisions == [{"run_id": "AR-2", "team_id": "TM09", "decision": "reject"}]
         # 누른 메시지는 버튼이 사라지고 누가 무엇을 했는지 남는다
-        (update,) = slack.updated
+        # 반려라서 같은 조치(AR-2)의 다른 팀 버튼도 함께 뗀다
+        update, other = slack.updated
         assert update["ts"] == "4.000" and not buttons(update)
+        assert other["ts"] == "3.000" and "다른 승인권자가 반려했다" in other["text"] and not buttons(other)
         assert "인프라운영팀 (TM09) 반려" in update["text"] and "<@U7>" in update["text"]
         # 같은 버튼을 다시 누르거나 모르는 요청을 누르면 판단이 되지 않는다
         assert not await approver.handle(click("AR-2", "TM09"))
@@ -106,7 +108,7 @@ def test_posts_one_request_per_approver_team_and_returns_the_clicked_decision():
         return approver, slack
 
     approver, slack = asyncio.run(go())
-    assert set(approver.open) == {("AR-1", "TM05"), ("AR-2", "TM05")}
+    assert set(approver.open) == {("AR-1", "TM05")}
 
 
 def test_next_pause_keeps_open_requests_closes_stale_ones_and_reports_errors():
@@ -215,5 +217,51 @@ def test_closing_a_request_that_a_click_already_closed_is_skipped():
         assert not approver.open
         assert sorted(u["ts"] for u in slack.updated) == ["2.000", "3.000"]  # 요청마다 한 번씩만 고친다
         first.cancel()
+
+    asyncio.run(go())
+
+
+def test_reject_closes_the_other_teams_buttons_and_late_clicks_are_dropped():
+    """한 팀이 반려하면 같은 조치의 다른 팀 버튼을 바로 뗀다. 큐에 남은 지난 판단은 다음 대기에서 버린다 (M7 점검)."""
+    async def go():
+        slack = FakeSlack()
+        approver = SlackApprover(slack, "C123", NAMES)
+        first = asyncio.create_task(approver.decide(payload(run(teams=("TM05", "TM09")))))
+        await asyncio.sleep(0)
+        assert await approver.handle(click("AR-1", "TM05", messages.REJECT))
+        assert await first == [{"run_id": "AR-1", "team_id": "TM05", "decision": "reject"}]
+        assert not approver.open and "다른 승인권자가 반려했다" in slack.updated[-1]["text"]
+        assert not await approver.handle(click("AR-1", "TM09"))  # 뗀 버튼의 누름은 받지 않는다
+        # 다른 경로로 큐에 남은 지난 판단이 있어도, 지금 기다리는 요청의 판단이 올 때까지 기다린다
+        await approver.clicks.put({"run_id": "AR-1", "team_id": "TM09", "decision": "approve"})
+        second = asyncio.create_task(approver.decide(payload(run("AR-2"))))
+        await asyncio.sleep(0.01)
+        assert not second.done()
+        await approver.handle(click("AR-2", "TM05"))
+        assert await asyncio.wait_for(second, 1) == [{"run_id": "AR-2", "team_id": "TM05", "decision": "approve"}]
+
+    asyncio.run(go())
+
+
+def test_reject_closes_other_teams_before_any_wait():
+    """반려한 메시지를 고치는 사이에 다른 팀이 눌러도 받지 않는다 (PR #44 리뷰)."""
+    async def go():
+        slack = FakeSlack()
+        approver = SlackApprover(slack, "C123", NAMES)
+        waiting = asyncio.create_task(approver.decide(payload(run(teams=("TM05", "TM09")))))
+        await asyncio.sleep(0)
+        update, late = slack.chat_update, []
+
+        async def click_during_update(**kwargs):
+            slack.chat_update = update
+            late.append(await approver.handle(click("AR-1", "TM09")))  # TM05의 반려를 표시하는 사이에 TM09가 누른다
+            return await update(**kwargs)
+
+        slack.chat_update = click_during_update
+        assert await approver.handle(click("AR-1", "TM05", messages.REJECT))
+        assert late == [False]
+        assert await waiting == [{"run_id": "AR-1", "team_id": "TM05", "decision": "reject"}]
+        assert approver.clicks.empty() and not approver.open
+        assert not any("승인. 누른 사람" in u["text"] for u in slack.updated)
 
     asyncio.run(go())
