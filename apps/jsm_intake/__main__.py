@@ -25,7 +25,7 @@ import yaml
 from agents.diagnosis.demo import load_names, run_demo
 from agents.diagnosis.run import KNOWLEDGE
 from apps.jsm_intake import tickets
-from apps.jsm_intake.client import JiraClient, JiraError
+from apps.jsm_intake.client import JiraClient, JiraError, site_host
 from apps.slack_app.approver import SlackConfigError
 from common.packages import PackageError
 from ontology.db import get_driver
@@ -77,16 +77,21 @@ def take_batch(found: list[dict], situation: dict, max_tickets: int) -> list[dic
     return found[:limit]
 
 
-def read_pending(project: str, path: Path = STATE) -> datetime | None:
-    """앞 실행이 한도 때문에 남긴 티켓 가운데 가장 이른 것의 만든 시각. 없으면 None."""
+def state_key(site: str, project: str) -> str:
+    """남긴 티켓의 기준 시각을 적는 키. 사이트가 다르면 프로젝트 키가 같아도 섞이지 않는다 (PR #43 리뷰)."""
+    return f"{site_host(site)}/{project}"
+
+
+def read_pending(key: str, path: Path = STATE) -> datetime | None:
+    """앞 실행이 한도 때문에 남긴 티켓 가운데 가장 이른 것의 만든 시각. 없으면 None. key는 state_key의 값."""
     try:
-        value = json.loads(path.read_text(encoding="utf-8")).get(project)
+        value = json.loads(path.read_text(encoding="utf-8")).get(key)
         return datetime.fromisoformat(value) if value else None
     except (OSError, ValueError, AttributeError):
         return None
 
 
-def write_pending(project: str, left: list[dict], path: Path = STATE) -> None:
+def write_pending(key: str, left: list[dict], path: Path = STATE) -> None:
     """남긴 티켓이 있으면 가장 이른 만든 시각을 적고, 없으면 지운다. 다음 실행이 이 시각부터 다시 찾는다."""
     try:
         state = json.loads(path.read_text(encoding="utf-8"))
@@ -94,18 +99,18 @@ def write_pending(project: str, left: list[dict], path: Path = STATE) -> None:
     except (OSError, ValueError):
         state = {}
     if left:
-        state[project] = min(tickets.created_at(i["fields"]["created"]) for i in left).isoformat()
+        state[key] = min(tickets.created_at(i["fields"]["created"]) for i in left).isoformat()
     else:
-        state.pop(project, None)
+        state.pop(key, None)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
 
 
-def start_since(project: str, now: datetime, include_existing: bool, path: Path = STATE) -> datetime | None:
+def start_since(key: str, now: datetime, include_existing: bool, path: Path = STATE) -> datetime | None:
     """조회 기준 시각. 시작 전에 만든 티켓은 보지 않되, 앞 실행이 남긴 티켓은 다시 찾는다."""
     if include_existing:
         return None
-    pending = read_pending(project, path)
+    pending = read_pending(key, path)
     return min(now, pending) if pending else now
 
 
@@ -138,11 +143,12 @@ def main(argv=None) -> int:
     if situation.get("org", args.org) != args.org:
         print(f"실행할 수 없다: 상황 파일의 조직({situation.get('org')})과 --org가 다르다", file=sys.stderr)
         return 1
-    since = start_since(args.project, datetime.now(tickets.KST), args.include_existing)
     done: set[str] = set()
     runs = 0
     try:
         client = JiraClient(args.site)
+        key = state_key(args.site, args.project)
+        since = start_since(key, datetime.now(tickets.KST), args.include_existing)
         print(f"JSM 프로젝트 {args.project}를 {args.interval}초마다 조회한다. 새 티켓을 기다린다", flush=True)
         while runs < args.max_runs:
             found = new_tickets(client, args.project, since=since, done=done)
@@ -153,7 +159,7 @@ def main(argv=None) -> int:
             if len(batch) < len(found):
                 print(f"\n새 티켓 {len(found)}건 가운데 이른 {len(batch)}건만 이번 진단에 넣는다. 나머지는 남겨 두고 "
                       "다음 실행에서 다시 찾는다")
-            write_pending(args.project, found[len(batch):])
+            write_pending(key, found[len(batch):])
             found = batch
             keys = [i["key"] for i in found]
             print(f"\n새 티켓 {len(found)}건: {', '.join(keys)}. 진단을 시작한다", flush=True)

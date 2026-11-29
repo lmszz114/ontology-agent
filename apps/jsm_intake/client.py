@@ -16,12 +16,18 @@ class JiraError(Exception):
     """Jira 호출이 실패했다."""
 
 
+def site_host(site: str) -> str:
+    """사이트 주소를 호스트 이름으로. 앞의 https://와 끝의 /는 뗀다."""
+    host = site.strip().removeprefix("https://").removeprefix("http://").strip("/").lower()
+    if not host or "/" in host:
+        raise JiraError(f"사이트 주소가 호스트 이름이 아니다: {site!r} (예: 이름.atlassian.net)")
+    return host
+
+
 class JiraClient:
     def __init__(self, site: str, *, http: httpx.Client | None = None, env=None):
         env = os.environ if env is None else env
-        host = site.removeprefix("https://").removeprefix("http://").strip("/")
-        if not host or "/" in host:
-            raise JiraError(f"사이트 주소가 호스트 이름이 아니다: {site!r} (예: 이름.atlassian.net)")
+        host = site_host(site)
         email, token = env.get("JSM_EMAIL"), env.get("JSM_API_TOKEN")
         auth = (email, token) if email and token else PLACEHOLDER
         self.http = http or httpx.Client(base_url=f"https://{host}", auth=auth, timeout=30)

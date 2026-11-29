@@ -193,20 +193,27 @@ def test_tickets_left_over_by_the_cap_are_found_by_the_next_run(tmp_path):
     """한도 때문에 남긴 티켓은 다음 실행이 다시 찾는다. 시작 전부터 있던 다른 티켓은 여전히 보지 않는다 (PR #43 리뷰)."""
     state = tmp_path / "state" / "jsm_intake.json"
     now = datetime.fromisoformat("2026-11-29T22:00:00+09:00")
-    assert intake.start_since("IVNZ", now, False, state) == now  # 남긴 것이 없으면 시작 시각부터
+    key = intake.state_key("https://Example.atlassian.net/", "IVNZ")
+    assert key == intake.state_key("example.atlassian.net", "IVNZ") == "example.atlassian.net/IVNZ"
+    other_site = intake.state_key("other.atlassian.net", "IVNZ")
+    assert intake.start_since(key, now, False, state) == now  # 남긴 것이 없으면 시작 시각부터
     left = [issue("IVNZ-12", "2026-11-29T21:12:00.000+0900"), issue("IVNZ-11", "2026-11-29T21:11:00.000+0900")]
-    intake.write_pending("IVNZ", left, state)
-    since = intake.start_since("IVNZ", now, False, state)
+    intake.write_pending(key, left, state)
+    since = intake.start_since(key, now, False, state)
     assert since == datetime.fromisoformat("2026-11-29T21:11:00+09:00")
-    assert intake.start_since("OTHER", now, False, state) == now  # 프로젝트마다 따로 둔다
-    assert intake.start_since("IVNZ", now, True, state) is None
+    # 사이트와 프로젝트마다 따로 둔다. 프로젝트 키가 같은 다른 사이트가 끝나도 이 사이트의 기준은 남는다
+    assert intake.start_since(other_site, now, False, state) == now
+    assert intake.start_since(intake.state_key("example.atlassian.net", "OTHER"), now, False, state) == now
+    intake.write_pending(other_site, [], state)
+    assert intake.start_since(key, now, False, state) == since
+    assert intake.start_since(key, now, True, state) is None
 
     def handler(request):
         return httpx.Response(200, json={"issues": left + [issue("IVNZ-3", "2026-11-29T20:00:00.000+0900")]})
 
     found = intake.new_tickets(fake_jira(handler), "IVNZ", since=since, done=set())
     assert [i["key"] for i in found] == ["IVNZ-11", "IVNZ-12"]  # 더 앞에 만든 IVNZ-3은 뺀다
-    intake.write_pending("IVNZ", [], state)  # 남긴 것 없이 끝나면 지운다
-    assert intake.start_since("IVNZ", now, False, state) == now
+    intake.write_pending(key, [], state)  # 남긴 것 없이 끝나면 지운다
+    assert intake.start_since(key, now, False, state) == now
     state.write_text("깨진 파일", encoding="utf-8")
-    assert intake.start_since("IVNZ", now, False, state) == now
+    assert intake.start_since(key, now, False, state) == now
