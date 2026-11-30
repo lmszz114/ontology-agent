@@ -1,0 +1,572 @@
+{
+  "run": {
+    "scenario": "SC-S5-03",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:31:24.059440+09:00",
+    "finished_at": "2026-11-30T10:33:27.158999+09:00",
+    "seconds": 123.1,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "269e704dce26f1d995b2d5093282f6c5",
+    "llm_calls": 38,
+    "usage": {
+      "input": 93357,
+      "output": 16178,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0174247,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "85e6afcca5de17a227aa11d65a3bc79b6affc9fbf6050423e424ca5d0e967d79",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r2",
+        "run_id": "2026-11-30-m8-extract-test-r2",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "47cf025e0426b47f75eacad9e43627b215abf2d88146b2ad68f7c2037a5e9f25"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 226,
+        "dropped_new_entity": 6,
+        "default_prior": 1,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 38,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 14,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 27,
+          "RESOLVED_BY": 44
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 199,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "c64755bce1d49cb169de666dea5837df33811125a491bd302559e045815c09fe"
+  },
+  "outputs": [
+    {
+      "symptom": "S5",
+      "incident_id": "INC-45a440fc89ad",
+      "report_ids": [
+        "RP-88927c625b6e",
+        "RP-773fbe0e6e10",
+        "RP-d8ead84f07a0",
+        "RP-22cec195fd84",
+        "RP-07717cd431a1",
+        "RP-6a61931f64c0",
+        "RP-929e63894a6b",
+        "RP-7faf53cc5c9e",
+        "RP-dab328f565c5",
+        "RP-91320ef9f284",
+        "RP-01741f8609c2",
+        "RP-6685c2039eee",
+        "RP-48eeed41b3ba",
+        "RP-7276e03ef80e",
+        "RP-d9495aebfe1f",
+        "RP-95a8a921816e",
+        "RP-7f52c1723cbb"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "scope": "some_users",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C13",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "월드 서버에 증상과 관련된 오류 로그가 없다. 월드 서버에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-32865f5958a5",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-906b79b03d3e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-51a295265941",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1c69c46fece0",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-15aa92b968f3",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-07f594095f99",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-459369600a41",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-807ef7eab047",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-773fbe0e6e10",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-1b15ff5835c4"
+        },
+        {
+          "report_id": "RP-d8ead84f07a0",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-8afd62187d28"
+        },
+        {
+          "report_id": "RP-22cec195fd84",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-51ca9916da6e"
+        },
+        {
+          "report_id": "RP-07717cd431a1",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-74b1955b9ab4"
+        },
+        {
+          "report_id": "RP-6a61931f64c0",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-4074f1cc36a3"
+        },
+        {
+          "report_id": "RP-929e63894a6b",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-515918d88b97"
+        },
+        {
+          "report_id": "RP-7faf53cc5c9e",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-303ccea0fc8b"
+        },
+        {
+          "report_id": "RP-dab328f565c5",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-6d0fa86a2d56"
+        },
+        {
+          "report_id": "RP-91320ef9f284",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-1b306ede2da5"
+        },
+        {
+          "report_id": "RP-01741f8609c2",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7a79524c2220"
+        },
+        {
+          "report_id": "RP-6685c2039eee",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-3151e9933f1f"
+        },
+        {
+          "report_id": "RP-48eeed41b3ba",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7b4c921f281d"
+        },
+        {
+          "report_id": "RP-7276e03ef80e",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-4ca08c075b07"
+        },
+        {
+          "report_id": "RP-d9495aebfe1f",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-cbbd102ce748"
+        },
+        {
+          "report_id": "RP-95a8a921816e",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-6f4f8e69093e"
+        },
+        {
+          "report_id": "RP-7f52c1723cbb",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7237d19234a4"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C13",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C13",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S5 아이템 복사, 재화 비정상 증식 (영향 범위 some_users, 심각도 SEV2)\n-> 원인 C13 복사 버그 (점수 2): rule_out, 근거 ['E04', 'E12']. 필수 판정 근거 E12(QA 재현 확인)는 기대값이 '재현되면 버그로 본다'인데, QA팀이 같은 조건에서 재현하지 못했다고 회신했다. 필수 근거가 기대와 달라 C13 복사 버그는 배제된다. 참고용 E04(SY10 서버 오류 로그)에서도 증상과 관련된 오류 로그와 처리 지연 로그가 없었다. 제보는 22시경부터 소수 계정이 골드를 대량 판매했다는 내용이므로 복사 버그 외 원인(작업장 또는 이벤트/보상 경로 등)은 이 판정으로 다루지 않는다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: []"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": [
+    {
+      "report_id": "RP-8c398b497a2f",
+      "report_index": 8,
+      "symptom": "none",
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "needs_human": [
+        "증상 8개에 해당하지 않아 사람에게 넘긴다"
+      ]
+    },
+    {
+      "report_id": "RP-fa0819ad9574",
+      "report_index": 12,
+      "symptom": "none",
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "needs_human": [
+        "증상 8개에 해당하지 않아 사람에게 넘긴다"
+      ]
+    }
+  ]
+}

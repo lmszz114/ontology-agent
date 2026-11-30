@@ -1,0 +1,84 @@
+document_id: MT-05
+run_id: 2026-11-30-m8-extract-test-r2
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 서버개발팀
+    id: TM03
+  object:
+    type: System
+    name: DB
+    id: SY11
+  props:
+    scope: operation
+  evidence_spans:
+  - DB 운영은 현재 서버개발팀이 맡고 있다.
+  confidence: 0.9
+  match: conflict
+  reviewers:
+  - TM03
+  - TM10
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: DB
+    id: SY11
+  object:
+    type: System
+    name: 서버 인프라
+    id: SY05
+  props: {}
+  evidence_spans:
+  - DB가 서버 인프라에 의존하는 구조라서, 인프라 쪽에 문제가 생기면 DB도 곧바로 영향을 받는다는 점을 다시 확인했다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+  - TM10
+- relation: ALIAS
+  subject:
+    type: System
+    name: 게임 DB
+    id: SY11
+  object:
+    type: Name
+    name: DB
+    id: null
+  props: {}
+  evidence_spans:
+  - DB 운영은 현재 서버개발팀이 맡고 있다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM03
+  - TM10
+dropped: []
+stats:
+  raw: 2
+  names_by_code: 2
+  names_to_llm: 1
+  names_by_llm: 1
+  kept: 3
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 927
+    output: 862
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.000549
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1010
+    output: 408
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.000305
+  stop_reason: end_turn
+cost_usd: 0.000854

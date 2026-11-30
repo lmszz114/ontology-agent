@@ -1,0 +1,283 @@
+{
+  "run": {
+    "scenario": "SC-S6-04",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:48:05.285888+09:00",
+    "finished_at": "2026-11-30T10:48:25.291234+09:00",
+    "seconds": 20.0,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "150723253fd40a428bcc873f6ee1dcb8",
+    "llm_calls": 6,
+    "usage": {
+      "input": 19718,
+      "output": 3144,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0035438,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "11eae7ef04dfba077e5694bea7d1c4a3f99688c157f1673e61f43aac793d924a",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r3",
+        "run_id": "2026-11-30-m8-extract-test-r3",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "af7cf6a2648a7e8fce781bd1febebaa25034a223254199d7bd4b7028b77ab6d4"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 217,
+        "dropped_new_entity": 9,
+        "default_prior": 0,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 30,
+        "args_from_location": 11,
+        "relationships": {
+          "OWNS": 17,
+          "DEPENDS_ON": 10,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 15,
+          "LOCATED_IN": 14,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 47
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 196,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "e61d699cef45fb252a8746f8038d424d8f7571f12c5d19d4426d38c5e9702873"
+  },
+  "outputs": [
+    {
+      "symptom": "S6",
+      "incident_id": "INC-3749ac85abd0",
+      "report_ids": [
+        "RP-bf2e373fa93d"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C17",
+          "rank": 1,
+          "score": 3,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E08",
+              "tool": "compare_probability",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "공개 페이지와 테이블은 3%로 같고, 오늘 실제 결과는 0.3%다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C15",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E05",
+              "tool": "query_table_change",
+              "args": {
+                "area": "probability"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 게임 데이터 테이블 확률 영역의 변경 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E08",
+              "tool": "compare_probability",
+              "args": {},
+              "result": "rule_out",
+              "detail": "공개 페이지와 테이블은 3%로 같고, 오늘 실제 결과는 0.3%다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5b7a784cffbc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6b5278ddc378",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-88dde6c2e273",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d16f443516eb",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-715140857a71",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c642fbabe609",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-7676984299cc",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-481e7a90f2da",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C17",
+          "tool": "compare_probability",
+          "check_id": "E08",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C15",
+          "tool": "query_table_change",
+          "check_id": "E05",
+          "args": {
+            "area": "probability"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S6 확률형 아이템 확률 표기 불일치 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C17 확률 모듈 로직 오류 (점수 3): inconclusive, 근거 ['E08']. E08 결과는 공개 페이지와 테이블 수치가 모두 3%로 같고, 오늘 실제 결과는 0.3%다. 판정 근거의 expect는 공개 수치와 테이블 수치가 이미 어긋나 있으면 로직 이전 단계 문제로 본다는 조건인데, 실제로는 두 수치가 일치하므로 이 조건이 성립하지 않는다. 따라서 로직 이전 단계 문제는 배제되지만, 그렇다고 C17 로직 오류가 확정되지도 않는다. 테이블은 정상이고 실제 적용만 10배 낮으므로 C17 또는 14:00 배포(CG-0) 등 로직 이후 단계 원인이 모두 가능하다. C17 판정에는 배포 CG-0의 변경 내용이나 서버 로그(E04) 등 추가 근거가 필요하다.\n-> 원인 C15 공개 페이지 표기 오류 (점수 2): rule_out, 근거 ['E05', 'E08']. E08(공개 수치, 테이블 수치, 실제 결과 비교)은 기존 조회 결과 K1을 재사용했다. K1에서 공개 페이지와 테이블 수치는 모두 3%로 같았고 오늘 실제 결과는 0.3%였다. 기대값은 공개 수치가 테이블과 달라야 하고 테이블 수치가 실제와 일치해야 하므로 두 조건이 모두 어긋난다. 공개 페이지 표기 오류라면 공개 수치만 테이블과 달라야 하는데 그렇지 않다. 또한 실제 결과가 테이블 수치와 다르므로 표기 문제가 아니라 실제 확률 적용 쪽의 문제가 의심된다. E05(확률 테이블 변경 이력)는 증상 시작 전 변경이 없다는 기대와 일치했다. 필수 근거 E08이 기대와 다르므로 C15 가설은 배제한다.\n-> 1차 담당 TM03",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C17']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

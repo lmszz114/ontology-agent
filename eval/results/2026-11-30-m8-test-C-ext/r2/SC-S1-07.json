@@ -1,0 +1,676 @@
+{
+  "run": {
+    "scenario": "SC-S1-07",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:25:07.589536+09:00",
+    "finished_at": "2026-11-30T10:26:32.334919+09:00",
+    "seconds": 84.7,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "a903080ca7aef0533d3fdb2654c8cd25",
+    "llm_calls": 46,
+    "usage": {
+      "input": 114545,
+      "output": 7803,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.015356000000000002,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "85e6afcca5de17a227aa11d65a3bc79b6affc9fbf6050423e424ca5d0e967d79",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r2",
+        "run_id": "2026-11-30-m8-extract-test-r2",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "47cf025e0426b47f75eacad9e43627b215abf2d88146b2ad68f7c2037a5e9f25"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 226,
+        "dropped_new_entity": 6,
+        "default_prior": 1,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 38,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 14,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 27,
+          "RESOLVED_BY": 44
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 199,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "44de3fc82d16b70b446ae79da7aef2441d356fb2fae12683d5ddfd7496f1f6d2"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-91c3b066155b",
+      "report_ids": [
+        "RP-95100b42797b",
+        "RP-e346618fbfe1",
+        "RP-c35e483e4f68",
+        "RP-08a7492a21a9",
+        "RP-3d1cda180caf",
+        "RP-dd7fdf60a034",
+        "RP-5d37e9f4e9d7",
+        "RP-7f6b68afbd99",
+        "RP-9ebe633733d5",
+        "RP-a8e5037866e2",
+        "RP-5b1e8519b4e7",
+        "RP-bd9d4825b4c1",
+        "RP-650c39124e92",
+        "RP-524e390078d8",
+        "RP-b127576aef52",
+        "RP-e113f8f0e0d4",
+        "RP-72862a2ec1f5",
+        "RP-b63b08efd0fa",
+        "RP-6b2d50b9a5c5",
+        "RP-5b272d1edd95",
+        "RP-e599506e4c2c",
+        "RP-58263893210e"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "scope": "some_users",
+      "severity": "SEV2",
+      "escalated": true,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 3,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "confirm",
+              "detail": "제보자들의 결제 승인 기록은 모두 정상이다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "confirm",
+              "detail": "21시 이후 특정 패키지 결제 건의 우편함 지급 기록이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 2,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        },
+        {
+          "cause_id": "C03",
+          "rank": 3,
+          "score": 1,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C02",
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P10"
+      ],
+      "resolved_conditions": [
+        "미지급"
+      ],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b520c35d7a8e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6abc88206c94",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-49ca36be563e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-8a841196ab78",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-cd0cda7b354b",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-65d183eaa92b",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-c1ae3d076e25",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-e63d7a5c1522",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A10",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-18ac1e3b5cb0",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-7d74fb737ef6",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-045dc5ebd84f",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-e346618fbfe1",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-95447e89f0f7"
+        },
+        {
+          "report_id": "RP-c35e483e4f68",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-030ab43bc5bd"
+        },
+        {
+          "report_id": "RP-08a7492a21a9",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-56c108ab669c"
+        },
+        {
+          "report_id": "RP-3d1cda180caf",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-15fe05769a34"
+        },
+        {
+          "report_id": "RP-dd7fdf60a034",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-9c90f6b764d6"
+        },
+        {
+          "report_id": "RP-5d37e9f4e9d7",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-d0af4b6d950a"
+        },
+        {
+          "report_id": "RP-7f6b68afbd99",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-019fc8d7e860"
+        },
+        {
+          "report_id": "RP-9ebe633733d5",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-b8016902a612"
+        },
+        {
+          "report_id": "RP-a8e5037866e2",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-f8496ad56bcd"
+        },
+        {
+          "report_id": "RP-5b1e8519b4e7",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-5b389c62b1d3"
+        },
+        {
+          "report_id": "RP-bd9d4825b4c1",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-887654d1f8aa"
+        },
+        {
+          "report_id": "RP-650c39124e92",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-930508b5c462"
+        },
+        {
+          "report_id": "RP-524e390078d8",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-54192b30ee83"
+        },
+        {
+          "report_id": "RP-b127576aef52",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-78e47c0194dd"
+        },
+        {
+          "report_id": "RP-e113f8f0e0d4",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-dcfbb2308dbd"
+        },
+        {
+          "report_id": "RP-72862a2ec1f5",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-a57cd9260437"
+        },
+        {
+          "report_id": "RP-b63b08efd0fa",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-f20007b9e686"
+        },
+        {
+          "report_id": "RP-6b2d50b9a5c5",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-4b5932cb1be4"
+        },
+        {
+          "report_id": "RP-5b272d1edd95",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7dd6c4a17560"
+        },
+        {
+          "report_id": "RP-e599506e4c2c",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-60e210094028"
+        },
+        {
+          "report_id": "RP-58263893210e",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-08a3d48c04ac"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "9.condition",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 some_users, 심각도 SEV2)\n-> 원인 C02 우편함 지급 누락 (점수 3): confirm, 근거 ['E01', 'E02']. E01(결제 기록 조회): 제보자들의 결제 승인 기록이 모두 정상으로 확인되어 expect(해당 건마다 결제 승인 기록이 남아 있다)와 일치한다. E02(우편함, 보상 지급 기록 조회): 21시 이후 특정 패키지 결제 건의 우편함 지급 기록이 없다고 확인되어 expect(같은 건에 대한 우편함 지급 기록이 없다)와 일치한다. required가 true인 두 근거가 모두 expect대로 나왔으므로 C02 우편함 지급 누락을 확정한다. 증상 S1, 영향 범위 some_users, 21:00 시작과도 시점이 맞는다.\n-> 1차 담당 TM03",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

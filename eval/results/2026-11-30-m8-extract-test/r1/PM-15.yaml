@@ -1,0 +1,220 @@
+document_id: PM-15
+run_id: 2026-11-30-m8-extract-test-r1
+candidates:
+- relation: MAY_BE_CAUSED_BY
+  subject:
+    type: SymptomType
+    name: 업데이트 후 콘텐츠 오류
+    id: S3
+  object:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  props:
+    prior: 중간
+  evidence_spans:
+  - 증상 분류로는 '업데이트 후 콘텐츠 오류'에 해당한다.
+  - 이런 증상의 원인 후보 중 하나가 클라이언트 로직 오류이며, 통상 가능성은 중간 정도로 본다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM04
+- relation: OBSERVED_IN
+  subject:
+    type: SymptomType
+    name: 업데이트 후 콘텐츠 오류
+    id: S3
+  object:
+    type: System
+    name: 인벤토리 화면
+    id: null
+  props: {}
+  evidence_spans:
+  - 인벤토리 화면이 멈추는 문제가 나타났다.
+  confidence: 0.5
+  match: new
+  reviewers:
+  - TM05
+- relation: OWNS
+  subject:
+    type: Team
+    name: 클라팀
+    id: TM04
+  object:
+    type: System
+    name: 게임 클라
+    id: SY18
+  props:
+    scope: logic
+  evidence_spans:
+  - 클라 로직은 클라팀이 맡는다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM04
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: 게임 클라
+    id: SY18
+  object:
+    type: System
+    name: 통합 런처(패치 서버)
+    id: SY08
+  props: {}
+  evidence_spans:
+  - 클라는 통합 런처(패치 서버)에 의존하므로 패치 서버에 문제가 생기면 클라에도 영향이 간다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM04
+  - TM09
+  - TM10
+- relation: LOCATED_IN
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: System
+    name: 게임 클라
+    id: SY18
+  props:
+    scope: logic
+  evidence_spans:
+  - 원인은 클라이언트 로직 오류, 곧 게임 클라 로직 쪽 문제다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM04
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: EvidenceCheck
+    name: 배포 이력 조회
+    id: E06
+  props:
+    required: true
+    expect: 증상이 시작되기 전에 클라이언트 패치 이력이 있다
+  evidence_spans:
+  - 먼저 배포 이력을 조회해 보니 증상이 시작되기 전에 클라이언트 패치 이력이 있었다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM04
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: EvidenceCheck
+    name: QA 재현 확인
+    id: E12
+  props:
+    required: true
+    expect: 같은 조건에서 증상이 재현된다
+  evidence_spans:
+  - 다음으로 QA가 같은 조건에서 증상을 재현했다.
+  - 이 역시 같은 원인일 때 기대하는 결과다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM04
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: Procedure
+    name: 긴급 점검
+    id: P4
+  props: {}
+  evidence_spans:
+  - '**긴급 점검:** 해당 절차를 열어 대응했다.'
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM04
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: Procedure
+    name: 원인 수정·반영
+    id: P10
+  props: {}
+  evidence_spans:
+  - 클라팀이 로직을 수정하고 반영하는 절차를 열었다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM04
+- relation: ALIAS
+  subject:
+    type: Team
+    name: 클라이언트개발팀
+    id: TM04
+  object:
+    type: Name
+    name: 클라팀
+    id: null
+  props: {}
+  evidence_spans:
+  - 클라 로직은 클라팀이 맡는다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM04
+- relation: ALIAS
+  subject:
+    type: System
+    name: 게임 클라이언트
+    id: SY18
+  object:
+    type: Name
+    name: 게임 클라
+    id: null
+  props: {}
+  evidence_spans:
+  - 원인은 클라이언트 로직 오류, 곧 게임 클라 로직 쪽 문제다. 패치로 들어간 클라 로직에 결함이 있었고, 그 영향이 인벤토리 화면에서 증상으로
+    나타난 것으로 정리한다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM04
+dropped: []
+stats:
+  raw: 9
+  names_by_code: 12
+  names_to_llm: 4
+  names_by_llm: 3
+  kept: 11
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1274
+    output: 4475
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0023902
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1518
+    output: 189
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0002463
+  stop_reason: end_turn
+cost_usd: 0.002636

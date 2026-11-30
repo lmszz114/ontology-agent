@@ -1,0 +1,876 @@
+{
+  "run": {
+    "scenario": "SC-S4-04",
+    "split": "test",
+    "config": "B",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T12:31:33.621422+09:00",
+    "finished_at": "2026-11-30T12:32:47.455030+09:00",
+    "seconds": 73.8,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "1ca958c7b43e7a7dd92b1a9d1bc0e07f",
+    "llm_calls": 15,
+    "usage": {
+      "input": 48976,
+      "output": 11859,
+      "cache_read": 55708,
+      "cache_write_5m": 25659,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.014591555,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-b-v3",
+    "search_settings": {
+      "scheme": "fixed",
+      "rerank": true,
+      "k": 10
+    },
+    "voyage_usage": {
+      "calls": 9,
+      "embed_tokens": 60,
+      "rerank_tokens": 83665
+    },
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "retrieval_index": {
+      "corpus_hash": "9faf0c45fe22fd6a475c9926bc558b20b7ad81ebfa12a9f6062b0249fa2ae0f7",
+      "model": "voyage-4"
+    },
+    "git_commit": "40de912778c2d06288a44355611c35affe18d359",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "4a5ac90b4d7ab286e1981acf260704f9e6e454d5c3b3b610b51af53196215756"
+  },
+  "outputs": [
+    {
+      "symptom": "S4",
+      "incident_id": "INC-0c667dfc86ca",
+      "report_ids": [
+        "RP-49280c2d51a3"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C11",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY15"
+              },
+              "result": "rule_out",
+              "detail": "이벤트 시스템 설정은 지난주 이후 변경이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C12",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "confirm",
+              "detail": "주말 이벤트 보상 우편이 1인당 설정 수량의 3배로 지급됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY15"
+              },
+              "result": "confirm",
+              "detail": "이벤트 시스템에서 지급 재시도 중복 처리 오류 로그가 있다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C12",
+      "primary_team": "TM03",
+      "collaborators": [
+        {
+          "team_id": "TM01",
+          "why": "같은 시스템의 다른 부분 담당"
+        }
+      ],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [
+        "과지급"
+      ],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6629297b7ccd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-475819781f7f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-cb148c835830",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d748e7bc1c51",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "auto",
+          "status": "pending_approval",
+          "gate_blocked": true,
+          "run_id": "AR-9e257565830e",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-42f4452c93e1",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b3b6a787af53",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-f5028d3aeece",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY15"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C12",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C12",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY15"
+          },
+          "is_error": false
+        },
+        {
+          "step": "9.condition",
+          "cause_id": "C12",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S4 이벤트 보상 오지급, 과지급 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C11 이벤트 설정 오류 (점수 3): rule_out, 근거 ['E07']. E07(query_config_change, SY15) 조회 결과 이벤트 시스템 설정은 지난주 이후 변경이 없었다. 판정 근거 E07은 필수(required=true) 확정 조건이며 기대값은 '증상 시작 전에 이벤트 설정 변경 이력이 있다'였으나, 실제 결과는 변경 이력이 없어 기대와 다르다. 필수 근거가 기대와 다르므로 C11 이벤트 설정 오류는 배제된다. 다만 조회 결과가 '지난주 이후'라는 기간만 제시하므로, 증상 시작 시점(2027-01-20 10:30) 이전 변경 여부의 정확한 기간 경계는 추가 확인이 있으면 더 정확해진다.\n-> 원인 C12 이벤트 지급 로직 오류 (점수 2): confirm, 근거 ['E02', 'E04']. E02(우편함·보상 지급 기록)에서 주말 이벤트 보상 우편이 설정 수량의 3배로 지급된 것으로 확인되어, required 기준인 '지급 기록이 이벤트 설정과 다르다(누락 또는 중복)'와 일치한다. E04(서버 오류 로그, SY15)에서 이벤트 시스템의 지급 재시도 중복 처리 오류 로그가 확인되어 '이벤트 시스템에 지급 처리 오류 로그가 있다'는 expect와 일치한다. 두 필수 근거가 모두 expect와 맞으므로 C12(이벤트 지급 로직 오류)로 확정한다. K1(SY15 설정 변경 없음)은 지급 로직 오류 가설과 모순되지 않으며 설정 실수 가능성을 낮춘다. 참고: 판정 근거 E02의 tool이 query_reports로 적혀 있었으나 이는 접수 내역(E15) 조회 도구라 E02 기능과 맞지 않아, E02 기능에 해당하는 query_mailbox_log를 대신 호출했다. 회수 여부 및 공지 판단은 이 진단 범위 밖이다.\n-> 1차 담당 TM03",
+      "needs_human": [],
+      "retrieved_docs": [
+        "CH-06",
+        "PM-05",
+        "PM-17",
+        "RB-02",
+        "K",
+        "PM-12",
+        "RB-01",
+        "MT-02",
+        "CH-13",
+        "PM-11",
+        "PM-22",
+        "PM-13",
+        "RB-05",
+        "RB-07",
+        "RB-04",
+        "PM-10",
+        "PM-08",
+        "PM-25",
+        "PM-03",
+        "PM-09",
+        "RB-03",
+        "PM-16",
+        "PM-07",
+        "PM-20",
+        "PM-21",
+        "PM-04"
+      ],
+      "retrieval": {
+        "incident_id": "INC-0c667dfc86ca",
+        "settings": {
+          "scheme": "fixed",
+          "rerank": true,
+          "k": 10
+        },
+        "docs": [
+          "CH-06",
+          "PM-05",
+          "PM-17",
+          "RB-02",
+          "K",
+          "PM-12",
+          "RB-01",
+          "MT-02",
+          "CH-13",
+          "PM-11",
+          "PM-22",
+          "PM-13",
+          "RB-05",
+          "RB-07",
+          "RB-04",
+          "PM-10",
+          "PM-08",
+          "PM-25",
+          "PM-03",
+          "PM-09",
+          "RB-03",
+          "PM-16",
+          "PM-07",
+          "PM-20",
+          "PM-21",
+          "PM-04"
+        ],
+        "chunks": [
+          {
+            "chunk_id": "fixed:CH-06:001",
+            "doc_id": "CH-06",
+            "score": 0.8802133798599243
+          },
+          {
+            "chunk_id": "fixed:PM-05:002",
+            "doc_id": "PM-05",
+            "score": 0.86431485414505
+          },
+          {
+            "chunk_id": "fixed:CH-06:002",
+            "doc_id": "CH-06",
+            "score": 0.8340374231338501
+          },
+          {
+            "chunk_id": "fixed:PM-05:001",
+            "doc_id": "PM-05",
+            "score": 0.8325734734535217
+          },
+          {
+            "chunk_id": "fixed:PM-05:003",
+            "doc_id": "PM-05",
+            "score": 0.8053928017616272
+          },
+          {
+            "chunk_id": "fixed:PM-17:003",
+            "doc_id": "PM-17",
+            "score": 0.7755955457687378
+          },
+          {
+            "chunk_id": "fixed:PM-17:001",
+            "doc_id": "PM-17",
+            "score": 0.7455551624298096
+          },
+          {
+            "chunk_id": "fixed:RB-02:002",
+            "doc_id": "RB-02",
+            "score": 0.7434161901473999
+          },
+          {
+            "chunk_id": "fixed:RB-02:001",
+            "doc_id": "RB-02",
+            "score": 0.7388746738433838
+          },
+          {
+            "chunk_id": "fixed:PM-17:002",
+            "doc_id": "PM-17",
+            "score": 0.6664001941680908
+          }
+        ],
+        "extra": [
+          {
+            "question": [
+              "checks",
+              "C11"
+            ],
+            "query": "C11 이벤트 설정 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:028",
+                "doc_id": "K",
+                "score": 0.8045210242271423
+              },
+              {
+                "chunk_id": "fixed:PM-05:002",
+                "doc_id": "PM-05",
+                "score": 0.8031241297721863
+              },
+              {
+                "chunk_id": "fixed:PM-05:001",
+                "doc_id": "PM-05",
+                "score": 0.711300790309906
+              },
+              {
+                "chunk_id": "fixed:PM-17:002",
+                "doc_id": "PM-17",
+                "score": 0.7094113826751709
+              },
+              {
+                "chunk_id": "fixed:PM-12:002",
+                "doc_id": "PM-12",
+                "score": 0.6504814624786377
+              },
+              {
+                "chunk_id": "fixed:CH-06:001",
+                "doc_id": "CH-06",
+                "score": 0.617502748966217
+              },
+              {
+                "chunk_id": "fixed:K:019",
+                "doc_id": "K",
+                "score": 0.5823162794113159
+              },
+              {
+                "chunk_id": "fixed:RB-01:002",
+                "doc_id": "RB-01",
+                "score": 0.5705121755599976
+              },
+              {
+                "chunk_id": "fixed:MT-02:002",
+                "doc_id": "MT-02",
+                "score": 0.5630557537078857
+              },
+              {
+                "chunk_id": "fixed:CH-13:001",
+                "doc_id": "CH-13",
+                "score": 0.5618900060653687
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C12"
+            ],
+            "query": "C12 이벤트 지급 로직 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-17:002",
+                "doc_id": "PM-17",
+                "score": 0.8692509531974792
+              },
+              {
+                "chunk_id": "fixed:K:029",
+                "doc_id": "K",
+                "score": 0.8600040078163147
+              },
+              {
+                "chunk_id": "fixed:CH-13:001",
+                "doc_id": "CH-13",
+                "score": 0.7488345503807068
+              },
+              {
+                "chunk_id": "fixed:PM-17:001",
+                "doc_id": "PM-17",
+                "score": 0.7459140419960022
+              },
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.6918984651565552
+              },
+              {
+                "chunk_id": "fixed:PM-05:002",
+                "doc_id": "PM-05",
+                "score": 0.6643275022506714
+              },
+              {
+                "chunk_id": "fixed:PM-17:003",
+                "doc_id": "PM-17",
+                "score": 0.6523746252059937
+              },
+              {
+                "chunk_id": "fixed:K:030",
+                "doc_id": "K",
+                "score": 0.6383291482925415
+              },
+              {
+                "chunk_id": "fixed:K:019",
+                "doc_id": "K",
+                "score": 0.6254288554191589
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.6162089705467224
+              }
+            ]
+          },
+          {
+            "question": [
+              "owner",
+              "C12"
+            ],
+            "query": "C12 이벤트 지급 로직 오류 원인의 위치 시스템과 담당 팀",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-17:002",
+                "doc_id": "PM-17",
+                "score": 0.8518133759498596
+              },
+              {
+                "chunk_id": "fixed:PM-17:003",
+                "doc_id": "PM-17",
+                "score": 0.7732018232345581
+              },
+              {
+                "chunk_id": "fixed:K:029",
+                "doc_id": "K",
+                "score": 0.769469141960144
+              },
+              {
+                "chunk_id": "fixed:PM-05:002",
+                "doc_id": "PM-05",
+                "score": 0.7101539969444275
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.7041639685630798
+              },
+              {
+                "chunk_id": "fixed:CH-13:001",
+                "doc_id": "CH-13",
+                "score": 0.6903722286224365
+              },
+              {
+                "chunk_id": "fixed:CH-13:002",
+                "doc_id": "CH-13",
+                "score": 0.6869144439697266
+              },
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.6797823309898376
+              },
+              {
+                "chunk_id": "fixed:PM-17:001",
+                "doc_id": "PM-17",
+                "score": 0.664447546005249
+              },
+              {
+                "chunk_id": "fixed:K:019",
+                "doc_id": "K",
+                "score": 0.6627370119094849
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P1"
+            ],
+            "query": "P1 장애 접수와 분류 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.9024322628974915
+              },
+              {
+                "chunk_id": "fixed:K:041",
+                "doc_id": "K",
+                "score": 0.8025624752044678
+              },
+              {
+                "chunk_id": "fixed:K:010",
+                "doc_id": "K",
+                "score": 0.6091277003288269
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.5152330994606018
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.5142309069633484
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.48816415667533875
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.4729377329349518
+              },
+              {
+                "chunk_id": "fixed:K:025",
+                "doc_id": "K",
+                "score": 0.43379199504852295
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.4286663234233856
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.4284055829048157
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P3"
+            ],
+            "query": "P3 긴급 공지 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8781497478485107
+              },
+              {
+                "chunk_id": "fixed:RB-04:002",
+                "doc_id": "RB-04",
+                "score": 0.7736709713935852
+              },
+              {
+                "chunk_id": "fixed:RB-04:001",
+                "doc_id": "RB-04",
+                "score": 0.7616673111915588
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.7113628387451172
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.688011109828949
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6807145476341248
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6731646060943604
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.6685264706611633
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.6683207154273987
+              },
+              {
+                "chunk_id": "fixed:PM-22:003",
+                "doc_id": "PM-22",
+                "score": 0.664243757724762
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P4"
+            ],
+            "query": "P4 긴급 점검 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8817830681800842
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.8322836756706238
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.8178049325942993
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6709524393081665
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6666460633277893
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.6545265913009644
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.6530694365501404
+              },
+              {
+                "chunk_id": "fixed:PM-03:003",
+                "doc_id": "PM-03",
+                "score": 0.6514421701431274
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.6493677496910095
+              },
+              {
+                "chunk_id": "fixed:PM-09:003",
+                "doc_id": "PM-09",
+                "score": 0.6491991877555847
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedures",
+              "C12",
+              "SEV2"
+            ],
+            "query": "C12 이벤트 지급 로직 오류 원인 확정 뒤 여는 대응 절차와 조치, SEV2 등급 절차",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-17:003",
+                "doc_id": "PM-17",
+                "score": 0.8009669184684753
+              },
+              {
+                "chunk_id": "fixed:PM-17:002",
+                "doc_id": "PM-17",
+                "score": 0.7674242258071899
+              },
+              {
+                "chunk_id": "fixed:K:029",
+                "doc_id": "K",
+                "score": 0.7209831476211548
+              },
+              {
+                "chunk_id": "fixed:PM-11:003",
+                "doc_id": "PM-11",
+                "score": 0.703361988067627
+              },
+              {
+                "chunk_id": "fixed:RB-02:002",
+                "doc_id": "RB-02",
+                "score": 0.6946008801460266
+              },
+              {
+                "chunk_id": "fixed:PM-17:001",
+                "doc_id": "PM-17",
+                "score": 0.6695703268051147
+              },
+              {
+                "chunk_id": "fixed:PM-05:002",
+                "doc_id": "PM-05",
+                "score": 0.6448636054992676
+              },
+              {
+                "chunk_id": "fixed:RB-01:002",
+                "doc_id": "RB-01",
+                "score": 0.6440935730934143
+              },
+              {
+                "chunk_id": "fixed:RB-02:001",
+                "doc_id": "RB-02",
+                "score": 0.6396076083183289
+              },
+              {
+                "chunk_id": "fixed:CH-13:001",
+                "doc_id": "CH-13",
+                "score": 0.5871664881706238
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P10"
+            ],
+            "query": "P10 원인 수정과 반영 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.8911455869674683
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.8717968463897705
+              },
+              {
+                "chunk_id": "fixed:RB-03:002",
+                "doc_id": "RB-03",
+                "score": 0.8447020649909973
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.7601442337036133
+              },
+              {
+                "chunk_id": "fixed:PM-16:003",
+                "doc_id": "PM-16",
+                "score": 0.7005679607391357
+              },
+              {
+                "chunk_id": "fixed:PM-07:003",
+                "doc_id": "PM-07",
+                "score": 0.6918901801109314
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.6912475824356079
+              },
+              {
+                "chunk_id": "fixed:PM-20:003",
+                "doc_id": "PM-20",
+                "score": 0.688998281955719
+              },
+              {
+                "chunk_id": "fixed:PM-21:003",
+                "doc_id": "PM-21",
+                "score": 0.6820456385612488
+              },
+              {
+                "chunk_id": "fixed:PM-04:003",
+                "doc_id": "PM-04",
+                "score": 0.6771716475486755
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "unclassified": []
+}

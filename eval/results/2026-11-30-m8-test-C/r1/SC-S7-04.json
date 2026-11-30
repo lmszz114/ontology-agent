@@ -1,0 +1,333 @@
+{
+  "run": {
+    "scenario": "SC-S7-04",
+    "split": "test",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T09:35:32.471926+09:00",
+    "finished_at": "2026-11-30T09:35:52.321693+09:00",
+    "seconds": 19.8,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "d602123d10d5d79a8ec6cae974e97714",
+    "llm_calls": 8,
+    "usage": {
+      "input": 27585,
+      "output": 2594,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0040555,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "607a72745c606a8fc8903340d821b4ec8573d57f",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "6df7b9028892ac2ca255dbb39e9531f8c6ab50eb893ffb9aa6f2d1cf5f1a4d75"
+  },
+  "outputs": [
+    {
+      "symptom": "S7",
+      "incident_id": "INC-606009cde3dc",
+      "report_ids": [
+        "RP-55f6de4b2bd7"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C18",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY14"
+              },
+              "result": "rule_out",
+              "detail": "거래소 서버 오류 로그는 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY14"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 거래소 배포 이력이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C19",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY11"
+              },
+              "result": "rule_out",
+              "detail": "게임 DB 자원 지표는 평소 범위다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C14",
+          "rank": 3,
+          "score": 1,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E11",
+              "tool": "query_account_activity",
+              "args": {},
+              "result": "confirm",
+              "detail": "6월드 거래소 거래량의 80%가 신규 계정 9개에서 나왔다",
+              "reused": false
+            },
+            {
+              "check_id": "E10",
+              "tool": "query_currency_supply",
+              "args": {},
+              "result": "confirm",
+              "detail": "6월드 골드 유통량이 평소보다 크게 늘었다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C14",
+      "primary_team": "TM11",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P7",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-745755fce41e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ea12e59c6122",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e644191b624d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1a148d0a539f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-f51ebacb79b5",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6910e069ebc2",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-0e1eae65c777",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-9bcedad32362",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-35269a16090f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-22ae8f09016f",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A11",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-ac38dce7fc5f",
+          "required_approver_teams": [
+            "TM06",
+            "TM11"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C18",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY14"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C18",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY14"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C19",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY11"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C14",
+          "tool": "query_account_activity",
+          "check_id": "E11",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C14",
+          "tool": "query_currency_supply",
+          "check_id": "E10",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S7 거래소 장애 (영향 범위 one_world, 심각도 SEV2)\n-> 원인 C18 거래소 서버 오류 (점수 3): rule_out, 근거 ['E04', 'E06']. E04(SY14 서버 오류 로그 조회) 결과 거래소 서버 오류 로그가 없어 기대값 '증상과 관련된 오류 로그가 있다'와 다르다. E06(SY14 배포 이력 조회) 결과 증상 시작 전 거래소 배포 이력이 없어 기대값 '증상 시작 전 거래소 배포 이력이 있다'와 다르다. 두 필수 근거 중 하나라도 기대와 다르므로 C18 거래소 서버 오류 가설은 배제된다. 다만 이 판정은 거래소 서버 오류에 대한 것이며, 거래 실패와 골드 시세 급락의 원인 자체는 이 결과만으로 설명되지 않는다.\n-> 원인 C19 게임 DB 부하 (점수 2): rule_out, 근거 ['E09']. 판정 근거 E09(query_resource_metrics, system SY11)는 required=true이며 expect는 '게임 DB 자원(부하) 지표가 한계에 가깝거나 넘었다'였다. 조회 결과는 '게임 DB 자원 지표는 평소 범위다'로, expect와 다르다. 확정 조건이 하나라도 어긋나면 배제이므로 C19 게임 DB 부하 가설은 배제된다. K1(거래소 서버 오류 로그 없음)과 K2(증상 시작 전 거래소 배포 없음)는 이 가설의 판정 근거가 아니므로 판단에 사용하지 않았다.\n-> 원인 C14 어뷰징 (불법 프로그램, 악용) (점수 1): confirm, 근거 ['E11', 'E10']. E11(required, expect: 소수 계정에 거래와 행동이 집중돼 있다) 결과 6월드 거래소 거래량의 80%가 신규 계정 9개에서 나왔다는 값이 나와 expect와 일치한다. 필수 근거가 하나뿐이고 이것이 expect와 맞으므로 C14 어뷰징 가설은 확정된다. 참고용 E10 결과(6월드 골드 유통량 평소보다 크게 증가)는 골드 시세 급락과 맞물리는 정황이지만 확정·배제에는 쓰지 않았다. 기존 K1(거래소 서버 오류 로그 없음), K2(증상 전 거래소 배포 없음), K3(게임 DB 자원 지표 평소 범위)는 서버 장애나 배포 원인을 배제하는 참고 근거로 재사용했다. 회수 범위와 대상 계정 확인은 별도 조치로 진행이 필요하다.\n-> 1차 담당 TM11",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

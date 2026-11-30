@@ -1,0 +1,344 @@
+{
+  "run": {
+    "scenario": "SC-S4-01",
+    "split": "dev",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-29T20:51:16.899604+09:00",
+    "finished_at": "2026-11-29T20:51:41.649797+09:00",
+    "seconds": 24.8,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "89bd8cdbb25ca1f56de738063819487c",
+    "llm_calls": 7,
+    "usage": {
+      "input": 23664,
+      "output": 4131,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0044319,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-29-m8-extract-dev",
+    "knowledge_graph": {
+      "hash": "d776a61d22d99fa3147c2b21667395215ec8dcacdaee1e84502896a7f820e817",
+      "source": {
+        "folder": "eval/results/2026-11-29-m8-extract-dev",
+        "rep": "r3",
+        "run_id": "2026-11-29-m8-extract-dev-r3",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "510e6990e548efe983149218d4876990d24cfb60ff8b9907dbf28314e08b2a03"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 174,
+        "dropped_new_entity": 7,
+        "default_prior": 5,
+        "no_scope": 1,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 7,
+        "aliases_added": 28,
+        "args_from_location": 6,
+        "relationships": {
+          "OWNS": 13,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 6,
+          "MAY_BE_CAUSED_BY": 13,
+          "LOCATED_IN": 9,
+          "CHECKED_BY": 19,
+          "RESOLVED_BY": 37
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 167,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "9f819527ad07426395886054e55095f2fa88a42a",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "990c85fbde0fb2307bed4907a4230b570d12f65c4244f50e7f195a0464920df0"
+  },
+  "outputs": [
+    {
+      "symptom": "S4",
+      "incident_id": "INC-de673f3c7f7c",
+      "report_ids": [
+        "RP-0002baaf01c3"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH03",
+        "channel_name": "사내 메신저, 메일",
+        "role_id": "RL03",
+        "role_name": "접수 분류 담당",
+        "team_id": "TM05",
+        "team_name": "개발PM팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C11",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "출석 이벤트 달성자의 보상 지급 기록이 설정된 수량의 두 배로 남아 있다",
+              "reused": false
+            },
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 캐시 상점 설정 변경 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY15"
+              },
+              "result": "rule_out",
+              "detail": "오늘 15:50에 출석 이벤트의 보상 수량 설정이 수정됐다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "출석 이벤트 달성자의 보상 지급 기록이 설정된 수량의 두 배로 남아 있다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C02",
+          "rank": 3,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "결제 승인 기록이 있다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "출석 이벤트 달성자의 보상 지급 기록이 설정된 수량의 두 배로 남아 있다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 4,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5a5f701c0943",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-0ad02b2f6acd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ed4c4d35c7d0",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c1d3d99d7c70",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a548bdaf272d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-bb5a01bf9e47",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-d1b875425294",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-7d8b02af3513",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY15"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S4 이벤트 보상 오지급, 과지급 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C11 이벤트 설정 오류 (점수 3): rule_out, 근거 ['E02', 'E07', 'E07']. E02(required) 우편함·보상 지급 기록은 출석 이벤트 달성자의 보상이 설정 수량의 두 배로 남아 있다고 나왔다. 이 가설의 expect는 실제 미지급 상태일 때 이 원인으로 절차를 연다는 것인데, 결과는 미지급이 아니라 중복 지급이므로 expect와 다르다. E07(required)은 SY12에서 증상 전 캐시 상점 설정 변경이 없었고, SY15에서는 오늘 15:50에 출석 이벤트 보상 수량 설정이 수정된 것으로 나와 증상 시작(16:25) 전 이벤트 설정 변경 이력이 있다는 expect와 맞았다. 필수 근거 중 E02가 expect와 다르므로 확정 조건을 충족하지 못해 C11은 배제된다. 다만 15:50 보상 수량 수정과 중복 지급의 관계는 이 두 근거만으로 설명되지 않으므로, 이후 원인 판단에서는 수정된 설정 값과 중복 지급 기록을 대조하는 추가 확인이 필요하다.\n-> 원인 C01 결제 승인, 기록 오류 (점수 2): rule_out, 근거 ['E02']. E02 판정 근거의 expect는 '실제로 미지급 상태이면 이 원인으로 절차를 연다'이다. 이미 조회한 K1 결과는 출석 이벤트 달성자의 보상 지급 기록이 설정 수량의 두 배로 남아 있다는 것으로, 미지급이 아니라 중복 지급 상태다. 따라서 expect 조건(미지급)이 충족되지 않아 C01 결제 승인, 기록 오류 절차는 열리지 않으며 이 가설은 배제된다. 단일 필수 근거라 재조회는 하지 않았다. 참고로 K3에서 오늘 15:50에 출석 이벤트의 보상 수량 설정이 수정된 기록이 확인되어 증상 시작(16:25) 이전 설정 변경과 중복 지급의 연관을 별도로 볼 필요가 있다. K2에서는 캐시 상점 설정 변경이 없었다.\n-> 원인 C02 우편함 지급 누락 (점수 2): rule_out, 근거 ['E01', 'E02']. 가설 C02(우편함 지급 누락)의 필수 근거 E02는 기대값이 '메일함에 지급 기록이 없다'인데, 이미 조회된 K1 결과는 출석 이벤트 달성자의 보상 지급 기록이 설정 수량의 두 배로 남아 있다는 것이었다. 지급이 누락된 것이 아니라 과다 지급된 것이므로 기대와 불일치한다. 필수 근거 하나라도 기대와 다르면 배제이므로 rule_out이다. E01은 결제 승인 기록이 있다는 결과만 나와 중복 결제나 취소 건이 없다는 기대를 직접 확인하지 못했지만, 확정 조건이 아니므로 배제 판단에는 영향이 없다. K3에서 오늘 15:50에 출석 이벤트 보상 수량 설정이 수정된 점은 중복 지급의 유력한 원인 후보이지만 이번 가설의 판정 근거가 아니므로 별도 검토가 필요하다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C03']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

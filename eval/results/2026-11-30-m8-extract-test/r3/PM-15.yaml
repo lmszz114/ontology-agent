@@ -1,0 +1,204 @@
+document_id: PM-15
+run_id: 2026-11-30-m8-extract-test-r3
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 클라팀
+    id: TM04
+  object:
+    type: System
+    name: 클라 로직
+    id: null
+  props:
+    scope: logic
+  evidence_spans:
+  - 클라 로직은 클라팀이 맡는다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM05
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: 클라
+    id: SY18
+  object:
+    type: System
+    name: 통합 런처(패치 서버)
+    id: SY08
+  props: {}
+  evidence_spans:
+  - 클라는 통합 런처(패치 서버)에 의존하므로 패치 서버에 문제가 생기면 클라에도 영향이 간다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM04
+  - TM09
+  - TM10
+- relation: MAY_BE_CAUSED_BY
+  subject:
+    type: SymptomType
+    name: 업데이트 후 콘텐츠 오류
+    id: S3
+  object:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  props:
+    prior: 중간
+  evidence_spans:
+  - 이런 증상의 원인 후보 중 하나가 클라이언트 로직 오류이며, 통상 가능성은 중간 정도로 본다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM04
+- relation: LOCATED_IN
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: System
+    name: 클라 로직
+    id: null
+  props:
+    scope: logic
+  evidence_spans:
+  - 원인은 클라이언트 로직 오류, 곧 게임 클라 로직 쪽 문제다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM05
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: EvidenceCheck
+    name: 배포 이력 조회
+    id: E06
+  props:
+    required: true
+    expect: 증상이 시작되기 전에 클라이언트 패치 이력이 있다.
+  evidence_spans:
+  - 먼저 배포 이력을 조회해 보니 증상이 시작되기 전에 클라이언트 패치 이력이 있었다.
+  - 패치가 증상보다 앞선다는 점은 클라이언트 로직 오류일 때 나타나는 결과와 같다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM04
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 클라이언트 로직 오류
+    id: C09
+  object:
+    type: EvidenceCheck
+    name: QA 재현 확인
+    id: E12
+  props:
+    required: true
+    expect: 같은 조건에서 증상이 재현된다.
+  evidence_spans:
+  - 다음으로 QA가 같은 조건에서 증상을 재현했다.
+  - 이 역시 같은 원인일 때 기대하는 결과다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM04
+- relation: ALIAS
+  subject:
+    type: Team
+    name: 클라이언트개발팀
+    id: TM04
+  object:
+    type: Name
+    name: 클라팀
+    id: null
+  props: {}
+  evidence_spans:
+  - 클라 로직은 클라팀이 맡는다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM04
+- relation: ALIAS
+  subject:
+    type: System
+    name: 게임 클라이언트
+    id: SY18
+  object:
+    type: Name
+    name: 클라
+    id: null
+  props: {}
+  evidence_spans:
+  - 클라는 통합 런처(패치 서버)에 의존하므로 패치 서버에 문제가 생기면 클라에도 영향이 간다.
+  confidence: 0.85
+  match: new
+  reviewers:
+  - TM04
+dropped:
+- reason: 근거 문장이 원문에 없다
+  raw:
+    relation: RESOLVED_BY
+    subject_type: Cause
+    subject_name: 클라이언트 로직 오류
+    object_type: Procedure
+    object_name: 긴급 점검
+    scope: ''
+    area: ''
+    prior: ''
+    required: ''
+    expect: ''
+    condition: ''
+    evidence:
+    - 클라이언트 로직 오류가 원인이면 여는 절차에 따라 두 가지를 진행했다.
+    - '긴급 점검: 해당 절차를 열어 대응했다.'
+    confidence: 0.75
+- reason: 근거 문장이 원문에 없다
+  raw:
+    relation: RESOLVED_BY
+    subject_type: Cause
+    subject_name: 클라이언트 로직 오류
+    object_type: Procedure
+    object_name: 원인 수정과 반영
+    scope: ''
+    area: ''
+    prior: ''
+    required: ''
+    expect: ''
+    condition: ''
+    evidence:
+    - '원인 수정과 반영: 클라팀이 로직을 수정하고 반영하는 절차를 열었다.'
+    confidence: 0.75
+stats:
+  raw: 8
+  names_by_code: 8
+  names_to_llm: 3
+  names_by_llm: 2
+  kept: 8
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1274
+    output: 2919
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0016122
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1286
+    output: 418
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.00033759999999999997
+  stop_reason: end_turn
+cost_usd: 0.00195

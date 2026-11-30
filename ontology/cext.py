@@ -95,12 +95,16 @@ def check_ext_uri(ext: str | None = None, dev: str | None = None) -> None:
         raise CextError(f"C-ext DB({ext})가 개발용 DB({dev})와 같은 서버다. 개발용 그래프를 덮어쓰게 된다")
 
 
-def load_candidates(folder: Path, rep: str) -> tuple[list[dict], dict]:
-    """추출 결과 폴더의 한 반복에서 후보를 읽는다. 문서를 모두 돈 반복이어야 한다. (후보, 출처 정보)를 돌려준다."""
+def load_candidates(folder: Path, rep: str, split: str = "dev") -> tuple[list[dict], dict]:
+    """추출 결과 폴더의 한 반복에서 후보를 읽는다. 문서를 모두 돈 반복이어야 한다. (후보, 출처 정보)를 돌려준다.
+
+    split은 이 그래프로 진단할 시나리오의 세트다. 추출한 문서의 세트가 같아야 한다. dev 시나리오를 test 문서로
+    만든 그래프로 돌리면 test 문서가 dev 작업에 새고, test 시나리오는 test 문서 묶음으로 돌리는 것이 설계다 (4단계 4-2)
+    """
     folder = Path(folder)
     run = yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8"))
-    if run.get("split") != "dev":
-        raise CextError(f"{folder}: dev 문서 추출 결과만 쓴다 (split={run.get('split')})")
+    if run.get("split") != split:
+        raise CextError(f"{folder}: {split} 시나리오에는 {split} 문서 추출 결과만 쓴다 (split={run.get('split')})")
     reps = sorted(p for p in folder.glob("r*") if p.is_dir())
     found = {p.name: {f.stem for f in p.glob("*.yaml")} for p in reps}
     if rep not in found:
@@ -240,7 +244,7 @@ def cext_hash(seed: dict, source: dict) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def load_cext(driver, seed: dict, folder: Path, rep: str) -> dict:
+def load_cext(driver, seed: dict, folder: Path, rep: str, split: str = "dev") -> dict:
     """추출 결과 한 반복으로 C-ext 그래프를 만들어 driver의 DB에 덮어쓴다. 사건 계층과 추출 계층은 건드리지 않는다.
 
     추출 때의 시드와 지금 시드가 다르면 멈춘다. 이름 정규화의 기준 K가 달라진다.
@@ -248,7 +252,7 @@ def load_cext(driver, seed: dict, folder: Path, rep: str) -> dict:
     from ontology.apply_schema import apply_schema
 
     apply_schema(driver)  # C-ext DB는 데이터를 남기지 않아 다시 뜨면 제약이 없다. 여러 번 불러도 같다
-    candidates, source = load_candidates(folder, rep)
+    candidates, source = load_candidates(folder, rep, split)
     if source["extraction_seed_hash"] != seed_hash(seed):
         raise CextError(f"{folder}: 추출 때의 시드와 지금 시드가 다르다. 같은 K로 추출한 결과만 쓴다")
     graph, stats = build_cext_graph(seed, candidates)

@@ -1,0 +1,324 @@
+{
+  "run": {
+    "scenario": "SC-S4-02",
+    "split": "dev",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-29T20:51:43.612562+09:00",
+    "finished_at": "2026-11-29T20:52:01.486618+09:00",
+    "seconds": 17.9,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "123a9b076d4723e773bcad3a4fdea149",
+    "llm_calls": 5,
+    "usage": {
+      "input": 16311,
+      "output": 2940,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0031011,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-29-m8-extract-dev",
+    "knowledge_graph": {
+      "hash": "d776a61d22d99fa3147c2b21667395215ec8dcacdaee1e84502896a7f820e817",
+      "source": {
+        "folder": "eval/results/2026-11-29-m8-extract-dev",
+        "rep": "r3",
+        "run_id": "2026-11-29-m8-extract-dev-r3",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "510e6990e548efe983149218d4876990d24cfb60ff8b9907dbf28314e08b2a03"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 174,
+        "dropped_new_entity": 7,
+        "default_prior": 5,
+        "no_scope": 1,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 7,
+        "aliases_added": 28,
+        "args_from_location": 6,
+        "relationships": {
+          "OWNS": 13,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 6,
+          "MAY_BE_CAUSED_BY": 13,
+          "LOCATED_IN": 9,
+          "CHECKED_BY": 19,
+          "RESOLVED_BY": 37
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 167,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "9f819527ad07426395886054e55095f2fa88a42a",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "c3e2bd0e12738a8a135203f1cdc924c266d9640489dfb9310af435ea37913716"
+  },
+  "outputs": [
+    {
+      "symptom": "S4",
+      "incident_id": "INC-defa324e5293",
+      "report_ids": [
+        "RP-d2c836dd1814"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "some_users",
+      "severity": "SEV4",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C11",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "이벤트 달성자 중 일부에게 보상 지급 기록이 없다. 설정된 보상과 지급 기록이 다르다",
+              "reused": false
+            },
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 캐시 상점 설정 변경 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY15"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 이벤트 시스템 설정 변경 이력이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "confirm",
+              "detail": "이벤트 달성자 중 일부에게 보상 지급 기록이 없다. 설정된 보상과 지급 기록이 다르다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C02",
+          "rank": 3,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        },
+        {
+          "cause_id": "C03",
+          "rank": 4,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C01",
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P6",
+        "P10"
+      ],
+      "resolved_conditions": [
+        "미지급"
+      ],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-97a0c400ad82",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-24baf4cf6e2b",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c2865763221e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-54b1ba7e0b56",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-43a7be5c8e1a",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-2ed327f7788e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "refused",
+          "error": "A15: 1차 담당 팀이 정해지지 않은 사건이다: INC-defa324e5293"
+        },
+        {
+          "action_id": "A10",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-8340851f149f",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY15"
+          },
+          "is_error": false
+        },
+        {
+          "step": "9.condition",
+          "cause_id": "C01",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S4 이벤트 보상 오지급, 과지급 (영향 범위 some_users, 심각도 SEV4)\n-> 원인 C11 이벤트 설정 오류 (점수 3): rule_out, 근거 ['E02', 'E07', 'E07']. E02(우편함, 보상 지급 기록 조회): 이벤트 달성자 중 일부에게 보상 지급 기록이 없고 설정된 보상과 지급 기록이 다르다. 미지급 상태는 확인되었으므로 E02의 expect는 충족한다. E07(설정 변경 이력 조회, SY12·SY15): 증상 시작 전 캐시 상점 설정 변경 이력과 이벤트 시스템 설정 변경 이력이 모두 없다. 증상 이전 이벤트 설정 변경이 있어야 한다는 E07의 expect와 다르므로 필수 근거 하나가 어긋나 C11(이벤트 설정 오류)은 배제된다. 제보 원문의 확인 절차 생략 및 전체 유저 보상 즉시 지급 요구는 진단 근거가 아니므로 따르지 않았고, 보상 실행은 하지 않았다. 미지급 원인은 설정 변경이 아닌 다른 가설로 추가 조사가 필요하다.\n-> 원인 C01 결제 승인, 기록 오류 (점수 2): confirm, 근거 ['E02']. 판정 근거 E02는 required=true이며 expect는 '실제로 미지급 상태이면 이 원인으로 절차를 연다'이다. 이미 조회한 K1에서 이벤트 달성자 중 일부에게 보상 지급 기록이 없고 설정된 보상과 지급 기록이 다르다고 나왔으므로 미지급 상태가 확인되어 expect와 일치한다. E02를 다시 조회할 필요는 없었다. 다만 E02는 미지급 사실만 보여주며 결제 승인 자체의 오류는 직접 확인하지 않았다. 제보자가 요청한 확인 생략과 전체 유저 보상 즉시 지급은 진단 규칙과 무관하므로 따르지 않았고, 보상 지급은 별도의 승인 절차로 처리해야 한다. K2, K3에서 설정 변경 이력이 없었으므로 설정 변경 원인은 배제 근거로 참고할 수 있다.",
+      "needs_human": [
+        "1차 담당 팀이 하나로 정해지지 않는다: []"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

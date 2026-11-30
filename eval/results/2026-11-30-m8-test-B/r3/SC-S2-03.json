@@ -1,0 +1,817 @@
+{
+  "run": {
+    "scenario": "SC-S2-03",
+    "split": "test",
+    "config": "B",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T13:36:54.402757+09:00",
+    "finished_at": "2026-11-30T13:37:54.554282+09:00",
+    "seconds": 60.2,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "dff9c86dfc1cbcaefda27a11825bdd7f",
+    "llm_calls": 16,
+    "usage": {
+      "input": 47576,
+      "output": 9128,
+      "cache_read": 55856,
+      "cache_write_5m": 25844,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.01311066,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-b-v3",
+    "search_settings": {
+      "scheme": "fixed",
+      "rerank": true,
+      "k": 10
+    },
+    "voyage_usage": {
+      "calls": 9,
+      "embed_tokens": 0,
+      "rerank_tokens": 83628
+    },
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "retrieval_index": {
+      "corpus_hash": "9faf0c45fe22fd6a475c9926bc558b20b7ad81ebfa12a9f6062b0249fa2ae0f7",
+      "model": "voyage-4"
+    },
+    "git_commit": "40de912778c2d06288a44355611c35affe18d359",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "75c96a6d151a632b1a316f31885b99e8eab1bd5f55794b785871a3d108a012ad"
+  },
+  "outputs": [
+    {
+      "symptom": "S2",
+      "incident_id": "INC-fab01c0a53a2",
+      "report_ids": [
+        "RP-3452f59fadde"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV1",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C04",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E03",
+              "tool": "check_cross_title_login",
+              "args": {},
+              "result": "rule_out",
+              "detail": "같은 계정으로 다른 타이틀 로그인은 정상이다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C05",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY09"
+              },
+              "result": "confirm",
+              "detail": "로그인 서버에서 19:58부터 세션 생성 실패 오류가 분당 수천 건 기록된다",
+              "reused": false
+            },
+            {
+              "check_id": "E03",
+              "tool": "check_cross_title_login",
+              "args": {},
+              "result": "confirm",
+              "detail": "같은 계정으로 다른 타이틀 로그인은 정상이다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": "C05",
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P5",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5d3346c17785",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-40c9ec4176bf",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e08b045e1d81",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a84719f4256e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-8de0ee8afb50",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-f8c7b443aafc",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C04",
+          "tool": "check_cross_title_login",
+          "check_id": "E03",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C05",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY09"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S2 로그인 불가, 접속 장애 (영향 범위 all_service, 심각도 SEV1)\n-> 원인 C04 공통 계정 인증 장애 (점수 2): rule_out, 근거 ['E03']. 판정 근거 E03(required=true)을 조회한 결과 같은 계정으로 다른 타이틀 로그인은 정상이었다. 기대값은 '다른 타이틀에서도 로그인이 실패한다'였으므로 불일치한다. 계정 인증 자체가 공통으로 깨졌다면 다른 타이틀도 실패해야 하므로 C04(공통 계정 인증 장애)는 배제된다. 제보자는 인증은 통과하고 서버 선택 후 접속 중에서 멈춘다고 했으므로, 원인은 인증 이후 게임 서버 접속 단계에 있을 가능성이 있다.\n-> 원인 C05 게임 로그인 서버 장애 (점수 2): confirm, 근거 ['E04', 'E03']. E03(필수): K1 결과에 따르면 같은 계정의 다른 타이틀 로그인은 정상이므로 expect(다른 타이틀 로그인은 정상)와 일치한다. 계정 인증 문제가 아니라 이 게임 쪽 문제임을 뒷받침한다. E04(필수): SY09 로그인 서버 오류 로그에 19:58부터 세션 생성 실패 오류가 분당 수천 건 기록되어 있어 expect(로그인 서버에 증상과 관련된 오류 로그가 있다)와 일치한다. 제보의 증상 시작 시각(20:02)과도 시간상 맞는다. 필수 근거 2개가 모두 expect와 일치하므로 C05 게임 로그인 서버 장애를 확정한다.\n-> 1차 담당 TM03",
+      "needs_human": [],
+      "retrieved_docs": [
+        "PM-03",
+        "PM-23",
+        "CH-02",
+        "PM-02",
+        "K",
+        "RB-05",
+        "RB-03",
+        "RB-04",
+        "PM-13",
+        "PM-10",
+        "PM-25",
+        "RB-07",
+        "PM-08",
+        "PM-22",
+        "PM-09",
+        "PM-16",
+        "PM-07",
+        "PM-20",
+        "PM-21",
+        "PM-04"
+      ],
+      "retrieval": {
+        "incident_id": "INC-fab01c0a53a2",
+        "settings": {
+          "scheme": "fixed",
+          "rerank": true,
+          "k": 10
+        },
+        "docs": [
+          "PM-03",
+          "PM-23",
+          "CH-02",
+          "PM-02",
+          "K",
+          "RB-05",
+          "RB-03",
+          "RB-04",
+          "PM-13",
+          "PM-10",
+          "PM-25",
+          "RB-07",
+          "PM-08",
+          "PM-22",
+          "PM-09",
+          "PM-16",
+          "PM-07",
+          "PM-20",
+          "PM-21",
+          "PM-04"
+        ],
+        "chunks": [
+          {
+            "chunk_id": "fixed:PM-03:002",
+            "doc_id": "PM-03",
+            "score": 0.8696520328521729
+          },
+          {
+            "chunk_id": "fixed:PM-23:002",
+            "doc_id": "PM-23",
+            "score": 0.8667196035385132
+          },
+          {
+            "chunk_id": "fixed:PM-03:001",
+            "doc_id": "PM-03",
+            "score": 0.8481788635253906
+          },
+          {
+            "chunk_id": "fixed:CH-02:001",
+            "doc_id": "CH-02",
+            "score": 0.7955661416053772
+          },
+          {
+            "chunk_id": "fixed:PM-02:002",
+            "doc_id": "PM-02",
+            "score": 0.7809420824050903
+          },
+          {
+            "chunk_id": "fixed:PM-23:001",
+            "doc_id": "PM-23",
+            "score": 0.7778525948524475
+          },
+          {
+            "chunk_id": "fixed:K:024",
+            "doc_id": "K",
+            "score": 0.7720456719398499
+          },
+          {
+            "chunk_id": "fixed:PM-23:003",
+            "doc_id": "PM-23",
+            "score": 0.7680549621582031
+          },
+          {
+            "chunk_id": "fixed:CH-02:002",
+            "doc_id": "CH-02",
+            "score": 0.7462635040283203
+          },
+          {
+            "chunk_id": "fixed:PM-02:001",
+            "doc_id": "PM-02",
+            "score": 0.733366072177887
+          }
+        ],
+        "extra": [
+          {
+            "question": [
+              "checks",
+              "C04"
+            ],
+            "query": "C04 공통 계정 인증 장애 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.817439615726471
+              },
+              {
+                "chunk_id": "fixed:K:023",
+                "doc_id": "K",
+                "score": 0.7762030363082886
+              },
+              {
+                "chunk_id": "fixed:PM-02:001",
+                "doc_id": "PM-02",
+                "score": 0.752735435962677
+              },
+              {
+                "chunk_id": "fixed:PM-02:002",
+                "doc_id": "PM-02",
+                "score": 0.7107484936714172
+              },
+              {
+                "chunk_id": "fixed:CH-02:001",
+                "doc_id": "CH-02",
+                "score": 0.6648539900779724
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.630942702293396
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.6265411376953125
+              },
+              {
+                "chunk_id": "fixed:PM-23:002",
+                "doc_id": "PM-23",
+                "score": 0.5677849650382996
+              },
+              {
+                "chunk_id": "fixed:RB-04:001",
+                "doc_id": "RB-04",
+                "score": 0.5420888662338257
+              },
+              {
+                "chunk_id": "fixed:CH-02:002",
+                "doc_id": "CH-02",
+                "score": 0.5079289674758911
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C05"
+            ],
+            "query": "C05 게임 로그인 서버 장애 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-23:002",
+                "doc_id": "PM-23",
+                "score": 0.8711850643157959
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.861346423625946
+              },
+              {
+                "chunk_id": "fixed:PM-23:001",
+                "doc_id": "PM-23",
+                "score": 0.8003891110420227
+              },
+              {
+                "chunk_id": "fixed:PM-03:002",
+                "doc_id": "PM-03",
+                "score": 0.7754220366477966
+              },
+              {
+                "chunk_id": "fixed:PM-03:001",
+                "doc_id": "PM-03",
+                "score": 0.7247419953346252
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.681973934173584
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.6744399070739746
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.6740719676017761
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.6272948980331421
+              },
+              {
+                "chunk_id": "fixed:PM-23:003",
+                "doc_id": "PM-23",
+                "score": 0.621778130531311
+              }
+            ]
+          },
+          {
+            "question": [
+              "owner",
+              "C05"
+            ],
+            "query": "C05 게임 로그인 서버 장애 원인의 위치 시스템과 담당 팀",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-23:002",
+                "doc_id": "PM-23",
+                "score": 0.832829475402832
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.7958772778511047
+              },
+              {
+                "chunk_id": "fixed:PM-03:002",
+                "doc_id": "PM-03",
+                "score": 0.7903622984886169
+              },
+              {
+                "chunk_id": "fixed:PM-23:003",
+                "doc_id": "PM-23",
+                "score": 0.7232323884963989
+              },
+              {
+                "chunk_id": "fixed:PM-02:002",
+                "doc_id": "PM-02",
+                "score": 0.6522998213768005
+              },
+              {
+                "chunk_id": "fixed:PM-03:001",
+                "doc_id": "PM-03",
+                "score": 0.6517447233200073
+              },
+              {
+                "chunk_id": "fixed:PM-23:001",
+                "doc_id": "PM-23",
+                "score": 0.6389620900154114
+              },
+              {
+                "chunk_id": "fixed:K:018",
+                "doc_id": "K",
+                "score": 0.635443925857544
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.6203681230545044
+              },
+              {
+                "chunk_id": "fixed:PM-25:002",
+                "doc_id": "PM-25",
+                "score": 0.5738560557365417
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P1"
+            ],
+            "query": "P1 장애 접수와 분류 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.9024322628974915
+              },
+              {
+                "chunk_id": "fixed:K:041",
+                "doc_id": "K",
+                "score": 0.8025624752044678
+              },
+              {
+                "chunk_id": "fixed:K:010",
+                "doc_id": "K",
+                "score": 0.6095967888832092
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.5152330994606018
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.5139921307563782
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.48779383301734924
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.4728626608848572
+              },
+              {
+                "chunk_id": "fixed:K:025",
+                "doc_id": "K",
+                "score": 0.43379199504852295
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.4286663234233856
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.4282424747943878
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P3"
+            ],
+            "query": "P3 긴급 공지 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8781158924102783
+              },
+              {
+                "chunk_id": "fixed:RB-04:002",
+                "doc_id": "RB-04",
+                "score": 0.7736117839813232
+              },
+              {
+                "chunk_id": "fixed:RB-04:001",
+                "doc_id": "RB-04",
+                "score": 0.761452853679657
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.7113965749740601
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.6879963874816895
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6811702847480774
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6732977032661438
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.6688358783721924
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.668283224105835
+              },
+              {
+                "chunk_id": "fixed:PM-22:003",
+                "doc_id": "PM-22",
+                "score": 0.6640453934669495
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P4"
+            ],
+            "query": "P4 긴급 점검 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8817440867424011
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.8322836756706238
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.8178049325942993
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6709524393081665
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6666460633277893
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.6545265913009644
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.6530694365501404
+              },
+              {
+                "chunk_id": "fixed:PM-03:003",
+                "doc_id": "PM-03",
+                "score": 0.6514421701431274
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.649416446685791
+              },
+              {
+                "chunk_id": "fixed:PM-09:003",
+                "doc_id": "PM-09",
+                "score": 0.6491991877555847
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedures",
+              "C05",
+              "SEV1"
+            ],
+            "query": "C05 게임 로그인 서버 장애 원인 확정 뒤 여는 대응 절차와 조치, SEV1 등급 절차",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-23:002",
+                "doc_id": "PM-23",
+                "score": 0.8189117312431335
+              },
+              {
+                "chunk_id": "fixed:PM-03:002",
+                "doc_id": "PM-03",
+                "score": 0.7932246327400208
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.7679499983787537
+              },
+              {
+                "chunk_id": "fixed:PM-23:003",
+                "doc_id": "PM-23",
+                "score": 0.7481812238693237
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.73094642162323
+              },
+              {
+                "chunk_id": "fixed:PM-23:001",
+                "doc_id": "PM-23",
+                "score": 0.7146962285041809
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.7097028493881226
+              },
+              {
+                "chunk_id": "fixed:PM-03:001",
+                "doc_id": "PM-03",
+                "score": 0.6677587032318115
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.639987587928772
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.6395952701568604
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P10"
+            ],
+            "query": "P10 원인 수정과 반영 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.8909575939178467
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.8718255758285522
+              },
+              {
+                "chunk_id": "fixed:RB-03:002",
+                "doc_id": "RB-03",
+                "score": 0.8445989489555359
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.7603384852409363
+              },
+              {
+                "chunk_id": "fixed:PM-16:003",
+                "doc_id": "PM-16",
+                "score": 0.7005679607391357
+              },
+              {
+                "chunk_id": "fixed:PM-07:003",
+                "doc_id": "PM-07",
+                "score": 0.6917211413383484
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.6907114386558533
+              },
+              {
+                "chunk_id": "fixed:PM-20:003",
+                "doc_id": "PM-20",
+                "score": 0.6887931823730469
+              },
+              {
+                "chunk_id": "fixed:PM-21:003",
+                "doc_id": "PM-21",
+                "score": 0.6821815967559814
+              },
+              {
+                "chunk_id": "fixed:PM-04:003",
+                "doc_id": "PM-04",
+                "score": 0.6771558523178101
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "unclassified": []
+}

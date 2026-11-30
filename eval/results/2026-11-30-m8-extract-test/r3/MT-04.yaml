@@ -1,0 +1,86 @@
+document_id: MT-04
+run_id: 2026-11-30-m8-extract-test-r3
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 콘텐츠기획팀
+    id: TM01
+  object:
+    type: System
+    name: 데이터 테이블
+    id: SY17
+  props:
+    scope: data
+    area: content
+  evidence_spans:
+  - 콘텐츠기획팀이 데이터 테이블의 데이터(콘텐츠 영역)를 맡는다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM01
+- relation: OWNS
+  subject:
+    type: Team
+    name: 시스템기획팀
+    id: TM02
+  object:
+    type: System
+    name: 데이터 테이블
+    id: SY17
+  props:
+    scope: data
+    area: probability
+  evidence_spans:
+  - 시스템기획팀이 데이터 테이블의 데이터(확률 영역)를 맡는다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM02
+- relation: ALIAS
+  subject:
+    type: System
+    name: 게임 데이터 테이블
+    id: SY17
+  object:
+    type: Name
+    name: 데이터 테이블
+    id: null
+  props: {}
+  evidence_spans:
+  - 콘텐츠기획팀이 데이터 테이블의 데이터(콘텐츠 영역)를 맡는다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM01
+  - TM02
+  - TM03
+dropped: []
+stats:
+  raw: 2
+  names_by_code: 2
+  names_to_llm: 1
+  names_by_llm: 1
+  kept: 3
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 691
+    output: 576
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0003824
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1016
+    output: 27
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0001151
+  stop_reason: end_turn
+cost_usd: 0.000498

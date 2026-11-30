@@ -1,0 +1,254 @@
+document_id: PM-18
+run_id: 2026-11-30-m8-extract-test-r3
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 서버팀
+    id: TM03
+  object:
+    type: System
+    name: 월드 서버
+    id: SY10
+  props:
+    scope: logic
+  evidence_spans:
+  - 월드 서버의 로직은 서버팀이 맡고 있다.
+  confidence: 0.95
+  match: existing
+  reviewers:
+  - TM03
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: 월드 서버
+    id: SY10
+  object:
+    type: System
+    name: 게임 DB
+    id: SY11
+  props: {}
+  evidence_spans:
+  - 월드 서버가 게임 DB에 의존하고 있어 DB 문제가 월드 서버로 번질 수 있다는 점도 염두에 두었다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+  - TM10
+- relation: OBSERVED_IN
+  subject:
+    type: SymptomType
+    name: 아이템 복사와 재화 증식
+    id: S5
+  object:
+    type: System
+    name: 월드 서버
+    id: SY10
+  props: {}
+  evidence_spans:
+  - 증상은 월드 서버에서 나타났다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+- relation: MAY_BE_CAUSED_BY
+  subject:
+    type: SymptomType
+    name: 아이템 복사와 재화 증식
+    id: S5
+  object:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  props:
+    prior: 중간
+  evidence_spans:
+  - 이런 증상에서는 복사 버그가 원인일 가능성이 중간 정도라고 보았다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM03
+- relation: LOCATED_IN
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: System
+    name: 월드 서버
+    id: SY10
+  props:
+    scope: logic
+  evidence_spans:
+  - 원인은 복사 버그이며, 월드 서버의 로직 쪽 문제다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: EvidenceCheck
+    name: QA 재현 확인
+    id: E12
+  props:
+    required: true
+    expect: 같은 조건에서 복사가 재현된다.
+  evidence_spans:
+  - QA가 같은 조건에서 복사를 재현했다.
+  - 이번에는 QA 재현과 서버 오류 로그가 원인을 가르는 핵심 근거였다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: EvidenceCheck
+    name: 서버 오류 로그 조회
+    id: E04
+  props:
+    required: true
+    expect: 월드 서버에 이번 증상과 관련된 오류 로그가 남아 있다.
+  evidence_spans:
+  - 월드 서버에 이번 증상과 관련된 오류 로그가 남아 있었다.
+  - 이번에는 QA 재현과 서버 오류 로그가 원인을 가르는 핵심 근거였다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: Procedure
+    name: 긴급 점검
+    id: P4
+  props: {}
+  evidence_spans:
+  - 복사 버그가 원인으로 확인되어 다음 네 가지 절차를 열었다.
+  - 먼저 긴급 점검에 들어갔고, 이어 롤백 절차를 열었다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: Procedure
+    name: 롤백 절차
+    id: P5
+  props: {}
+  evidence_spans:
+  - 먼저 긴급 점검에 들어갔고, 이어 롤백 절차를 열었다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: Procedure
+    name: 복사된 아이템과 재화 회수 및 제재 절차
+    id: P7
+  props:
+    condition: 과지급
+  evidence_spans:
+  - 복사된 아이템과 늘어난 재화를 회수하고 제재하는 절차도 함께 열었다.
+  confidence: 0.85
+  match: conflict
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: Procedure
+    name: 원인 수정과 반영 절차
+    id: P10
+  props: {}
+  evidence_spans:
+  - 마지막으로 원인 수정과 반영 절차를 열어 월드 서버 로직의 결함을 고치도록 했다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+- relation: ALIAS
+  subject:
+    type: Team
+    name: 서버개발팀
+    id: TM03
+  object:
+    type: Name
+    name: 서버팀
+    id: null
+  props: {}
+  evidence_spans:
+  - 월드 서버의 로직은 서버팀이 맡고 있다.
+  confidence: 0.95
+  match: new
+  reviewers:
+  - TM03
+- relation: ALIAS
+  subject:
+    type: SymptomType
+    name: 아이템 복사, 재화 비정상 증식
+    id: S5
+  object:
+    type: Name
+    name: 아이템 복사와 재화 증식
+    id: null
+  props: {}
+  evidence_spans:
+  - 아이템 복사와 재화 증식 보고가 들어오자 서버팀은 먼저 원인 후보를 좁혔다. 이런 증상에서는 복사 버그가 원인일 가능성이 중간 정도라고 보았다.
+    월드 서버가 게임 DB에 의존하고 있어 DB 문제가 월드 서버로 번질 수 있다는 점도 염두에 두었다. 다만 이번 건에서 직접 짚은 후보는 복사
+    버그였고, 이를 확인하기 위해 두 가지 방법을 썼다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM05
+dropped: []
+stats:
+  raw: 11
+  names_by_code: 16
+  names_to_llm: 5
+  names_by_llm: 5
+  kept: 13
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1084
+    output: 3570
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0019187
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1762
+    output: 91
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.00022170000000000002
+  stop_reason: end_turn
+cost_usd: 0.00214

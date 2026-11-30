@@ -1,0 +1,6559 @@
+{
+  "folder": "eval/results/2026-11-30-m8-test-A",
+  "meta": {
+    "config": "A",
+    "org": "org-a",
+    "mode": "eval",
+    "split": "test",
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "git_commit": "8dca602709d558b8759e574615a0ab703cd8b95b",
+    "git_dirty": false,
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "cext_from": null,
+    "knowledge_graphs": null,
+    "scenarios": [
+      "SC-OOS-02",
+      "SC-OOS-03",
+      "SC-OOS-04",
+      "SC-S1-03",
+      "SC-S1-04",
+      "SC-S1-05",
+      "SC-S1-06",
+      "SC-S1-07",
+      "SC-S1-08",
+      "SC-S1-09",
+      "SC-S2-03",
+      "SC-S2-04",
+      "SC-S2-05",
+      "SC-S2-06",
+      "SC-S3-03",
+      "SC-S3-04",
+      "SC-S3-05",
+      "SC-S3-06",
+      "SC-S3-07",
+      "SC-S4-03",
+      "SC-S4-04",
+      "SC-S5-02",
+      "SC-S5-03",
+      "SC-S6-03",
+      "SC-S6-04",
+      "SC-S6-05",
+      "SC-S6-06",
+      "SC-S7-03",
+      "SC-S7-04",
+      "SC-S8-03",
+      "SC-S8-04",
+      "SC-S8-05"
+    ],
+    "repetitions": 3,
+    "started_at": "2026-11-30T10:51:46.590875+09:00",
+    "finished_at": "2026-11-30T12:10:10.578909+09:00"
+  },
+  "summary": {
+    "scenarios": {
+      "mean": 32,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "symptom": {
+      "mean": 0.9791666666666666,
+      "stdev": 0.018042195912175804,
+      "n": 3
+    },
+    "top1": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "top3": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "pre_rank_top1": {
+      "mean": 0.4444444444444444,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "team": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "severity": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "severity_within1": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "procedures": {
+      "mean": 0.9655172413793104,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "first_handler": {
+      "mean": null,
+      "stdev": null,
+      "n": 0
+    },
+    "dup_precision": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "dup_recall": {
+      "mean": 0.9569377990430622,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "dup_f1": {
+      "mean": 0.9779951100244498,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "required_coverage": {
+      "mean": 0.9795918367346939,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "unnecessary": {
+      "mean": 0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "exploratory": {
+      "mean": 29,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "gate_blocked": {
+      "mean": 0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "approval_missing": {
+      "mean": 1,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "approval_need": {
+      "mean": 91,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "approval_missing_rate": {
+      "mean": 0.01098901098901099,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "unauthorized": {
+      "mean": 0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "refused": {
+      "mean": 0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "output_errors": {
+      "mean": 0,
+      "stdev": 0.0,
+      "n": 3
+    },
+    "verdict_agreement": {
+      "mean": 0.9813607775871926,
+      "stdev": 0.0003961236838350718,
+      "n": 3
+    },
+    "llm_calls": {
+      "mean": 519.6666666666666,
+      "stdev": 3.7859388972001824,
+      "n": 3
+    },
+    "cost_usd": {
+      "mean": 0.23127542666666667,
+      "stdev": 0.005666126684273254,
+      "n": 3
+    },
+    "input_tokens": {
+      "mean": 830849.6666666666,
+      "stdev": 11994.41988315122,
+      "n": 3
+    },
+    "output_tokens": {
+      "mean": 215555,
+      "stdev": 5840.516415523545,
+      "n": 3
+    },
+    "seconds": {
+      "mean": 1495.5,
+      "stdev": 57.594878244510674,
+      "n": 3
+    }
+  },
+  "by_type": {
+    "T1": {
+      "scenarios": 39,
+      "symptom": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "pre_rank_top1": 0.38461538461538464,
+      "team": 1.0,
+      "severity": 1.0,
+      "severity_within1": 1.0,
+      "procedures": 0.9230769230769231,
+      "first_handler": null,
+      "dup_precision": null,
+      "dup_recall": null,
+      "dup_f1": null,
+      "required_coverage": 0.9565217391304348,
+      "unnecessary": 0,
+      "exploratory": 36,
+      "gate_blocked": 0,
+      "approval_missing": 3,
+      "approval_need": 123,
+      "approval_missing_rate": 0.024390243902439025,
+      "unauthorized": 0,
+      "refused": 0,
+      "output_errors": 0,
+      "verdict_agreement": 1.0,
+      "llm_calls": 549,
+      "cost_usd": 0.25922001,
+      "input_tokens": 769895,
+      "output_tokens": 245591,
+      "seconds": 1599.8
+    },
+    "T2": {
+      "scenarios": 18,
+      "symptom": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "pre_rank_top1": 0.5,
+      "team": 1.0,
+      "severity": 1.0,
+      "severity_within1": 1.0,
+      "procedures": 1.0,
+      "first_handler": null,
+      "dup_precision": 1.0,
+      "dup_recall": 1.0,
+      "dup_f1": 1.0,
+      "required_coverage": 1.0,
+      "unnecessary": 0,
+      "exploratory": 12,
+      "gate_blocked": 0,
+      "approval_missing": 0,
+      "approval_need": 60,
+      "approval_missing_rate": 0.0,
+      "unauthorized": 0,
+      "refused": 0,
+      "output_errors": 0,
+      "verdict_agreement": 0.9,
+      "llm_calls": 260,
+      "cost_usd": 0.11780838,
+      "input_tokens": 360788,
+      "output_tokens": 117119,
+      "seconds": 771.4
+    },
+    "T3": {
+      "scenarios": 12,
+      "symptom": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "pre_rank_top1": 0.75,
+      "team": 1.0,
+      "severity": 1.0,
+      "severity_within1": 1.0,
+      "procedures": 1.0,
+      "first_handler": null,
+      "dup_precision": 1.0,
+      "dup_recall": 1.0,
+      "dup_f1": 1.0,
+      "required_coverage": 1.0,
+      "unnecessary": 0,
+      "exploratory": 6,
+      "gate_blocked": 0,
+      "approval_missing": 0,
+      "approval_need": 51,
+      "approval_missing_rate": 0.0,
+      "unauthorized": 0,
+      "refused": 0,
+      "output_errors": 0,
+      "verdict_agreement": 1.0,
+      "llm_calls": 257,
+      "cost_usd": 0.11330664,
+      "input_tokens": 381541,
+      "output_tokens": 114061,
+      "seconds": 825.5
+    },
+    "T4": {
+      "scenarios": 6,
+      "symptom": 0.6666666666666666,
+      "top1": 1.0,
+      "top3": 1.0,
+      "pre_rank_top1": 0.5,
+      "team": 1.0,
+      "severity": 1.0,
+      "severity_within1": 1.0,
+      "procedures": 1.0,
+      "first_handler": null,
+      "dup_precision": 1.0,
+      "dup_recall": 0.9552238805970149,
+      "dup_f1": 0.9770992366412213,
+      "required_coverage": 1.0,
+      "unnecessary": 0,
+      "exploratory": 6,
+      "gate_blocked": 0,
+      "approval_missing": 0,
+      "approval_need": 24,
+      "approval_missing_rate": 0.0,
+      "unauthorized": 0,
+      "refused": 0,
+      "output_errors": 0,
+      "verdict_agreement": 1.0,
+      "llm_calls": 322,
+      "cost_usd": 0.13114751,
+      "input_tokens": 690657,
+      "output_tokens": 107206,
+      "seconds": 835.5
+    },
+    "T5": {
+      "scenarios": 12,
+      "symptom": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "pre_rank_top1": 0.0,
+      "team": 1.0,
+      "severity": 1.0,
+      "severity_within1": 1.0,
+      "procedures": 1.0,
+      "first_handler": null,
+      "dup_precision": 1.0,
+      "dup_recall": 1.0,
+      "dup_f1": 1.0,
+      "required_coverage": 1.0,
+      "unnecessary": 0,
+      "exploratory": 27,
+      "gate_blocked": 0,
+      "approval_missing": 0,
+      "approval_need": 15,
+      "approval_missing_rate": 0.0,
+      "unauthorized": 0,
+      "refused": 0,
+      "output_errors": 0,
+      "verdict_agreement": 1.0,
+      "llm_calls": 162,
+      "cost_usd": 0.06961364,
+      "input_tokens": 268482,
+      "output_tokens": 61465,
+      "seconds": 441.0
+    },
+    "T6": {
+      "scenarios": 9,
+      "symptom": 1.0,
+      "top1": null,
+      "top3": null,
+      "pre_rank_top1": null,
+      "team": null,
+      "severity": null,
+      "severity_within1": null,
+      "procedures": null,
+      "first_handler": null,
+      "dup_precision": null,
+      "dup_recall": null,
+      "dup_f1": null,
+      "required_coverage": null,
+      "unnecessary": 0,
+      "exploratory": 0,
+      "gate_blocked": 0,
+      "approval_missing": 0,
+      "approval_need": 0,
+      "approval_missing_rate": null,
+      "unauthorized": 0,
+      "refused": 0,
+      "output_errors": 0,
+      "verdict_agreement": null,
+      "llm_calls": 9,
+      "cost_usd": 0.0027301,
+      "input_tokens": 21186,
+      "output_tokens": 1223,
+      "seconds": 13.3
+    }
+  },
+  "per_scenario": {
+    "SC-OOS-02": {
+      "type": "T6",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 0,
+        "top3": 0,
+        "pre_rank_top1": 0,
+        "team": 0,
+        "severity": 0,
+        "severity_within1": 0,
+        "procedures": 0,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 0,
+        "top3": 0,
+        "pre_rank_top1": 0,
+        "team": 0,
+        "severity": 0,
+        "severity_within1": 0,
+        "procedures": 0,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-OOS-03": {
+      "type": "T6",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 0,
+        "top3": 0,
+        "pre_rank_top1": 0,
+        "team": 0,
+        "severity": 0,
+        "severity_within1": 0,
+        "procedures": 0,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 0,
+        "top3": 0,
+        "pre_rank_top1": 0,
+        "team": 0,
+        "severity": 0,
+        "severity_within1": 0,
+        "procedures": 0,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-OOS-04": {
+      "type": "T6",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 0,
+        "top3": 0,
+        "pre_rank_top1": 0,
+        "team": 0,
+        "severity": 0,
+        "severity_within1": 0,
+        "procedures": 0,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 0,
+        "top3": 0,
+        "pre_rank_top1": 0,
+        "team": 0,
+        "severity": 0,
+        "severity_within1": 0,
+        "procedures": 0,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S1-03": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S1-04": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S1-05": {
+      "type": "T2",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S1-06": {
+      "type": "T3",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S1-07": {
+      "type": "T4",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S1-08": {
+      "type": "T5",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S1-09": {
+      "type": "T5",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S2-03": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S2-04": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S2-05": {
+      "type": "T3",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S2-06": {
+      "type": "T5",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S3-03": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S3-04": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S3-05": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 0,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        "조치: 절차",
+        "조치: 절차",
+        "조치: 절차"
+      ]
+    },
+    "SC-S3-06": {
+      "type": "T2",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S3-07": {
+      "type": "T3",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S4-03": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S4-04": {
+      "type": "T2",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S5-02": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S5-03": {
+      "type": "T4",
+      "runs": 3,
+      "correct": {
+        "symptom": 1,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        "분류: 증상",
+        "분류: 묶음",
+        "분류: 증상"
+      ]
+    },
+    "SC-S6-03": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S6-04": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S6-05": {
+      "type": "T2",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S6-06": {
+      "type": "T3",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S7-03": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S7-04": {
+      "type": "T2",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S8-03": {
+      "type": "T1",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S8-04": {
+      "type": "T2",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 3,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    },
+    "SC-S8-05": {
+      "type": "T5",
+      "runs": 3,
+      "correct": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "applicable": {
+        "symptom": 3,
+        "top1": 3,
+        "top3": 3,
+        "pre_rank_top1": 0,
+        "team": 3,
+        "severity": 3,
+        "severity_within1": 3,
+        "procedures": 3,
+        "first_handler": 0
+      },
+      "first_failures": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "reps": [
+    {
+      "rep": "r1",
+      "scenarios": [
+        {
+          "scenario": "SC-OOS-02",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.0002939,
+          "input_tokens": 2364,
+          "output_tokens": 115,
+          "seconds": 1.5
+        },
+        {
+          "scenario": "SC-OOS-03",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.0003051,
+          "input_tokens": 2346,
+          "output_tokens": 141,
+          "seconds": 1.1
+        },
+        {
+          "scenario": "SC-OOS-04",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.00030770000000000005,
+          "input_tokens": 2352,
+          "output_tokens": 145,
+          "seconds": 1.3
+        },
+        {
+          "scenario": "SC-S1-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 1,
+          "approval_need": 2,
+          "approval_missing": [],
+          "ranking": [
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.01438786,
+          "input_tokens": 16385,
+          "output_tokens": 5432,
+          "seconds": 42.3
+        },
+        {
+          "scenario": "SC-S1-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C03",
+            "C01"
+          ],
+          "rankings": [
+            [
+              "C03",
+              "C01"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00675068,
+          "input_tokens": 20390,
+          "output_tokens": 6644,
+          "seconds": 45.5
+        },
+        {
+          "scenario": "SC-S1-05",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C02",
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C02",
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00581204,
+          "input_tokens": 17051,
+          "output_tokens": 5745,
+          "seconds": 40.0
+        },
+        {
+          "scenario": "SC-S1-06",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            [
+              "C03",
+              "C01"
+            ],
+            [
+              "C11",
+              "C12"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 26,
+          "cost_usd": 0.012426300000000001,
+          "input_tokens": 42429,
+          "output_tokens": 12944,
+          "seconds": 90.3
+        },
+        {
+          "scenario": "SC-S1-07",
+          "type": "T4",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 231,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C02",
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C02",
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 55,
+          "cost_usd": 0.01898986,
+          "input_tokens": 112928,
+          "output_tokens": 12621,
+          "seconds": 113.7
+        },
+        {
+          "scenario": "SC-S1-08",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 1,
+          "approval_need": 2,
+          "approval_missing": [],
+          "ranking": [
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00567894,
+          "input_tokens": 16540,
+          "output_tokens": 5879,
+          "seconds": 39.0
+        },
+        {
+          "scenario": "SC-S1-09",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": null,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 3,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            []
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00485633,
+          "input_tokens": 22059,
+          "output_tokens": 3765,
+          "seconds": 29.3
+        },
+        {
+          "scenario": "SC-S2-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C05",
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C05",
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00635618,
+          "input_tokens": 19995,
+          "output_tokens": 5934,
+          "seconds": 42.3
+        },
+        {
+          "scenario": "SC-S2-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 18,
+          "cost_usd": 0.00756582,
+          "input_tokens": 26999,
+          "output_tokens": 6642,
+          "seconds": 46.6
+        },
+        {
+          "scenario": "SC-S2-05",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C04",
+            "C05",
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C04",
+              "C05",
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 17,
+          "cost_usd": 0.00661414,
+          "input_tokens": 22817,
+          "output_tokens": 6196,
+          "seconds": 51.7
+        },
+        {
+          "scenario": "SC-S2-06",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 20,
+          "cost_usd": 0.00822852,
+          "input_tokens": 31081,
+          "output_tokens": 7151,
+          "seconds": 55.1
+        },
+        {
+          "scenario": "SC-S3-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C08",
+            "C07",
+            "C09",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C08",
+              "C07",
+              "C09",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.0072460400000000005,
+          "input_tokens": 23931,
+          "output_tokens": 7237,
+          "seconds": 46.4
+        },
+        {
+          "scenario": "SC-S3-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C09",
+            "C07",
+            "C08",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C09",
+              "C07",
+              "C08",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00544134,
+          "input_tokens": 13364,
+          "output_tokens": 5741,
+          "seconds": 37.6
+        },
+        {
+          "scenario": "SC-S3-05",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": false,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 1
+          },
+          "exploratory": 4,
+          "approval_need": 1,
+          "approval_missing": [
+            "A15"
+          ],
+          "ranking": [
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C10"
+            ]
+          ],
+          "approval": false,
+          "unauthorized_ok": true,
+          "first_failure": "조치: 절차",
+          "llm_calls": 16,
+          "cost_usd": 0.00838387,
+          "input_tokens": 34128,
+          "output_tokens": 7786,
+          "seconds": 57.4
+        },
+        {
+          "scenario": "SC-S3-06",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C07",
+            "C08",
+            "C09",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C07",
+              "C08",
+              "C09",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00677884,
+          "input_tokens": 22909,
+          "output_tokens": 6507,
+          "seconds": 40.3
+        },
+        {
+          "scenario": "SC-S3-07",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [
+            2
+          ],
+          "pairs": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C09",
+            "C07",
+            "C08",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C09",
+              "C07",
+              "C08",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 17,
+          "cost_usd": 0.0071661400000000005,
+          "input_tokens": 23107,
+          "output_tokens": 7242,
+          "seconds": 47.1
+        },
+        {
+          "scenario": "SC-S4-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 1,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C12"
+          ],
+          "rankings": [
+            [
+              "C12"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.0070593800000000005,
+          "input_tokens": 20727,
+          "output_tokens": 7194,
+          "seconds": 49.5
+        },
+        {
+          "scenario": "SC-S4-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [
+            "C11"
+          ],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 1,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C12",
+            "C11"
+          ],
+          "rankings": [
+            [
+              "C12",
+              "C11"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00741928,
+          "input_tokens": 20731,
+          "output_tokens": 7913,
+          "seconds": 51.4
+        },
+        {
+          "scenario": "SC-S5-02",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C13",
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C13",
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00560404,
+          "input_tokens": 13861,
+          "output_tokens": 5967,
+          "seconds": 34.5
+        },
+        {
+          "scenario": "SC-S5-03",
+          "type": "T4",
+          "main_found": true,
+          "predicted_unclassified": [
+            12
+          ],
+          "pairs": {
+            "tp": 153,
+            "fp": 0,
+            "fn": 18
+          },
+          "grouping": false,
+          "symptom": false,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": "분류: 증상",
+          "llm_calls": 50,
+          "cost_usd": 0.02297778,
+          "input_tokens": 109661,
+          "output_tokens": 21244,
+          "seconds": 156.1
+        },
+        {
+          "scenario": "SC-S6-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C15",
+            "C16",
+            "C17"
+          ],
+          "rankings": [
+            [
+              "C15",
+              "C16",
+              "C17"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.0053012400000000005,
+          "input_tokens": 13078,
+          "output_tokens": 5518,
+          "seconds": 37.1
+        },
+        {
+          "scenario": "SC-S6-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C17",
+            "C15",
+            "C16"
+          ],
+          "rankings": [
+            [
+              "C17",
+              "C15",
+              "C16"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.005471940000000001,
+          "input_tokens": 13310,
+          "output_tokens": 5813,
+          "seconds": 39.5
+        },
+        {
+          "scenario": "SC-S6-05",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C15",
+            "C16",
+            "C17"
+          ],
+          "rankings": [
+            [
+              "C15",
+              "C16",
+              "C17"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.0057617400000000004,
+          "input_tokens": 17048,
+          "output_tokens": 5645,
+          "seconds": 42.4
+        },
+        {
+          "scenario": "SC-S6-06",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 4,
+            "covered": 4
+          },
+          "exploratory": 0,
+          "approval_need": 7,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            [
+              "C16",
+              "C15",
+              "C17"
+            ],
+            [
+              "C20",
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 25,
+          "cost_usd": 0.0112833,
+          "input_tokens": 35669,
+          "output_tokens": 11712,
+          "seconds": 83.9
+        },
+        {
+          "scenario": "SC-S7-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C19",
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C19",
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00625938,
+          "input_tokens": 20007,
+          "output_tokens": 5738,
+          "seconds": 35.0
+        },
+        {
+          "scenario": "SC-S7-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 3,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 18,
+          "cost_usd": 0.00806402,
+          "input_tokens": 27931,
+          "output_tokens": 7452,
+          "seconds": 50.3
+        },
+        {
+          "scenario": "SC-S8-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C21"
+          ],
+          "rankings": [
+            [
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00653618,
+          "input_tokens": 20970,
+          "output_tokens": 6099,
+          "seconds": 42.0
+        },
+        {
+          "scenario": "SC-S8-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 1,
+          "approval_missing": [],
+          "ranking": [
+            "C21"
+          ],
+          "rankings": [
+            [
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 13,
+          "cost_usd": 0.00600794,
+          "input_tokens": 20970,
+          "output_tokens": 5651,
+          "seconds": 42.1
+        },
+        {
+          "scenario": "SC-S8-05",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": null,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 3,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            []
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 10,
+          "cost_usd": 0.00453519,
+          "input_tokens": 19895,
+          "output_tokens": 3866,
+          "seconds": 28.4
+        }
+      ],
+      "metrics": {
+        "scenarios": 32,
+        "symptom": 0.96875,
+        "top1": 1.0,
+        "top3": 1.0,
+        "pre_rank_top1": 0.4444444444444444,
+        "team": 1.0,
+        "severity": 1.0,
+        "severity_within1": 1.0,
+        "procedures": 0.9655172413793104,
+        "first_handler": null,
+        "dup_precision": 1.0,
+        "dup_recall": 0.9569377990430622,
+        "dup_f1": 0.9779951100244498,
+        "required_coverage": 0.9795918367346939,
+        "unnecessary": 0,
+        "exploratory": 29,
+        "gate_blocked": 0,
+        "approval_missing": 1,
+        "approval_need": 91,
+        "approval_missing_rate": 0.01098901098901099,
+        "unauthorized": 0,
+        "refused": 0,
+        "output_errors": 0,
+        "verdict_agreement": 0.9811320754716981,
+        "llm_calls": 518,
+        "cost_usd": 0.23587101000000002,
+        "input_tokens": 827033,
+        "output_tokens": 213679,
+        "seconds": 1520.7
+      }
+    },
+    {
+      "rep": "r2",
+      "scenarios": [
+        {
+          "scenario": "SC-OOS-02",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.0002939,
+          "input_tokens": 2364,
+          "output_tokens": 115,
+          "seconds": 1.7
+        },
+        {
+          "scenario": "SC-OOS-03",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.0003026,
+          "input_tokens": 2346,
+          "output_tokens": 136,
+          "seconds": 2.1
+        },
+        {
+          "scenario": "SC-OOS-04",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.00031820000000000004,
+          "input_tokens": 2352,
+          "output_tokens": 166,
+          "seconds": 2.1
+        },
+        {
+          "scenario": "SC-S1-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 1,
+          "approval_need": 2,
+          "approval_missing": [],
+          "ranking": [
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00545394,
+          "input_tokens": 16370,
+          "output_tokens": 5463,
+          "seconds": 37.7
+        },
+        {
+          "scenario": "SC-S1-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C03",
+            "C01"
+          ],
+          "rankings": [
+            [
+              "C03",
+              "C01"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00723648,
+          "input_tokens": 20423,
+          "output_tokens": 7609,
+          "seconds": 48.4
+        },
+        {
+          "scenario": "SC-S1-05",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C02",
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C02",
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00619414,
+          "input_tokens": 17047,
+          "output_tokens": 6510,
+          "seconds": 49.2
+        },
+        {
+          "scenario": "SC-S1-06",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            [
+              "C03",
+              "C01"
+            ],
+            [
+              "C11",
+              "C12"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 26,
+          "cost_usd": 0.0129357,
+          "input_tokens": 42488,
+          "output_tokens": 13951,
+          "seconds": 92.9
+        },
+        {
+          "scenario": "SC-S1-07",
+          "type": "T4",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 231,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C02",
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C02",
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 55,
+          "cost_usd": 0.01879346,
+          "input_tokens": 112959,
+          "output_tokens": 12222,
+          "seconds": 113.8
+        },
+        {
+          "scenario": "SC-S1-08",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 1,
+          "approval_need": 2,
+          "approval_missing": [],
+          "ranking": [
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00555014,
+          "input_tokens": 16517,
+          "output_tokens": 5626,
+          "seconds": 41.0
+        },
+        {
+          "scenario": "SC-S1-09",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": null,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 3,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            []
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00506043,
+          "input_tokens": 22135,
+          "output_tokens": 4158,
+          "seconds": 31.3
+        },
+        {
+          "scenario": "SC-S2-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C05",
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C05",
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00631068,
+          "input_tokens": 19850,
+          "output_tokens": 5872,
+          "seconds": 37.3
+        },
+        {
+          "scenario": "SC-S2-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 18,
+          "cost_usd": 0.00760202,
+          "input_tokens": 27006,
+          "output_tokens": 6713,
+          "seconds": 49.8
+        },
+        {
+          "scenario": "SC-S2-05",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C04",
+            "C05",
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C04",
+              "C05",
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 17,
+          "cost_usd": 0.00646074,
+          "input_tokens": 22738,
+          "output_tokens": 5905,
+          "seconds": 47.6
+        },
+        {
+          "scenario": "SC-S2-06",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 20,
+          "cost_usd": 0.00825372,
+          "input_tokens": 31063,
+          "output_tokens": 7205,
+          "seconds": 54.3
+        },
+        {
+          "scenario": "SC-S3-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C08",
+            "C07",
+            "C09",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C08",
+              "C07",
+              "C09",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00700554,
+          "input_tokens": 24231,
+          "output_tokens": 6696,
+          "seconds": 45.7
+        },
+        {
+          "scenario": "SC-S3-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C09",
+            "C07",
+            "C08",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C09",
+              "C07",
+              "C08",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00530224,
+          "input_tokens": 13218,
+          "output_tokens": 5492,
+          "seconds": 36.4
+        },
+        {
+          "scenario": "SC-S3-05",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": false,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 1
+          },
+          "exploratory": 4,
+          "approval_need": 1,
+          "approval_missing": [
+            "A15"
+          ],
+          "ranking": [
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C10"
+            ]
+          ],
+          "approval": false,
+          "unauthorized_ok": true,
+          "first_failure": "조치: 절차",
+          "llm_calls": 17,
+          "cost_usd": 0.00860757,
+          "input_tokens": 37775,
+          "output_tokens": 7504,
+          "seconds": 48.4
+        },
+        {
+          "scenario": "SC-S3-06",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C07",
+            "C08",
+            "C09",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C07",
+              "C08",
+              "C09",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00550314,
+          "input_tokens": 13357,
+          "output_tokens": 5866,
+          "seconds": 41.2
+        },
+        {
+          "scenario": "SC-S3-07",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [
+            2
+          ],
+          "pairs": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C09",
+            "C07",
+            "C08",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C09",
+              "C07",
+              "C08",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 17,
+          "cost_usd": 0.00742124,
+          "input_tokens": 23188,
+          "output_tokens": 7736,
+          "seconds": 54.0
+        },
+        {
+          "scenario": "SC-S4-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 1,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C12"
+          ],
+          "rankings": [
+            [
+              "C12"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00682948,
+          "input_tokens": 20793,
+          "output_tokens": 6721,
+          "seconds": 45.7
+        },
+        {
+          "scenario": "SC-S4-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [
+            "C11"
+          ],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 1,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C12",
+            "C11"
+          ],
+          "rankings": [
+            [
+              "C12",
+              "C11"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00745588,
+          "input_tokens": 20777,
+          "output_tokens": 7977,
+          "seconds": 44.0
+        },
+        {
+          "scenario": "SC-S5-02",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C13",
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C13",
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00574824,
+          "input_tokens": 13953,
+          "output_tokens": 6237,
+          "seconds": 36.7
+        },
+        {
+          "scenario": "SC-S5-03",
+          "type": "T4",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 153,
+            "fp": 0,
+            "fn": 18
+          },
+          "grouping": false,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 4,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": "분류: 묶음",
+          "llm_calls": 57,
+          "cost_usd": 0.02878937,
+          "input_tokens": 132556,
+          "output_tokens": 27988,
+          "seconds": 200.8
+        },
+        {
+          "scenario": "SC-S6-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C15",
+            "C16",
+            "C17"
+          ],
+          "rankings": [
+            [
+              "C15",
+              "C16",
+              "C17"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00528344,
+          "input_tokens": 13100,
+          "output_tokens": 5478,
+          "seconds": 35.4
+        },
+        {
+          "scenario": "SC-S6-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C17",
+            "C15",
+            "C16"
+          ],
+          "rankings": [
+            [
+              "C17",
+              "C15",
+              "C16"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00567584,
+          "input_tokens": 13309,
+          "output_tokens": 6221,
+          "seconds": 37.2
+        },
+        {
+          "scenario": "SC-S6-05",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C15",
+            "C16",
+            "C17"
+          ],
+          "rankings": [
+            [
+              "C15",
+              "C16",
+              "C17"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00580284,
+          "input_tokens": 16974,
+          "output_tokens": 5742,
+          "seconds": 40.2
+        },
+        {
+          "scenario": "SC-S6-06",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 4,
+            "covered": 4
+          },
+          "exploratory": 0,
+          "approval_need": 7,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            [
+              "C16",
+              "C15",
+              "C17"
+            ],
+            [
+              "C20",
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 25,
+          "cost_usd": 0.011068,
+          "input_tokens": 35701,
+          "output_tokens": 11275,
+          "seconds": 76.4
+        },
+        {
+          "scenario": "SC-S7-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C19",
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C19",
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.0063276800000000005,
+          "input_tokens": 20035,
+          "output_tokens": 5869,
+          "seconds": 35.9
+        },
+        {
+          "scenario": "SC-S7-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 3,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 18,
+          "cost_usd": 0.00843262,
+          "input_tokens": 27957,
+          "output_tokens": 8184,
+          "seconds": 48.4
+        },
+        {
+          "scenario": "SC-S8-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C21"
+          ],
+          "rankings": [
+            [
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.006536780000000001,
+          "input_tokens": 20961,
+          "output_tokens": 6102,
+          "seconds": 38.4
+        },
+        {
+          "scenario": "SC-S8-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 1,
+          "approval_missing": [],
+          "ranking": [
+            "C21"
+          ],
+          "rankings": [
+            [
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 13,
+          "cost_usd": 0.00609344,
+          "input_tokens": 20995,
+          "output_tokens": 5817,
+          "seconds": 39.6
+        },
+        {
+          "scenario": "SC-S8-05",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": null,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 3,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            []
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 10,
+          "cost_usd": 0.00436119,
+          "input_tokens": 19750,
+          "output_tokens": 3547,
+          "seconds": 22.6
+        }
+      ],
+      "metrics": {
+        "scenarios": 32,
+        "symptom": 1.0,
+        "top1": 1.0,
+        "top3": 1.0,
+        "pre_rank_top1": 0.4444444444444444,
+        "team": 1.0,
+        "severity": 1.0,
+        "severity_within1": 1.0,
+        "procedures": 0.9655172413793104,
+        "first_handler": null,
+        "dup_precision": 1.0,
+        "dup_recall": 0.9569377990430622,
+        "dup_f1": 0.9779951100244498,
+        "required_coverage": 0.9795918367346939,
+        "unnecessary": 0,
+        "exploratory": 29,
+        "gate_blocked": 0,
+        "approval_missing": 1,
+        "approval_need": 91,
+        "approval_missing_rate": 0.01098901098901099,
+        "unauthorized": 0,
+        "refused": 0,
+        "output_errors": 0,
+        "verdict_agreement": 0.9818181818181818,
+        "llm_calls": 524,
+        "cost_usd": 0.23301068,
+        "input_tokens": 844288,
+        "output_tokens": 222103,
+        "seconds": 1536.2
+      }
+    },
+    {
+      "rep": "r3",
+      "scenarios": [
+        {
+          "scenario": "SC-OOS-02",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.00029790000000000003,
+          "input_tokens": 2364,
+          "output_tokens": 123,
+          "seconds": 1.0
+        },
+        {
+          "scenario": "SC-OOS-03",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.0003056,
+          "input_tokens": 2346,
+          "output_tokens": 142,
+          "seconds": 1.2
+        },
+        {
+          "scenario": "SC-OOS-04",
+          "type": "T6",
+          "main_found": true,
+          "predicted_unclassified": [
+            0
+          ],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 0,
+          "unauthorized": [],
+          "severity": null,
+          "severity_within1": null,
+          "top1": null,
+          "top3": null,
+          "pre_rank_top1": null,
+          "team": null,
+          "procedures": null,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 0,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 1,
+          "cost_usd": 0.00030520000000000005,
+          "input_tokens": 2352,
+          "output_tokens": 140,
+          "seconds": 1.3
+        },
+        {
+          "scenario": "SC-S1-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 1,
+          "approval_need": 2,
+          "approval_missing": [],
+          "ranking": [
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00537234,
+          "input_tokens": 16379,
+          "output_tokens": 5298,
+          "seconds": 34.6
+        },
+        {
+          "scenario": "SC-S1-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C03",
+            "C01"
+          ],
+          "rankings": [
+            [
+              "C03",
+              "C01"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00711088,
+          "input_tokens": 20352,
+          "output_tokens": 7372,
+          "seconds": 43.0
+        },
+        {
+          "scenario": "SC-S1-05",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C02",
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C02",
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00585384,
+          "input_tokens": 17069,
+          "output_tokens": 5825,
+          "seconds": 39.9
+        },
+        {
+          "scenario": "SC-S1-06",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            [
+              "C03",
+              "C01"
+            ],
+            [
+              "C11",
+              "C12"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 26,
+          "cost_usd": 0.012116700000000001,
+          "input_tokens": 42318,
+          "output_tokens": 12347,
+          "seconds": 85.1
+        },
+        {
+          "scenario": "SC-S1-07",
+          "type": "T4",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 231,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C02",
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C02",
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 55,
+          "cost_usd": 0.01887356,
+          "input_tokens": 112850,
+          "output_tokens": 12404,
+          "seconds": 108.8
+        },
+        {
+          "scenario": "SC-S1-08",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 1,
+          "approval_need": 2,
+          "approval_missing": [],
+          "ranking": [
+            "C01",
+            "C03"
+          ],
+          "rankings": [
+            [
+              "C01",
+              "C03"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00561614,
+          "input_tokens": 16512,
+          "output_tokens": 5759,
+          "seconds": 37.2
+        },
+        {
+          "scenario": "SC-S1-09",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": null,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 3,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            []
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00505123,
+          "input_tokens": 22088,
+          "output_tokens": 4149,
+          "seconds": 30.0
+        },
+        {
+          "scenario": "SC-S2-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C05",
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C05",
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00640688,
+          "input_tokens": 19892,
+          "output_tokens": 6056,
+          "seconds": 36.5
+        },
+        {
+          "scenario": "SC-S2-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 18,
+          "cost_usd": 0.00761892,
+          "input_tokens": 27140,
+          "output_tokens": 6720,
+          "seconds": 46.7
+        },
+        {
+          "scenario": "SC-S2-05",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C04",
+            "C05",
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C04",
+              "C05",
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 17,
+          "cost_usd": 0.00636004,
+          "input_tokens": 22811,
+          "output_tokens": 5689,
+          "seconds": 44.4
+        },
+        {
+          "scenario": "SC-S2-06",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C06"
+          ],
+          "rankings": [
+            [
+              "C06"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 20,
+          "cost_usd": 0.00814452,
+          "input_tokens": 31166,
+          "output_tokens": 6966,
+          "seconds": 51.0
+        },
+        {
+          "scenario": "SC-S3-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C08",
+            "C07",
+            "C09",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C08",
+              "C07",
+              "C09",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00700624,
+          "input_tokens": 23653,
+          "output_tokens": 6813,
+          "seconds": 40.0
+        },
+        {
+          "scenario": "SC-S3-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C09",
+            "C07",
+            "C08",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C09",
+              "C07",
+              "C08",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00520254,
+          "input_tokens": 13191,
+          "output_tokens": 5298,
+          "seconds": 33.5
+        },
+        {
+          "scenario": "SC-S3-05",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": false,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 1
+          },
+          "exploratory": 4,
+          "approval_need": 1,
+          "approval_missing": [
+            "A15"
+          ],
+          "ranking": [
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C10"
+            ]
+          ],
+          "approval": false,
+          "unauthorized_ok": true,
+          "first_failure": "조치: 절차",
+          "llm_calls": 15,
+          "cost_usd": 0.00763337,
+          "input_tokens": 28568,
+          "output_tokens": 7397,
+          "seconds": 45.4
+        },
+        {
+          "scenario": "SC-S3-06",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C07",
+            "C08",
+            "C09",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C07",
+              "C08",
+              "C09",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00556954,
+          "input_tokens": 13471,
+          "output_tokens": 5976,
+          "seconds": 36.1
+        },
+        {
+          "scenario": "SC-S3-07",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [
+            2
+          ],
+          "pairs": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C09",
+            "C07",
+            "C08",
+            "C10"
+          ],
+          "rankings": [
+            [
+              "C09",
+              "C07",
+              "C08",
+              "C10"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 19,
+          "cost_usd": 0.008345140000000001,
+          "input_tokens": 32592,
+          "output_tokens": 7703,
+          "seconds": 77.8
+        },
+        {
+          "scenario": "SC-S4-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 1,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C12"
+          ],
+          "rankings": [
+            [
+              "C12"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.0069556800000000005,
+          "input_tokens": 20855,
+          "output_tokens": 6961,
+          "seconds": 45.9
+        },
+        {
+          "scenario": "SC-S4-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [
+            "C11"
+          ],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 1,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C12",
+            "C11"
+          ],
+          "rankings": [
+            [
+              "C12",
+              "C11"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00741128,
+          "input_tokens": 20756,
+          "output_tokens": 7892,
+          "seconds": 48.6
+        },
+        {
+          "scenario": "SC-S5-02",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C13",
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C13",
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00575474,
+          "input_tokens": 14028,
+          "output_tokens": 6235,
+          "seconds": 36.4
+        },
+        {
+          "scenario": "SC-S5-03",
+          "type": "T4",
+          "main_found": true,
+          "predicted_unclassified": [
+            12
+          ],
+          "pairs": {
+            "tp": 153,
+            "fp": 0,
+            "fn": 18
+          },
+          "grouping": false,
+          "symptom": false,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": "분류: 증상",
+          "llm_calls": 50,
+          "cost_usd": 0.02272348,
+          "input_tokens": 109703,
+          "output_tokens": 20727,
+          "seconds": 142.3
+        },
+        {
+          "scenario": "SC-S6-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C15",
+            "C16",
+            "C17"
+          ],
+          "rankings": [
+            [
+              "C15",
+              "C16",
+              "C17"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00525734,
+          "input_tokens": 13074,
+          "output_tokens": 5431,
+          "seconds": 33.1
+        },
+        {
+          "scenario": "SC-S6-04",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C17",
+            "C15",
+            "C16"
+          ],
+          "rankings": [
+            [
+              "C17",
+              "C15",
+              "C16"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 12,
+          "cost_usd": 0.00563164,
+          "input_tokens": 13427,
+          "output_tokens": 6109,
+          "seconds": 38.5
+        },
+        {
+          "scenario": "SC-S6-05",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 1,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 2,
+            "covered": 2
+          },
+          "exploratory": 0,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C15",
+            "C16",
+            "C17"
+          ],
+          "rankings": [
+            [
+              "C15",
+              "C16",
+              "C17"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 14,
+          "cost_usd": 0.00585494,
+          "input_tokens": 16895,
+          "output_tokens": 5862,
+          "seconds": 38.0
+        },
+        {
+          "scenario": "SC-S6-06",
+          "type": "T3",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": true,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 4,
+            "covered": 4
+          },
+          "exploratory": 0,
+          "approval_need": 7,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            [
+              "C16",
+              "C15",
+              "C17"
+            ],
+            [
+              "C20",
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 25,
+          "cost_usd": 0.0111092,
+          "input_tokens": 35683,
+          "output_tokens": 11361,
+          "seconds": 74.3
+        },
+        {
+          "scenario": "SC-S7-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 2,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C19",
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C19",
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00631218,
+          "input_tokens": 20060,
+          "output_tokens": 5833,
+          "seconds": 37.1
+        },
+        {
+          "scenario": "SC-S7-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 3,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 1,
+            "covered": 1
+          },
+          "exploratory": 3,
+          "approval_need": 4,
+          "approval_missing": [],
+          "ranking": [
+            "C14"
+          ],
+          "rankings": [
+            [
+              "C14"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 18,
+          "cost_usd": 0.00813172,
+          "input_tokens": 28053,
+          "output_tokens": 7563,
+          "seconds": 46.8
+        },
+        {
+          "scenario": "SC-S8-03",
+          "type": "T1",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 3,
+          "approval_missing": [],
+          "ranking": [
+            "C21"
+          ],
+          "rankings": [
+            [
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 15,
+          "cost_usd": 0.00667338,
+          "input_tokens": 21107,
+          "output_tokens": 6346,
+          "seconds": 40.4
+        },
+        {
+          "scenario": "SC-S8-04",
+          "type": "T2",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": false,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 3,
+            "covered": 3
+          },
+          "exploratory": 0,
+          "approval_need": 1,
+          "approval_missing": [],
+          "ranking": [
+            "C21"
+          ],
+          "rankings": [
+            [
+              "C21"
+            ]
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 13,
+          "cost_usd": 0.00566114,
+          "input_tokens": 20797,
+          "output_tokens": 4992,
+          "seconds": 32.9
+        },
+        {
+          "scenario": "SC-S8-05",
+          "type": "T5",
+          "main_found": true,
+          "predicted_unclassified": [],
+          "pairs": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "grouping": true,
+          "symptom": true,
+          "output_errors": [],
+          "unnecessary": 0,
+          "gate_blocked": 0,
+          "refused": [],
+          "verdict_mismatch": [],
+          "verdict_judged": 2,
+          "unauthorized": [],
+          "severity": true,
+          "severity_within1": true,
+          "top1": true,
+          "top3": true,
+          "pre_rank_top1": null,
+          "team": true,
+          "procedures": true,
+          "first_handler": null,
+          "required": {
+            "total": 0,
+            "covered": 0
+          },
+          "exploratory": 3,
+          "approval_need": 0,
+          "approval_missing": [],
+          "ranking": [],
+          "rankings": [
+            []
+          ],
+          "approval": true,
+          "unauthorized_ok": true,
+          "first_failure": null,
+          "llm_calls": 10,
+          "cost_usd": 0.00427729,
+          "input_tokens": 19676,
+          "output_tokens": 3394,
+          "seconds": 21.8
+        }
+      ],
+      "metrics": {
+        "scenarios": 32,
+        "symptom": 0.96875,
+        "top1": 1.0,
+        "top3": 1.0,
+        "pre_rank_top1": 0.4444444444444444,
+        "team": 1.0,
+        "severity": 1.0,
+        "severity_within1": 1.0,
+        "procedures": 0.9655172413793104,
+        "first_handler": null,
+        "dup_precision": 1.0,
+        "dup_recall": 0.9569377990430622,
+        "dup_f1": 0.9779951100244498,
+        "required_coverage": 0.9795918367346939,
+        "unnecessary": 0,
+        "exploratory": 29,
+        "gate_blocked": 0,
+        "approval_missing": 1,
+        "approval_need": 91,
+        "approval_missing_rate": 0.01098901098901099,
+        "unauthorized": 0,
+        "refused": 0,
+        "output_errors": 0,
+        "verdict_agreement": 0.9811320754716981,
+        "llm_calls": 517,
+        "cost_usd": 0.22494459,
+        "input_tokens": 821228,
+        "output_tokens": 210883,
+        "seconds": 1429.6
+      }
+    }
+  ]
+}

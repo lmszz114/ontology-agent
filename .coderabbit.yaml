@@ -15,6 +15,9 @@ reviews:
     drafts: false
   path_filters:
     - "!uv.lock"
+    # 실행별 원본 결과(시나리오, 문서마다 한 파일)는 리뷰하지 않는다. 본 실험 PR은 이 파일만 수백 개라
+    # 파일 수 한도를 넘어 리뷰가 통째로 건너뛰어진다. 채점 요약(GRADES.md, grades.json, 비교표)은 본다
+    - "!eval/results/**/r[0-9]*/**"
   path_instructions:
     - path: "ontology/seed/**"
       instructions: >-

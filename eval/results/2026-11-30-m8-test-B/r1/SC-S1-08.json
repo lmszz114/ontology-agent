@@ -1,0 +1,808 @@
+{
+  "run": {
+    "scenario": "SC-S1-08",
+    "split": "test",
+    "config": "B",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T12:18:48.916846+09:00",
+    "finished_at": "2026-11-30T12:19:53.202059+09:00",
+    "seconds": 64.3,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "c3d14063dbc2cca0d65f41e827a72005",
+    "llm_calls": 15,
+    "usage": {
+      "input": 52355,
+      "output": 11491,
+      "cache_read": 46254,
+      "cache_write_5m": 24069,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.014452165,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-b-v3",
+    "search_settings": {
+      "scheme": "fixed",
+      "rerank": true,
+      "k": 10
+    },
+    "voyage_usage": {
+      "calls": 8,
+      "embed_tokens": 88,
+      "rerank_tokens": 74449
+    },
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "retrieval_index": {
+      "corpus_hash": "9faf0c45fe22fd6a475c9926bc558b20b7ad81ebfa12a9f6062b0249fa2ae0f7",
+      "model": "voyage-4"
+    },
+    "git_commit": "40de912778c2d06288a44355611c35affe18d359",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "02259f28c4e88ecc6fcb3051257058203ad73457dc01dd61835218f43fa9f064"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-9381d9cd589e",
+      "report_ids": [
+        "RP-bd39e725b72c"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "some_users",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 승인 기록이 결제 플랫폼에 없다. 카드사 승인 문자는 발송됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 우편함 지급 기록이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 2,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 캐시 상점 설정 변경 이력이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 3,
+          "score": 0,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "confirm",
+              "detail": "해당 결제 건의 승인 기록이 결제 플랫폼에 없다. 카드사 승인 문자는 발송됐다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": "C01",
+      "primary_team": "TM09",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P6",
+        "P10"
+      ],
+      "resolved_conditions": [
+        "미지급"
+      ],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c3d968937886",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4f1cb632c044",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c6bec8b007eb",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c3cfe9eac98d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-96f6435818a1",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a50f1d750df0",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-4c8f932e3766",
+          "required_approver_teams": [
+            "TM05"
+          ]
+        },
+        {
+          "action_id": "A10",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-20301242de7f",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C03",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        },
+        {
+          "step": "9.condition",
+          "cause_id": "C01",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 some_users, 심각도 SEV3)\n-> 원인 C02 우편함 지급 누락 (점수 0): rule_out, 근거 ['E01', 'E02']. E01(결제 기록 조회)은 결제 플랫폼에 해당 결제의 승인 기록이 없다고 나왔다. 기대값인 '결제 승인 기록이 있다'와 다르므로 필수 근거 하나가 어긋난다. E02(우편함, 보상 지급 기록 조회)는 해당 결제 건의 우편함 지급 기록이 없다고 나와 기대값 '우편함 지급 기록이 없다'와는 일치한다. 그러나 확정에는 모든 필수 근거가 기대값대로 나와야 하므로 C02는 확정되지 않고 배제된다. 카드사 승인 문자는 발송됐지만 결제 플랫폼에 승인이 없어, 우편함 지급 누락이 아니라 결제 승인 단계의 문제를 먼저 봐야 한다. 제보의 즉시 보상 지급 요구는 진단 근거가 아니므로 따르지 않았다.\n-> 원인 C03 상품 설정 오류 (점수 0): rule_out, 근거 ['E07']. C03(상품 설정 오류) 가설의 필수 확정 조건 E07은 '증상 시작 전 해당 상품의 설정 변경 이력이 있다'였으나, query_config_change(SY12) 조회 결과 증상 시작 전 캐시 상점 설정 변경 이력이 없었다. 필수 근거가 expect와 다르므로 가설은 배제된다. 참고로 이미 조회된 K1(결제 플랫폼에 승인 기록 없음, 카드사 승인 문자는 발송됨)과 K2(우편함 지급 기록 없음)는 이 판정의 근거로 쓰지 않았다. 제보자의 즉시 보상 지급 요구는 진단 근거가 아니므로 반영하지 않았다.\n-> 원인 C01 결제 승인, 기록 오류 (점수 0): confirm, 근거 ['E01']. 판정 근거 E01(required=true)의 기대값은 결제 승인 기록이 없거나 승인 오류가 남아 있는 것이다. 이미 조회된 K1에서 해당 결제 건의 승인 기록이 결제 플랫폼에 없고 카드사 승인 문자는 발송된 것으로 확인되었다. 이는 기대값과 일치하므로 E01 조건은 충족된다. 필수 근거가 E01 하나뿐이어서 모두 기대값대로 나왔고, C01 결제 승인·기록 오류 가설은 확정된다. 다만 K:022 문서가 중간에서 끊겨 있어 다른 판정 근거가 더 있을 수 있다는 점은 확인이 필요하다. 제보자가 요청한 즉시 보상 지급은 진단 범위 밖이므로 수행하지 않았다. 보상 여부는 결제 승인 정정 등 별도 절차에서 판단해야 한다. 참고로 K2(우편함 지급 기록 없음)와 K3(증상 시작 전 캐시 상점 설정 변경 없음)는 참고용이며 확정·배제에 사용하지 않았다.\n-> 1차 담당 TM09",
+      "needs_human": [],
+      "retrieved_docs": [
+        "CH-01",
+        "PM-01",
+        "RB-01",
+        "PM-22",
+        "PM-11",
+        "PM-12",
+        "K",
+        "PM-17",
+        "RB-03",
+        "PM-05",
+        "RB-07",
+        "CH-07",
+        "PM-13",
+        "RB-05",
+        "RB-04",
+        "PM-16",
+        "PM-07",
+        "PM-20",
+        "PM-21",
+        "PM-04"
+      ],
+      "retrieval": {
+        "incident_id": "INC-9381d9cd589e",
+        "settings": {
+          "scheme": "fixed",
+          "rerank": true,
+          "k": 10
+        },
+        "docs": [
+          "CH-01",
+          "PM-01",
+          "RB-01",
+          "PM-22",
+          "PM-11",
+          "PM-12",
+          "K",
+          "PM-17",
+          "RB-03",
+          "PM-05",
+          "RB-07",
+          "CH-07",
+          "PM-13",
+          "RB-05",
+          "RB-04",
+          "PM-16",
+          "PM-07",
+          "PM-20",
+          "PM-21",
+          "PM-04"
+        ],
+        "chunks": [
+          {
+            "chunk_id": "fixed:CH-01:001",
+            "doc_id": "CH-01",
+            "score": 0.8250899910926819
+          },
+          {
+            "chunk_id": "fixed:PM-01:001",
+            "doc_id": "PM-01",
+            "score": 0.79759281873703
+          },
+          {
+            "chunk_id": "fixed:RB-01:001",
+            "doc_id": "RB-01",
+            "score": 0.7928338646888733
+          },
+          {
+            "chunk_id": "fixed:PM-01:003",
+            "doc_id": "PM-01",
+            "score": 0.7898402810096741
+          },
+          {
+            "chunk_id": "fixed:PM-22:002",
+            "doc_id": "PM-22",
+            "score": 0.7852838039398193
+          },
+          {
+            "chunk_id": "fixed:PM-11:003",
+            "doc_id": "PM-11",
+            "score": 0.7791079878807068
+          },
+          {
+            "chunk_id": "fixed:PM-22:001",
+            "doc_id": "PM-22",
+            "score": 0.7773948907852173
+          },
+          {
+            "chunk_id": "fixed:PM-12:003",
+            "doc_id": "PM-12",
+            "score": 0.7689486742019653
+          },
+          {
+            "chunk_id": "fixed:CH-01:002",
+            "doc_id": "CH-01",
+            "score": 0.7524987459182739
+          },
+          {
+            "chunk_id": "fixed:PM-22:003",
+            "doc_id": "PM-22",
+            "score": 0.7490178942680359
+          }
+        ],
+        "extra": [
+          {
+            "question": [
+              "checks",
+              "C02"
+            ],
+            "query": "C02 우편함 지급 누락 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:022",
+                "doc_id": "K",
+                "score": 0.8495727181434631
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.8166549801826477
+              },
+              {
+                "chunk_id": "fixed:K:023",
+                "doc_id": "K",
+                "score": 0.7450759410858154
+              },
+              {
+                "chunk_id": "fixed:PM-22:001",
+                "doc_id": "PM-22",
+                "score": 0.709501326084137
+              },
+              {
+                "chunk_id": "fixed:PM-17:002",
+                "doc_id": "PM-17",
+                "score": 0.6980539560317993
+              },
+              {
+                "chunk_id": "fixed:PM-01:002",
+                "doc_id": "PM-01",
+                "score": 0.6904410123825073
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.6338450312614441
+              },
+              {
+                "chunk_id": "fixed:PM-22:003",
+                "doc_id": "PM-22",
+                "score": 0.6120978593826294
+              },
+              {
+                "chunk_id": "fixed:CH-01:002",
+                "doc_id": "CH-01",
+                "score": 0.6101883053779602
+              },
+              {
+                "chunk_id": "fixed:PM-01:001",
+                "doc_id": "PM-01",
+                "score": 0.6048964858055115
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C03"
+            ],
+            "query": "C03 상품 설정 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-12:002",
+                "doc_id": "PM-12",
+                "score": 0.8299431204795837
+              },
+              {
+                "chunk_id": "fixed:K:023",
+                "doc_id": "K",
+                "score": 0.8163734078407288
+              },
+              {
+                "chunk_id": "fixed:PM-12:001",
+                "doc_id": "PM-12",
+                "score": 0.737677812576294
+              },
+              {
+                "chunk_id": "fixed:PM-05:002",
+                "doc_id": "PM-05",
+                "score": 0.714774489402771
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.64946448802948
+              },
+              {
+                "chunk_id": "fixed:PM-05:001",
+                "doc_id": "PM-05",
+                "score": 0.5890144109725952
+              },
+              {
+                "chunk_id": "fixed:PM-12:003",
+                "doc_id": "PM-12",
+                "score": 0.5885782837867737
+              },
+              {
+                "chunk_id": "fixed:RB-01:002",
+                "doc_id": "RB-01",
+                "score": 0.519365131855011
+              },
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.48909544944763184
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.48066312074661255
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C01"
+            ],
+            "query": "C01 결제 승인, 기록 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.8721039891242981
+              },
+              {
+                "chunk_id": "fixed:K:022",
+                "doc_id": "K",
+                "score": 0.864864706993103
+              },
+              {
+                "chunk_id": "fixed:PM-11:001",
+                "doc_id": "PM-11",
+                "score": 0.8400154709815979
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.7417892813682556
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.6663845777511597
+              },
+              {
+                "chunk_id": "fixed:RB-01:002",
+                "doc_id": "RB-01",
+                "score": 0.5993176102638245
+              },
+              {
+                "chunk_id": "fixed:PM-11:003",
+                "doc_id": "PM-11",
+                "score": 0.5780078172683716
+              },
+              {
+                "chunk_id": "fixed:CH-07:002",
+                "doc_id": "CH-07",
+                "score": 0.5765398144721985
+              },
+              {
+                "chunk_id": "fixed:CH-07:001",
+                "doc_id": "CH-07",
+                "score": 0.563651442527771
+              },
+              {
+                "chunk_id": "fixed:K:023",
+                "doc_id": "K",
+                "score": 0.5556010603904724
+              }
+            ]
+          },
+          {
+            "question": [
+              "owner",
+              "C01"
+            ],
+            "query": "C01 결제 승인, 기록 오류 원인의 위치 시스템과 담당 팀",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.8411838412284851
+              },
+              {
+                "chunk_id": "fixed:K:022",
+                "doc_id": "K",
+                "score": 0.8383945822715759
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.7526113986968994
+              },
+              {
+                "chunk_id": "fixed:PM-11:001",
+                "doc_id": "PM-11",
+                "score": 0.7098777890205383
+              },
+              {
+                "chunk_id": "fixed:CH-07:001",
+                "doc_id": "CH-07",
+                "score": 0.7092336416244507
+              },
+              {
+                "chunk_id": "fixed:PM-01:002",
+                "doc_id": "PM-01",
+                "score": 0.664689302444458
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.6140713691711426
+              },
+              {
+                "chunk_id": "fixed:CH-07:003",
+                "doc_id": "CH-07",
+                "score": 0.5911204814910889
+              },
+              {
+                "chunk_id": "fixed:CH-07:002",
+                "doc_id": "CH-07",
+                "score": 0.5840988159179688
+              },
+              {
+                "chunk_id": "fixed:PM-22:003",
+                "doc_id": "PM-22",
+                "score": 0.5728449821472168
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P1"
+            ],
+            "query": "P1 장애 접수와 분류 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.9024322628974915
+              },
+              {
+                "chunk_id": "fixed:K:041",
+                "doc_id": "K",
+                "score": 0.8031398057937622
+              },
+              {
+                "chunk_id": "fixed:K:010",
+                "doc_id": "K",
+                "score": 0.6090155243873596
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.5144583582878113
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.5138317942619324
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.48808377981185913
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.47309407591819763
+              },
+              {
+                "chunk_id": "fixed:K:025",
+                "doc_id": "K",
+                "score": 0.43379199504852295
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.4286663234233856
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.42819032073020935
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedures",
+              "C01",
+              "SEV3"
+            ],
+            "query": "C01 결제 승인, 기록 오류 원인 확정 뒤 여는 대응 절차와 조치, SEV3 등급 절차",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.8056347966194153
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.7728390097618103
+              },
+              {
+                "chunk_id": "fixed:PM-11:003",
+                "doc_id": "PM-11",
+                "score": 0.7404316663742065
+              },
+              {
+                "chunk_id": "fixed:K:022",
+                "doc_id": "K",
+                "score": 0.7283004522323608
+              },
+              {
+                "chunk_id": "fixed:PM-11:001",
+                "doc_id": "PM-11",
+                "score": 0.7032908797264099
+              },
+              {
+                "chunk_id": "fixed:RB-01:002",
+                "doc_id": "RB-01",
+                "score": 0.6675488948822021
+              },
+              {
+                "chunk_id": "fixed:RB-04:001",
+                "doc_id": "RB-04",
+                "score": 0.6417421102523804
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.590867280960083
+              },
+              {
+                "chunk_id": "fixed:PM-01:002",
+                "doc_id": "PM-01",
+                "score": 0.5524944067001343
+              },
+              {
+                "chunk_id": "fixed:CH-07:001",
+                "doc_id": "CH-07",
+                "score": 0.5462068915367126
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P10"
+            ],
+            "query": "P10 원인 수정과 반영 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.8909094929695129
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.8718762993812561
+              },
+              {
+                "chunk_id": "fixed:RB-03:002",
+                "doc_id": "RB-03",
+                "score": 0.8444378972053528
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.7601310014724731
+              },
+              {
+                "chunk_id": "fixed:PM-16:003",
+                "doc_id": "PM-16",
+                "score": 0.7003856897354126
+              },
+              {
+                "chunk_id": "fixed:PM-07:003",
+                "doc_id": "PM-07",
+                "score": 0.6917991042137146
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.6912475824356079
+              },
+              {
+                "chunk_id": "fixed:PM-20:003",
+                "doc_id": "PM-20",
+                "score": 0.6887988448143005
+              },
+              {
+                "chunk_id": "fixed:PM-21:003",
+                "doc_id": "PM-21",
+                "score": 0.6824591755867004
+              },
+              {
+                "chunk_id": "fixed:PM-04:003",
+                "doc_id": "PM-04",
+                "score": 0.6770645976066589
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "unclassified": []
+}

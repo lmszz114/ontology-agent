@@ -1,0 +1,219 @@
+document_id: PM-12
+run_id: 2026-11-30-m8-extract-test-r2
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 사업PM
+    id: TM06
+  object:
+    type: System
+    name: 캐시샵
+    id: SY12
+  props:
+    scope: config
+  evidence_spans:
+  - 캐시샵의 설정은 사업PM이 맡고 있다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM06
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: 캐시샵
+    id: SY12
+  object:
+    type: System
+    name: 결제 플랫폼
+    id: SY02
+  props: {}
+  evidence_spans:
+  - 캐시샵은 결제 플랫폼에 의존하므로 결제 플랫폼에 문제가 생겨도 캐시샵에 영향이 간다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+  - TM06
+  - TM09
+- relation: OBSERVED_IN
+  subject:
+    type: SymptomType
+    name: 결제 후 아이템 미지급
+    id: S1
+  object:
+    type: System
+    name: 캐시샵
+    id: SY12
+  props: {}
+  evidence_spans:
+  - 증상은 '결제 후 아이템 미지급'으로 접수되었고, 나타난 곳은 캐시샵이다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+  - TM06
+- relation: MAY_BE_CAUSED_BY
+  subject:
+    type: SymptomType
+    name: 결제 후 아이템 미지급
+    id: S1
+  object:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  props:
+    prior: 낮음
+  evidence_spans:
+  - 이 증상에서 상품 설정 오류는 원래 가능성이 낮은 편에 속하는 원인 후보다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM06
+- relation: LOCATED_IN
+  subject:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  object:
+    type: System
+    name: 캐시샵
+    id: SY12
+  props:
+    scope: config
+  evidence_spans:
+  - 상품 설정 오류는 캐시샵의 설정 쪽 문제이며
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM06
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  object:
+    type: EvidenceCheck
+    name: 설정 변경 이력 조회(이벤트, 상품)
+    id: E07
+  props:
+    required: true
+    expect: 이 원인이라면 증상 시작 전에 해당 상품의 설정 변경 이력이 남아 있어야 한다.
+  evidence_spans:
+  - 상품 설정 오류 여부는 '설정 변경 이력 조회(이벤트, 상품)'로 확인한다.
+  - 이 원인이라면 증상 시작 전에 해당 상품의 설정 변경 이력이 남아 있어야 하는데
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM06
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  object:
+    type: Procedure
+    name: 보상 지급
+    id: P6
+  props:
+    condition: 미지급
+  evidence_spans:
+  - '1. 보상 지급: 결제하고도 아이템을 받지 못한 이용자에게 보상한다.'
+  confidence: 0.85
+  match: conflict
+  reviewers:
+  - TM06
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  object:
+    type: Procedure
+    name: 긴급 공지
+    id: P3
+  props: {}
+  evidence_spans:
+  - '2. 긴급 공지: 현재 상황을 이용자에게 알린다.'
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM06
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  object:
+    type: Procedure
+    name: 원인 수정과 반영
+    id: P10
+  props: {}
+  evidence_spans:
+  - '3. 원인 수정과 반영: 잘못 들어간 상품 설정을 바로잡아 반영한다.'
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM06
+- relation: ALIAS
+  subject:
+    type: Team
+    name: 게임사업PM팀
+    id: TM06
+  object:
+    type: Name
+    name: 사업PM
+    id: null
+  props: {}
+  evidence_spans:
+  - 캐시샵의 설정은 사업PM이 맡고 있다.
+  confidence: 0.85
+  match: new
+  reviewers:
+  - TM06
+- relation: ALIAS
+  subject:
+    type: System
+    name: 캐시 상점
+    id: SY12
+  object:
+    type: Name
+    name: 캐시샵
+    id: null
+  props: {}
+  evidence_spans:
+  - 캐시샵의 설정은 사업PM이 맡고 있다.
+  confidence: 0.85
+  match: new
+  reviewers:
+  - TM03
+  - TM06
+dropped: []
+stats:
+  raw: 9
+  names_by_code: 13
+  names_to_llm: 2
+  names_by_llm: 2
+  kept: 11
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1289
+    output: 3885
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0020967
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1277
+    output: 193
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.00022420000000000003
+  stop_reason: end_turn
+cost_usd: 0.002321

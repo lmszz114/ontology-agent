@@ -1,0 +1,242 @@
+{
+  "run": {
+    "scenario": "SC-S8-05",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:22:40.565730+09:00",
+    "finished_at": "2026-11-30T10:22:58.071696+09:00",
+    "seconds": 17.5,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "84d189a0c20f3e0c4e959c50875812bc",
+    "llm_calls": 5,
+    "usage": {
+      "input": 17111,
+      "output": 2431,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0029266,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "82a08d52c6d45a63f0a006f905b55132ebeaf2fcd2dca18fb2c0a7e920a7d716",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r1",
+        "run_id": "2026-11-30-m8-extract-test-r1",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "02939ec623782e4742872e9e4ca1b605526f2478711a9aae4e8fd1feea5373be"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 231,
+        "dropped_new_entity": 5,
+        "default_prior": 4,
+        "no_scope": 1,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 4,
+        "aliases_added": 33,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 10,
+          "MAY_BE_CAUSED_BY": 16,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 48
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 205,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "a967e348cebd4d02bcf39773de25799b039aadb5b258c36c9310cc64212ad20e"
+  },
+  "outputs": [
+    {
+      "symptom": "S8",
+      "incident_id": "INC-2b7a4042b662",
+      "report_ids": [
+        "RP-5b6a01a5c2c5"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C21",
+          "rank": 1,
+          "score": 2,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "월드 서버 처리 지연 로그는 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "16시 전후 7월드에 예정된 대규모 콘텐츠가 없다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": {
+        "cause_id": "C21",
+        "check_id": "E09",
+        "args": {
+          "system": "SY10"
+        },
+        "by": "TM03"
+      },
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5e67df3ce00f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-15ad6fa76acd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-379488001975",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-73dea4259d8a",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d5780a90f578",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_content_schedule",
+          "check_id": "E14",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S8 대규모 콘텐츠 중 서버 과부하 (영향 범위 one_world, 심각도 SEV3)\n-> 원인 C21 콘텐츠 처리 로직 비효율 (점수 2): inconclusive, 근거 ['E04', 'E14']. 필수 판정 근거 ['E09(system=SY10)']의 결과 없이 rule_out로 답했다. 답한 이유: E09(query_resource_metrics)는 SY10으로 조회할 수 없다. 도구 허용 값이 SY05, SY11뿐이라 판정 근거의 인자(system=SY10)를 지키면 호출이 불가능하고, 다른 시스템 ID로 바꿔 조회하면 같은 근거가 되지 않는다. 그래서 E09는 수행하지 않았고 이전 결과도 없어 reused_results는 비워 둔다. 판정은 E04와 E14만으로 내린다. E04는 '월드 서버 처리 지연 로그는 없다'로 기대값(특정 콘텐츠 처리 지연 기록)과 다르고, E14는 '16시 전후 7월드에 예정된 대규모 콘텐츠가 없다'로 기대값(렉 시간과 대규모 콘텐츠 겹침)과 다르다. 두 필수 근거가 모두 기대와 다르므로 confirm이 될 수 없고 rule_out이 유지된다. 다만 E09 근거의 시스템 ID가 도구 허용 값과 맞지 않으므로 판정 근거 정의를 SY05 또는 SY11 중 올바른 대상으로 수정해 두는 것이 좋다.\n-> 1차 담당 TM03",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C21']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

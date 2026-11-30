@@ -1,0 +1,465 @@
+{
+  "run": {
+    "scenario": "SC-S1-06",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:09:56.882492+09:00",
+    "finished_at": "2026-11-30T10:10:43.106797+09:00",
+    "seconds": 46.2,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "0deb7ddbfd1e9d3fe56df73f199ace56",
+    "llm_calls": 15,
+    "usage": {
+      "input": 41205,
+      "output": 6252,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0072465,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "82a08d52c6d45a63f0a006f905b55132ebeaf2fcd2dca18fb2c0a7e920a7d716",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r1",
+        "run_id": "2026-11-30-m8-extract-test-r1",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "02939ec623782e4742872e9e4ca1b605526f2478711a9aae4e8fd1feea5373be"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 231,
+        "dropped_new_entity": 5,
+        "default_prior": 4,
+        "no_scope": 1,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 4,
+        "aliases_added": 33,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 10,
+          "MAY_BE_CAUSED_BY": 16,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 48
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 205,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "5e6425c7cd5f51ad67995cc42a8f3db9bebbf7d260b3b501c85ac5f1c7456f1b"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-36411fe7e869",
+      "report_ids": [
+        "RP-e76ee83f1547",
+        "RP-f3ed93562e06"
+      ],
+      "report_indexes": [
+        0,
+        2
+      ],
+      "scope": "some_users",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "캐시 결제 건은 모두 결제 승인 기록이 정상이다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "캐시 상점 구매 건의 우편 지급 기록은 정상이다. 오늘 출석 이벤트 보상은 1인당 2회씩 지급됐다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 2,
+          "score": 3,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "confirm",
+              "detail": "캐시 상점의 신규 패키지 설정이 오늘 17:00에 변경됐다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 3,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C03",
+      "primary_team": "TM06",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-38fef13d6ac5",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-3ae9b854e120",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-efb2f6c8ceb6",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ab498eb4b894",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d2386cc3f924",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-be334ed6f6bd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-e5d7e5ef4068",
+          "required_approver_teams": [
+            "TM05"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-f3ed93562e06",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-56b932156116"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C03",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        },
+        {
+          "step": "9.condition",
+          "cause_id": "C03",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 some_users, 심각도 SEV3)\n-> 원인 C02 우편함 지급 누락 (점수 3): rule_out, 근거 ['E01', 'E02']. E01(결제 기록 조회) 결과는 캐시 결제 건의 결제 승인 기록이 정상이라고 나와 expect(결제 승인 기록이 남아 있다)와 일치한다. E02(우편함, 보상 지급 기록 조회) 결과는 캐시 상점 구매 건의 우편 지급 기록이 정상이라고 나와, expect(같은 건에 대한 우편함 지급 기록이 없다)와 다르다. 필수 근거 중 하나라도 expect와 다르면 배제이므로 C02 우편함 지급 누락은 배제된다. 다만 조회 결과는 전체 캐시 구매 건 기준이며 제보자 U5101, U5103의 개별 건을 특정하지 않았으므로, 해당 건의 지급 여부는 개별 확인이 필요할 수 있다.\n-> 원인 C03 상품 설정 오류 (점수 3): confirm, 근거 ['E07']. E07(query_config_change, SY12)에서 캐시 상점의 신규 패키지 설정이 2027-01-25 17:00에 변경된 것으로 나왔다. 증상 시작은 19:05이므로 증상 전에 해당 상품의 설정 변경 이력이 남아 있어야 한다는 필수 조건(expect)과 일치한다. 제보가 가리키는 대상도 오늘 출시된 신규 캐시 패키지이므로 대상 상품도 맞는다. 필수 근거가 하나뿐이고 이것이 expect와 일치하므로 C03을 확정으로 판정한다. 다만 조회 결과에는 변경 내용(구성품 누락 여부)이 나오지 않았으므로 구성품이 실제로 비어 있었는지는 이 근거만으로 입증되지 않았다. K1(결제 승인 정상)과 K2(캐시 구매 우편 지급 기록 정상)는 참고용이며 판정에 사용하지 않았다.\n-> 1차 담당 TM06",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    },
+    {
+      "symptom": "S4",
+      "incident_id": "INC-d510ed2a63f8",
+      "report_ids": [
+        "RP-088a5a0fda10",
+        "RP-b97e14e41adf"
+      ],
+      "report_indexes": [
+        1,
+        3
+      ],
+      "scope": "some_users",
+      "severity": "SEV4",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C12",
+          "rank": 1,
+          "score": 4,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "캐시 상점 구매 건의 우편 지급 기록은 정상이다. 오늘 출석 이벤트 보상은 1인당 2회씩 지급됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY15"
+              },
+              "result": "rule_out",
+              "detail": "이벤트 시스템에 증상과 관련된 오류 로그가 없다. 이벤트 시스템에 처리 지연 로그가 없다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-461cd5648ff1",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-3f828f7b7f73",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e799eea8708f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-52c0c0f1f8cc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ce45bc0e0e82",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-b97e14e41adf",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-a085bdec0bea"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C12",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C12",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY15"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S4 이벤트 보상 오지급, 과지급 (영향 범위 some_users, 심각도 SEV4)\n-> 원인 C12 이벤트 지급 로직 오류 (점수 4): rule_out, 근거 ['E02', 'E04']. E02(우편함, 보상 지급 기록) 결과는 오늘 출석 이벤트 보상이 1인당 2회씩 지급됐다는 것으로, 기대값인 '지급 기록에 중복이 나타난다'와 일치한다. 그러나 E04(서버 오류 로그, SY15) 결과는 이벤트 시스템에 증상 관련 오류 로그와 처리 지연 로그가 없다는 것으로, 기대값인 '지급 처리 오류 로그가 나온다'와 다르다. 두 항목 모두 required=true이므로 하나라도 기대와 다르면 배제가 원칙이며, C12 이벤트 지급 로직 오류 가설은 확정할 수 없고 배제한다. 참고로 중복 지급 사실 자체는 확인되었으므로, 원인은 지급 로직 자체의 오류보다 다른 경로(예: 출석 보상의 중복 트리거나 설정 쪽)일 가능성을 별도로 검토할 필요가 있다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: []"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

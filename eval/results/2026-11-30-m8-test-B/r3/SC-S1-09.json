@@ -1,0 +1,580 @@
+{
+  "run": {
+    "scenario": "SC-S1-09",
+    "split": "test",
+    "config": "B",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T13:36:13.115495+09:00",
+    "finished_at": "2026-11-30T13:36:49.086549+09:00",
+    "seconds": 36.0,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "9e8c55cff875a68ae478d69ffedccf80",
+    "llm_calls": 12,
+    "usage": {
+      "input": 36603,
+      "output": 5300,
+      "cache_read": 29297,
+      "cache_write_5m": 15246,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.00850902,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-b-v3",
+    "search_settings": {
+      "scheme": "fixed",
+      "rerank": true,
+      "k": 10
+    },
+    "voyage_usage": {
+      "calls": 5,
+      "embed_tokens": 0,
+      "rerank_tokens": 45666
+    },
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "retrieval_index": {
+      "corpus_hash": "9faf0c45fe22fd6a475c9926bc558b20b7ad81ebfa12a9f6062b0249fa2ae0f7",
+      "model": "voyage-4"
+    },
+    "git_commit": "40de912778c2d06288a44355611c35affe18d359",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "cb18006608e8faa266b084452006dd94f2632df6cff5d0069aca11e24c62ad73"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-5d91430ef739",
+      "report_ids": [
+        "RP-7e97c0baf2aa"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "some_users",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 승인 기록이 정상이다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 우편함 지급 기록이 20:12에 정상으로 남아 있다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 승인 기록이 정상이다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 3,
+          "score": 1,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "rule_out",
+              "detail": "캐시 상점 상품 설정은 최근 변경이 없다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ad8ad8594793",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-dcc13735476e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-fa003dbe3aa2",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5eca9669fced",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c4e39d951a52",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C03",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 some_users, 심각도 SEV3)\n-> 원인 C02 우편함 지급 누락 (점수 3): rule_out, 근거 ['E01', 'E02']. E01 결제 기록 조회: 해당 결제 건의 승인 기록이 정상이므로 expect(결제 승인 기록이 있다)와 일치한다. E02 우편함, 보상 지급 기록 조회: 해당 결제 건의 우편함 지급 기록이 20:12에 정상으로 남아 있다. expect는 '우편함 지급 기록이 없다'였으나 실제로는 지급 기록이 존재하므로 불일치한다. required 근거 중 하나라도 expect와 다르므로 C02 우편함 지급 누락은 배제된다. 다만 지급 기록이 있는데 유저에게 아이템이 보이지 않는 경우는 이 가설 범위 밖이므로, 클라이언트 표시나 수령 처리 등 다른 원인은 별도로 확인이 필요하다.\n-> 원인 C01 결제 승인, 기록 오류 (점수 2): rule_out, 근거 ['E01']. 판정 근거 E01(결제 기록 조회)은 필수 근거이며 expect는 '결제 승인 기록이 없거나 승인 오류가 남아 있다'였다. 이미 조회한 K1 결과는 해당 결제 건의 승인 기록이 정상이라는 것이므로 expect와 다르다. 필수 근거가 하나라도 expect와 다르면 배제이므로 C01(결제 승인, 기록 오류)은 배제된다. E01은 이미 조회한 결과가 있어 재호출하지 않았다. 참고용 K2(우편함 지급 기록 20:12 정상)는 확정과 배제에 쓰지 않았다.\n-> 원인 C03 상품 설정 오류 (점수 1): rule_out, 근거 ['E07']. 판정 근거 E07(query_config_change, system SY12)을 조회한 결과 캐시 상점 상품 설정에 최근 변경이 없었다. 확정 조건은 증상 시작 전 해당 상품의 설정 변경 이력이 있어야 한다는 것인데 이와 다르므로 C03 상품 설정 오류 가설은 배제된다. 참고로 이미 조회한 K1은 해당 결제의 승인 기록이 정상이고, K2는 우편함 지급 기록이 20:12에 정상으로 남아 있다는 결과다. 두 결과 모두 상품 설정 오류와 맞지 않는 방향이며 배제 판단의 근거로는 쓰지 않았다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: []"
+      ],
+      "retrieved_docs": [
+        "CH-01",
+        "PM-01",
+        "PM-12",
+        "K",
+        "PM-22",
+        "PM-11",
+        "PM-17",
+        "RB-03",
+        "RB-01",
+        "CH-07",
+        "PM-05",
+        "RB-07",
+        "PM-13",
+        "RB-05"
+      ],
+      "retrieval": {
+        "incident_id": "INC-5d91430ef739",
+        "settings": {
+          "scheme": "fixed",
+          "rerank": true,
+          "k": 10
+        },
+        "docs": [
+          "CH-01",
+          "PM-01",
+          "PM-12",
+          "K",
+          "PM-22",
+          "PM-11",
+          "PM-17",
+          "RB-03",
+          "RB-01",
+          "CH-07",
+          "PM-05",
+          "RB-07",
+          "PM-13",
+          "RB-05"
+        ],
+        "chunks": [
+          {
+            "chunk_id": "fixed:CH-01:001",
+            "doc_id": "CH-01",
+            "score": 0.8520605564117432
+          },
+          {
+            "chunk_id": "fixed:PM-01:001",
+            "doc_id": "PM-01",
+            "score": 0.8495272994041443
+          },
+          {
+            "chunk_id": "fixed:PM-12:001",
+            "doc_id": "PM-12",
+            "score": 0.8325350880622864
+          },
+          {
+            "chunk_id": "fixed:K:017",
+            "doc_id": "K",
+            "score": 0.7870556116104126
+          },
+          {
+            "chunk_id": "fixed:PM-22:001",
+            "doc_id": "PM-22",
+            "score": 0.7823609113693237
+          },
+          {
+            "chunk_id": "fixed:PM-11:001",
+            "doc_id": "PM-11",
+            "score": 0.7766959071159363
+          },
+          {
+            "chunk_id": "fixed:PM-12:002",
+            "doc_id": "PM-12",
+            "score": 0.7627316117286682
+          },
+          {
+            "chunk_id": "fixed:PM-12:003",
+            "doc_id": "PM-12",
+            "score": 0.7532454133033752
+          },
+          {
+            "chunk_id": "fixed:CH-01:002",
+            "doc_id": "CH-01",
+            "score": 0.73948073387146
+          },
+          {
+            "chunk_id": "fixed:PM-11:002",
+            "doc_id": "PM-11",
+            "score": 0.7247628569602966
+          }
+        ],
+        "extra": [
+          {
+            "question": [
+              "checks",
+              "C02"
+            ],
+            "query": "C02 우편함 지급 누락 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:022",
+                "doc_id": "K",
+                "score": 0.8495727181434631
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.8170664310455322
+              },
+              {
+                "chunk_id": "fixed:K:023",
+                "doc_id": "K",
+                "score": 0.7450759410858154
+              },
+              {
+                "chunk_id": "fixed:PM-22:001",
+                "doc_id": "PM-22",
+                "score": 0.7094318866729736
+              },
+              {
+                "chunk_id": "fixed:PM-17:002",
+                "doc_id": "PM-17",
+                "score": 0.698379635810852
+              },
+              {
+                "chunk_id": "fixed:PM-01:002",
+                "doc_id": "PM-01",
+                "score": 0.6896770000457764
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.6337525248527527
+              },
+              {
+                "chunk_id": "fixed:PM-22:003",
+                "doc_id": "PM-22",
+                "score": 0.6121114492416382
+              },
+              {
+                "chunk_id": "fixed:CH-01:002",
+                "doc_id": "CH-01",
+                "score": 0.6100215315818787
+              },
+              {
+                "chunk_id": "fixed:PM-01:001",
+                "doc_id": "PM-01",
+                "score": 0.605557382106781
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C01"
+            ],
+            "query": "C01 결제 승인, 기록 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.8721126317977905
+              },
+              {
+                "chunk_id": "fixed:K:022",
+                "doc_id": "K",
+                "score": 0.8652474880218506
+              },
+              {
+                "chunk_id": "fixed:PM-11:001",
+                "doc_id": "PM-11",
+                "score": 0.8398916125297546
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.7419196367263794
+              },
+              {
+                "chunk_id": "fixed:PM-22:002",
+                "doc_id": "PM-22",
+                "score": 0.6659297347068787
+              },
+              {
+                "chunk_id": "fixed:RB-01:002",
+                "doc_id": "RB-01",
+                "score": 0.599402904510498
+              },
+              {
+                "chunk_id": "fixed:PM-11:003",
+                "doc_id": "PM-11",
+                "score": 0.5782215595245361
+              },
+              {
+                "chunk_id": "fixed:CH-07:002",
+                "doc_id": "CH-07",
+                "score": 0.5771472454071045
+              },
+              {
+                "chunk_id": "fixed:CH-07:001",
+                "doc_id": "CH-07",
+                "score": 0.5636485815048218
+              },
+              {
+                "chunk_id": "fixed:K:023",
+                "doc_id": "K",
+                "score": 0.5550548434257507
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C03"
+            ],
+            "query": "C03 상품 설정 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-12:002",
+                "doc_id": "PM-12",
+                "score": 0.8299431204795837
+              },
+              {
+                "chunk_id": "fixed:K:023",
+                "doc_id": "K",
+                "score": 0.8166084885597229
+              },
+              {
+                "chunk_id": "fixed:PM-12:001",
+                "doc_id": "PM-12",
+                "score": 0.737677812576294
+              },
+              {
+                "chunk_id": "fixed:PM-05:002",
+                "doc_id": "PM-05",
+                "score": 0.714774489402771
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.64946448802948
+              },
+              {
+                "chunk_id": "fixed:PM-05:001",
+                "doc_id": "PM-05",
+                "score": 0.5890144109725952
+              },
+              {
+                "chunk_id": "fixed:PM-12:003",
+                "doc_id": "PM-12",
+                "score": 0.5885782837867737
+              },
+              {
+                "chunk_id": "fixed:RB-01:002",
+                "doc_id": "RB-01",
+                "score": 0.5192227363586426
+              },
+              {
+                "chunk_id": "fixed:PM-11:002",
+                "doc_id": "PM-11",
+                "score": 0.48909544944763184
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.48066312074661255
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P1"
+            ],
+            "query": "P1 장애 접수와 분류 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.9024311304092407
+              },
+              {
+                "chunk_id": "fixed:K:041",
+                "doc_id": "K",
+                "score": 0.8028094172477722
+              },
+              {
+                "chunk_id": "fixed:K:010",
+                "doc_id": "K",
+                "score": 0.6095967888832092
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.5139921307563782
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.5139339566230774
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.48779383301734924
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.4728626608848572
+              },
+              {
+                "chunk_id": "fixed:K:025",
+                "doc_id": "K",
+                "score": 0.434690922498703
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.4282424747943878
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.42819783091545105
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "unclassified": []
+}

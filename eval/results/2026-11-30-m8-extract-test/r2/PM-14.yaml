@@ -1,0 +1,237 @@
+document_id: PM-14
+run_id: 2026-11-30-m8-extract-test-r2
+candidates:
+- relation: OBSERVED_IN
+  subject:
+    type: SymptomType
+    name: 콘텐츠 오류
+    id: null
+  object:
+    type: System
+    name: 월드서버
+    id: SY10
+  props: {}
+  evidence_spans:
+  - 증상은 월드서버에서 나타났다.
+  confidence: 0.8
+  match: new
+  reviewers:
+  - TM03
+- relation: MAY_BE_CAUSED_BY
+  subject:
+    type: SymptomType
+    name: 콘텐츠 오류
+    id: null
+  object:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  props:
+    prior: 중간
+  evidence_spans:
+  - 이런 증상에서 서버 적용 로직 오류가 원인일 가능성은 보통 중간 정도다.
+  confidence: 0.8
+  match: new
+  reviewers:
+  - TM03
+- relation: LOCATED_IN
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: System
+    name: 월드서버
+    id: SY10
+  props:
+    scope: logic
+  evidence_spans:
+  - 이는 월드서버의 로직 쪽 문제이고, 월드서버의 로직은 서버팀이 맡고 있다.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM03
+- relation: OWNS
+  subject:
+    type: Team
+    name: 서버팀
+    id: TM03
+  object:
+    type: System
+    name: 월드서버
+    id: SY10
+  props:
+    scope: logic
+  evidence_spans:
+  - 월드서버의 로직은 서버팀이 맡고 있다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: 월드서버
+    id: SY10
+  object:
+    type: System
+    name: 게임 DB
+    id: SY11
+  props: {}
+  evidence_spans:
+  - 월드서버는 게임 DB에 의존하고, DB에 문제가 생기면 월드서버에도 영향이 간다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+  - TM10
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: EvidenceCheck
+    name: 서버 오류 로그 조회
+    id: E04
+  props:
+    required: true
+    expect: 월드서버에 증상과 관련된 오류 로그가 남아 있다.
+  evidence_spans:
+  - 서버 오류 로그를 조회하니 월드서버에 증상과 관련된 오류 로그가 남아 있었다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM03
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: EvidenceCheck
+    name: 배포 이력 조회
+    id: E06
+  props:
+    required: true
+    expect: 증상이 시작되기 전에 서버 배포 이력이 있다.
+  evidence_spans:
+  - 배포 이력을 조회하니 증상이 시작되기 전에 서버 배포 이력이 있었다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM03
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: EvidenceCheck
+    name: QA 재현 확인
+    id: E12
+  props:
+    required: true
+    expect: 같은 조건에서 증상이 똑같이 나타난다.
+  evidence_spans:
+  - QA가 같은 조건에서 재현 확인을 했고, 증상이 똑같이 나타났다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: Procedure
+    name: 긴급 점검
+    id: P4
+  props: {}
+  evidence_spans:
+  - 근거가 모이자 서버팀은 이 건을 서버 적용 로직 오류로 보고 대응 절차를 열었다.
+  - 절차는 긴급 점검, 롤백, 원인 수정과 반영 순서로 이어졌다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: Procedure
+    name: 롤백
+    id: P5
+  props: {}
+  evidence_spans:
+  - 근거가 모이자 서버팀은 이 건을 서버 적용 로직 오류로 보고 대응 절차를 열었다.
+  - 절차는 긴급 점검, 롤백, 원인 수정과 반영 순서로 이어졌다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: Procedure
+    name: 원인 수정과 반영
+    id: P10
+  props: {}
+  evidence_spans:
+  - 근거가 모이자 서버팀은 이 건을 서버 적용 로직 오류로 보고 대응 절차를 열었다.
+  - 절차는 긴급 점검, 롤백, 원인 수정과 반영 순서로 이어졌다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM03
+- relation: ALIAS
+  subject:
+    type: Team
+    name: 서버개발팀
+    id: TM03
+  object:
+    type: Name
+    name: 서버팀
+    id: null
+  props: {}
+  evidence_spans:
+  - 월드서버의 로직은 서버팀이 맡고 있다.
+  confidence: 0.85
+  match: new
+  reviewers:
+  - TM03
+dropped: []
+stats:
+  raw: 11
+  names_by_code: 19
+  names_to_llm: 2
+  names_by_llm: 1
+  kept: 12
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1282
+    output: 3782
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0020445000000000003
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1480
+    output: 349
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0003225
+  stop_reason: end_turn
+cost_usd: 0.002367

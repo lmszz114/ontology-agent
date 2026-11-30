@@ -1,0 +1,89 @@
+document_id: RB-06
+run_id: 2026-11-30-m8-extract-test-r1
+candidates:
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 게임 로그인 서버 장애
+    id: C05
+  object:
+    type: Procedure
+    name: 롤백
+    id: P5
+  props: {}
+  evidence_spans:
+  - 게임 로그인 서버 장애가 발생했을 때, 콘텐츠 테이블 값 오류가 확인되었을 때, 서버 적용 로직 오류가 확인되었을 때, 복사 버그가 확인되었을
+    때 롤백 절차를 연다.
+  confidence: 0.7
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 콘텐츠 테이블 값 오류
+    id: C07
+  object:
+    type: Procedure
+    name: 롤백
+    id: P5
+  props: {}
+  evidence_spans:
+  - 게임 로그인 서버 장애가 발생했을 때, 콘텐츠 테이블 값 오류가 확인되었을 때, 서버 적용 로직 오류가 확인되었을 때, 복사 버그가 확인되었을
+    때 롤백 절차를 연다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM01
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 서버 적용 로직 오류
+    id: C08
+  object:
+    type: Procedure
+    name: 롤백
+    id: P5
+  props: {}
+  evidence_spans:
+  - 게임 로그인 서버 장애가 발생했을 때, 콘텐츠 테이블 값 오류가 확인되었을 때, 서버 적용 로직 오류가 확인되었을 때, 복사 버그가 확인되었을
+    때 롤백 절차를 연다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 복사 버그
+    id: C13
+  object:
+    type: Procedure
+    name: 롤백
+    id: P5
+  props: {}
+  evidence_spans:
+  - 게임 로그인 서버 장애가 발생했을 때, 콘텐츠 테이블 값 오류가 확인되었을 때, 서버 적용 로직 오류가 확인되었을 때, 복사 버그가 확인되었을
+    때 롤백 절차를 연다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM03
+dropped: []
+stats:
+  raw: 4
+  names_by_code: 8
+  names_to_llm: 0
+  kept: 4
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 951
+    output: 2232
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0012364000000000001
+  stop_reason: end_turn
+cost_usd: 0.001236

@@ -1,0 +1,307 @@
+{
+  "run": {
+    "scenario": "SC-S3-05",
+    "split": "test",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T09:28:59.326392+09:00",
+    "finished_at": "2026-11-30T09:29:29.896107+09:00",
+    "seconds": 30.6,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "10e3df1005f826a77ac9cd300c1c9fc7",
+    "llm_calls": 10,
+    "usage": {
+      "input": 38879,
+      "output": 4133,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0059544,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "607a72745c606a8fc8903340d821b4ec8573d57f",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "8a9dead4def960897118e7fc1c09f46b0649956597c006626d6e8c454ab656e9"
+  },
+  "outputs": [
+    {
+      "symptom": "S3",
+      "incident_id": "INC-d1ecc89d27bc",
+      "report_ids": [
+        "RP-0dac61984249"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C09",
+          "rank": 1,
+          "score": 4,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY18"
+              },
+              "result": "rule_out",
+              "detail": "클라이언트 패치 배포가 일부 배포 서버에서 실패해 부분 완료 상태다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C07",
+          "rank": 2,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E05",
+              "tool": "query_table_change",
+              "args": {
+                "area": "content"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 게임 데이터 테이블 콘텐츠 영역의 변경 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C08",
+          "rank": 3,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "월드 서버에 증상과 관련된 오류 로그가 없다. 월드 서버에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 월드 서버 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C10",
+          "rank": 4,
+          "score": 1,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM10",
+      "collaborators": [],
+      "next_check": {
+        "cause_id": "C10",
+        "check_id": "E06",
+        "args": {
+          "system": "SY18"
+        },
+        "by": "TM10"
+      },
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6affcb8c06c8",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-91ca6910a6e0",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-92aefc16fd99",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-96a749b60208",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c111b0c50887",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY18"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C07",
+          "tool": "query_table_change",
+          "check_id": "E05",
+          "args": {
+            "area": "content"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S3 업데이트 후 콘텐츠 오류 (영향 범위 one_world, 심각도 SEV3)\n-> 원인 C09 클라이언트 로직 오류 (점수 4): rule_out, 근거 ['E06', 'E12']. E06(배포 이력 SY18)은 증상 시작 전 클라이언트 패치 이력이 있다는 expect와 맞다고 볼 수 있으나 배포가 일부 서버에서 실패해 부분 완료 상태라는 결과다. E12(QA 재현)는 QA가 같은 조건에서 재현하지 못해 expect(재현됨)와 다르다. 필수 근거 중 하나라도 expect와 다르므로 C09 클라이언트 로직 오류는 배제된다. 다만 재현 실패 원인이 배포 부분 실패 등 다른 요인일 수 있어 후속 확인이 필요하다.\n-> 원인 C07 콘텐츠 테이블 값 오류 (점수 3): rule_out, 근거 ['E05', 'E12']. 판정 근거 E05(게임 데이터 테이블 변경 이력, area=content, required=true)를 이번에 조회했다. expect는 '증상 시작 전에 해당 콘텐츠 테이블의 변경 이력이 있다'인데, 결과는 증상 시작 전 콘텐츠 영역 변경 이력이 없다는 것이었다. 따라서 expect와 다르다. 판정 근거 E12(QA 재현 확인, required=true)는 이미 조회한 결과 K2를 인용했다. expect는 'QA가 같은 조건에서 재현했다'인데 K2에서 재현하지 못했다고 나왔다. 확정 조건 두 개 중 하나라도 expect와 다르면 rule_out이므로 C07 콘텐츠 테이블 값 오류 가설은 배제된다. 참고로 K1에서 클라이언트 패치 배포가 일부 배포 서버에서 실패해 부분 완료 상태임을 확인했는데, 이는 UI 깨짐과 버전 미변경 증상의 별도 원인 후보로 보아야 한다.\n-> 원인 C08 서버 적용 로직 오류 (점수 2): rule_out, 근거 ['E04', 'E06', 'E12']. 필수 판정 근거 3개가 모두 기대값과 달랐다. E04(SY10 서버 오류 로그)는 기대값 '증상과 관련된 오류 로그가 있다'와 달리 관련 오류 로그와 처리 지연 로그가 없었다. E06(SY10 배포 이력)은 기대값 '증상 시작 전 서버 배포 이력이 있다'와 달리 증상 시작 전 월드 서버 배포 이력이 없었다. E12(QA 재현)는 이미 조회한 K2 결과로, 같은 조건에서 재현하지 못했다는 점에서 기대값과 달랐다. 하나라도 expect와 다르면 배제이므로 C08 서버 적용 로직 오류 가설은 배제된다. K1(SY18 배포 이력)은 SY10 근거가 아니어서 쓰지 않았고, K3(content 테이블 변경 이력)은 이 가설의 판정 근거가 아니어서 판단에 쓰지 않았다.\n-> 1차 담당 TM10",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C10']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

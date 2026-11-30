@@ -1,0 +1,649 @@
+{
+  "run": {
+    "scenario": "SC-S3-02",
+    "split": "dev",
+    "config": "A",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-29T21:22:20.701129+09:00",
+    "finished_at": "2026-11-29T21:24:25.498468+09:00",
+    "seconds": 124.8,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "ada90f06df70fb89fb826ab299fc7e14",
+    "llm_calls": 56,
+    "usage": {
+      "input": 160292,
+      "output": 17221,
+      "cache_read": 107773,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.02571743,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-a-v2",
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "698125f883f0741d34621e860e116da3f4814232",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "c09f70308e58fa1102edd6bcd339dce455a0a5d87a9888036b2922f91caf096d"
+  },
+  "outputs": [
+    {
+      "symptom": "S3",
+      "incident_id": "INC-3480940994e4",
+      "report_ids": [
+        "RP-ce05ea4c6740",
+        "RP-b42ae58ff676",
+        "RP-2866e5a39240",
+        "RP-377ba255d86e",
+        "RP-0f06cb70ae4f",
+        "RP-de3121414eba",
+        "RP-5b8c6bcacda9",
+        "RP-3b66c85a18af",
+        "RP-7660180c33e7",
+        "RP-f01832c29d3d",
+        "RP-d3d0445b88f0",
+        "RP-cfc1105e8dbd",
+        "RP-c414e3b96206",
+        "RP-6ab34cc21f95",
+        "RP-1880167b2286",
+        "RP-ee7fea60a983",
+        "RP-a2fa9250a7df",
+        "RP-0523d3f7dc6c",
+        "RP-5743cb5dc597",
+        "RP-10cce85d9b4b"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "scope": "one_world",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C08",
+          "rank": 1,
+          "score": 4,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "2월드 월드 서버에 퀘스트 완료 보상 처리 오류가 10시 25분부터 남는다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "10시에 월드 서버 배포가 있었다. 배포는 정상으로 끝났다",
+              "reused": false
+            },
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "2월드 월드 서버에 퀘스트 완료 보상 처리 오류가 10시 25분부터 남는다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "QA가 2월드 테스트 계정으로 같은 퀘스트의 보상 수령 오류를 재현했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C07",
+          "rank": 2,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E05",
+              "tool": "query_table_change",
+              "args": {
+                "area": "content"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 게임 데이터 테이블 콘텐츠 영역의 변경 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 2월드 테스트 계정으로 같은 퀘스트의 보상 수령 오류를 재현했다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C09",
+          "rank": 3,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY18"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 게임 클라이언트 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 2월드 테스트 계정으로 같은 퀘스트의 보상 수령 오류를 재현했다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C10",
+          "rank": 4,
+          "score": 1,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM03",
+      "collaborators": [
+        {
+          "team_id": "TM10",
+          "why": "확정 전 상위 가설 담당"
+        }
+      ],
+      "next_check": null,
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ddf613c67113",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-aad49fbca966",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4c9adfb6896a",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-271d35ace782",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1153cf707554",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-b42ae58ff676",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7bb2c2fac218"
+        },
+        {
+          "report_id": "RP-2866e5a39240",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7fa4fd313ed2"
+        },
+        {
+          "report_id": "RP-377ba255d86e",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-abee3b169955"
+        },
+        {
+          "report_id": "RP-0f06cb70ae4f",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-cc87143be549"
+        },
+        {
+          "report_id": "RP-de3121414eba",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-21d4b8ae5d90"
+        },
+        {
+          "report_id": "RP-5b8c6bcacda9",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-f45cc326ee23"
+        },
+        {
+          "report_id": "RP-3b66c85a18af",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-71f02791798e"
+        },
+        {
+          "report_id": "RP-7660180c33e7",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-811bed6b2a97"
+        },
+        {
+          "report_id": "RP-f01832c29d3d",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-ee35f3df6f1e"
+        },
+        {
+          "report_id": "RP-d3d0445b88f0",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-2a4938f36e4a"
+        },
+        {
+          "report_id": "RP-cfc1105e8dbd",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-821ca8835e79"
+        },
+        {
+          "report_id": "RP-c414e3b96206",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-05f9eff1ce02"
+        },
+        {
+          "report_id": "RP-6ab34cc21f95",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7f9c93e4ce59"
+        },
+        {
+          "report_id": "RP-1880167b2286",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-b1347f2d924f"
+        },
+        {
+          "report_id": "RP-ee7fea60a983",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-e81e965724c4"
+        },
+        {
+          "report_id": "RP-a2fa9250a7df",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-44864b6567b8"
+        },
+        {
+          "report_id": "RP-0523d3f7dc6c",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-223923e597d1"
+        },
+        {
+          "report_id": "RP-5743cb5dc597",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-14d06b76164c"
+        },
+        {
+          "report_id": "RP-10cce85d9b4b",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-d8b79d1ee92a"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C07",
+          "tool": "query_table_change",
+          "check_id": "E05",
+          "args": {
+            "area": "content"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY18"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S3 업데이트 후 콘텐츠 오류 (영향 범위 one_world, 심각도 SEV3)\n-> 원인 C08 서버 적용 로직 오류 (점수 4): inconclusive, 근거 ['E04', 'E06', 'E04', 'E12']. E04(query_server_log, SY10): 2월드 월드 서버에 퀘스트 완료 보상 처리 오류가 10시 25분부터 기록되어 있어 expect('월드 서버에 증상과 관련된 오류 로그가 있다')와 일치한다. E06(query_deploy_history, SY10): 10시에 월드 서버 배포가 있었고 정상 종료되었으며, 증상 시작(10:30) 이전이므로 expect('증상 시작 전에 서버 배포 이력이 있다')와 일치한다. E12(request_qa_repro, required=true): QA가 2월드 테스트 계정으로 같은 퀘스트의 보상 수령 오류를 재현했다고 나와 expect('QA가 같은 조건에서 재현했다')와 일치한다. 필수 근거 3개가 모두 expect와 맞으므로 확정 조건은 충족한다. 다만 판정 근거에 적힌 원인 가설은 'C08 서버 적용 로직 오류'이고, 조회 결과에서 배포 내용이 이 로직 변경을 포함했는지는 확인되지 않았다. 배포는 정상 종료로만 기록되어 있고, 배포 변경 항목이나 C08 관련 설정 차이를 직접 보여주는 근거가 없다. 따라서 가설을 확정하기 위한 필수 조건은 모두 맞지만 원인 특정에 필요한 배포 내용 확인이 부족하여 result는 inconclusive로 둔다. 확정하려면 10:00 배포의 변경 내역에서 C08 서버 적용 로직 변경이 확인되어야 한다.\n-> 원인 C07 콘텐츠 테이블 값 오류 (점수 3): rule_out, 근거 ['E05', 'E12']. E05(query_table_change, area=content)를 새로 조회한 결과 증상 시작 전 콘텐츠 테이블 변경 이력이 없었다. 확정 조건은 '증상 시작 전에 해당 콘텐츠 테이블의 변경 이력이 있다'이므로 기대값과 다르다. E12는 이미 조회된 K4(QA가 2월드 테스트 계정으로 같은 퀘스트의 보상 수령 오류를 재현)를 재사용했고, 기대값 '같은 조건에서 재현'과 일치한다. required 근거 중 하나라도 expect와 다르면 배제이므로 C07 콘텐츠 테이블 값 오류는 rule_out으로 판정한다. 참고로 K1·K3의 월드 서버 보상 처리 오류 10시 25분 시작과 K2의 10시 월드 서버 배포는 테이블 변경과 무관한 별도 단서다.\n-> 원인 C09 클라이언트 로직 오류 (점수 2): rule_out, 근거 ['E06', 'E12']. 필수 근거 E06(query_deploy_history, SY18)의 결과는 '증상 시작 전에 게임 클라이언트 배포 이력이 없다'로, 기대값인 '증상 시작 전 클라이언트 패치 이력 있음'과 다르다. 필수 근거 하나가 기대와 다르므로 C09 클라이언트 로직 오류 가설은 배제된다. E12 QA 재현(K4)은 같은 조건에서 재현되어 기대와 일치했으나, 확정에는 모든 필수 근거가 기대대로 나와야 하므로 확정 근거가 되지 않는다. 증상은 10시 배포 이후 2월드 월드 서버 퀘스트 보상 처리 오류 로그(K1, K3)와 시점이 맞고, 배포 이력(K2)도 월드 서버 배포를 보여준다. 이는 클라이언트 원인보다 서버 측 원인을 가리킨다.\n-> 1차 담당 TM03",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C08', 'C10']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

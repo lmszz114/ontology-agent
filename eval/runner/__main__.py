@@ -102,7 +102,7 @@ def prepare(args: argparse.Namespace):
     expected = {"config": args.config, "org": args.org, "split": split, "prompt_version": PROMPT_VERSION,
                 "git_commit": git.commit, "git_dirty": git.dirty, "seed_hash": seed, "package": package.record()}
     if args.cext_from:
-        check_cext(args, out)
+        check_cext(args, out, split)
         expected["cext_from"] = Path(args.cext_from).as_posix()
     if args.config in SEARCH_CONFIGS:
         # 검색 설정이 다른 결과가 한 폴더에 섞이지 않게 이어 돌리기 조건에 넣는다 (M5 PR 3)
@@ -125,11 +125,11 @@ def check_orgs(paths: list[Path], org: str) -> None:
         raise RunnerError(f"--org {org}와 조직 설정이 다른 시나리오다. 시나리오의 org로 돌린다: {other}")
 
 
-def check_cext(args: argparse.Namespace, out: Path | None = None) -> None:
+def check_cext(args: argparse.Namespace, out: Path | None = None, split: str = "dev") -> None:
     """C-ext 실행 전 확인 (LLM 호출 전).
 
     - C-ext DB가 개발용 DB와 다른 서버인지
-    - 추출 반복이 진단 반복 수만큼 있고 모두 온전한지
+    - 추출 반복이 진단 반복 수만큼 있고 모두 온전한지, 추출한 문서의 세트가 시나리오의 세트(split)와 같은지
     - 이어서 돌릴 때 결과 폴더의 반복 rN에 이미 있는 결과가 지금 추출 결과로 만든 그래프와 같은지. 다르면 한 반복에
       두 그래프의 결과가 섞인다 (PR #32 리뷰). 섞지 않고 멈춘다. 새 폴더에 다시 돌린다
     """
@@ -140,7 +140,7 @@ def check_cext(args: argparse.Namespace, out: Path | None = None) -> None:
     seed = load_seed(args.org)
     for rep in range(1, args.reps + 1):
         try:
-            _, source = cext.load_candidates(Path(args.cext_from), f"r{rep}")
+            _, source = cext.load_candidates(Path(args.cext_from), f"r{rep}", split)
         except (cext.CextError, OSError) as exc:
             raise RunnerError(f"C-ext 추출 결과를 쓸 수 없다: {exc}") from exc
         if source["extraction_seed_hash"] != seed_hash(seed):
@@ -176,6 +176,7 @@ async def main_async(args: argparse.Namespace) -> int:
     if not todo:
         return 0
     ext = args.config in EXT_CONFIGS
+    split = check_split([path for _, path in todo], allow_test=args.allow_test)  # prepare에서 이미 확인했다
     uri = cext.ext_uri() if ext else None
     with get_driver(uri) as driver:
         if not ext:
@@ -199,7 +200,7 @@ async def main_async(args: argparse.Namespace) -> int:
             for rep in sorted({r for r, _ in todo}):
                 graph_info = None
                 if ext:
-                    graph_info = cext.load_cext(driver, load_seed(args.org), Path(args.cext_from), f"r{rep}")
+                    graph_info = cext.load_cext(driver, load_seed(args.org), Path(args.cext_from), f"r{rep}", split)
                     print(f"r{rep} C-ext 그래프 적재: {graph_info['source']['run_id']} {graph_info['hash'][:12]} "
                           f"{graph_info['stats']['relationships']}")
 
