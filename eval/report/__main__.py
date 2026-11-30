@@ -31,7 +31,8 @@ def dirty_outside(out_rel: str | None, root: Path = ROOT) -> bool:
     경로(한글 파일 이름)를 손으로 풀다가 틀리는 일을 없앤다 (PR #48 리뷰). 폴더 안의 파일을 밖으로 옮기면 밖의 새 파일이
     남아 변경으로 잡힌다. 남는 줄이 하나라도 있으면 변경이 있는 것이다
     """
-    spec = ["--", ".", f":(exclude){out_rel}"] if out_rel else []
+    # literal: 폴더 이름의 [ ] * 같은 글자를 패턴으로 풀지 않는다. 그 이름 그대로의 폴더만 뺀다
+    spec = ["--", ".", f":(exclude,literal){out_rel}"] if out_rel else []
     return bool(_git("status", "--porcelain", *spec, root=root))
 
 

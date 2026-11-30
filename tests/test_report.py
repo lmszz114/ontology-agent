@@ -123,6 +123,16 @@ def test_dirty_check_ignores_only_the_report_folder(tmp_path):
     assert dirty_outside("docs/report", tmp_path) is True
     (tmp_path / "docs" / "report-notes.md").unlink()
     assert dirty_outside("docs/report", tmp_path) is False
+    # 폴더 이름에 패턴 글자가 있어도 이름 그대로의 폴더만 뺀다. 'docs/report[1]'을 빼도 'docs/report1'은 변경이다
+    (tmp_path / "docs" / "report1").write_text("b", encoding="utf-8")
+    assert dirty_outside("docs/report[1]", tmp_path) is True
+    (tmp_path / "docs" / "report1").unlink()
+    (tmp_path / "docs" / "report").joinpath("index.html").write_text("a", encoding="utf-8")
+    (tmp_path / "docs" / "report" / "새 파일.txt").unlink()
+    (tmp_path / "docs" / "report[1]").mkdir()
+    (tmp_path / "docs" / "report[1]" / "index.html").write_text("b", encoding="utf-8")
+    assert dirty_outside("docs/report[1]", tmp_path) is False
+    (tmp_path / "docs" / "report[1]" / "index.html").unlink()
     # 폴더 안의 파일을 밖으로 옮겨 스테이징하면 밖에 새 파일이 생긴 것이다
     git("mv", "docs/report/index.html", "elsewhere.html")
     assert dirty_outside("docs/report", tmp_path) is True
