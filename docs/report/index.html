@@ -135,7 +135,7 @@ pre.patch .del { color: var(--critical); }
 <header class="top">
   <h1>온톨로지 장애 진단 에이전트 평가 리포트</h1>
   <p>라이브 운영 경험을 바탕으로 MMORPG 운영 조직을 가정하고, 조직과 시스템과 절차를 온톨로지로 설계해 장애 제보의 원인과 담당 팀을 찾는 에이전트를 만들었습니다. 같은 지식을 통째로 넣는 방식, 문서 검색, 온톨로지를 같은 조건에서 비교한 결과입니다.</p>
-  <p>이 페이지의 숫자와 그림은 모두 저장소의 평가 결과 파일에서 생성했습니다. 조직, 시나리오, 문서는 모두 가상이며 가정한 값입니다. 생성 시각 2026-11-30 23:40 (KST), 생성기 커밋 23727e8.</p>
+  <p>이 페이지의 숫자와 그림은 모두 저장소의 평가 결과 파일에서 생성했습니다. 조직, 시나리오, 문서는 모두 가상이며 가정한 값입니다. 생성 시각 2026-11-30 23:45 (KST), 생성기 커밋 2be533e.</p>
 </header>
 <nav class="toc" aria-label="목차"><div class="inner">
   <a href="#summary">요약</a><a href="#design">실험 설계</a><a href="#compare">구성별 비교</a><a href="#results">진단 결과</a>
@@ -650,7 +650,7 @@ pre.patch .del { color: var(--critical); }
           el("dt", {}, "상태"), el("dd", {}, G.run.status === "done" ? "반영 완료" : G.run.status))),
       card(el("h3", { style: "margin-top:0" }, `3. 기준 지식 변경 (커밋 ${G.commit})`), el("div", { class: "scroll" }, diff),
         el("p", { class: "note" }, "승인한 후보 세 개가 기준 지식 파일에 들어갔습니다. 새 별칭 두 개는 시스템 정의에, 세 후보의 출처(문서와 후보 번호)는 출처 파일에 남습니다. 이미 있던 의존 관계에는 출처만 더해집니다. 반려한 후보는 들어가지 않습니다.")),
-      el("p", { class: "meta" }, `검수와 반영 실행 ${G.commit_date} (KST) · 기록 ${G.folder}`),
+      el("p", { class: "meta" }, `기준 지식 변경 커밋 ${G.commit_date} (KST) · 기록 ${G.folder}`),
       el("p", { class: "meta" }, `후보를 뽑은 추출 실행 ${G.extraction_meta.date} · ${G.extraction_meta.models.join(", ")} · ${G.extraction_meta.prompt_version} · ${G.extraction_meta.split} 문서 · ${G.extraction_meta.repetitions}회 반복 가운데 ${G.extraction_meta.used_reps.join(", ")}의 후보 · ${G.extraction}`),
       el("p", { class: "note" }, "개발 중 점검에서 dev 문서의 추출 후보 네 개로 실제 운영 화면의 버튼을 눌러 실행한 기록입니다. 이 변경은 시연용 브랜치에만 커밋했고, 평가에 쓴 기준 지식에는 넣지 않았습니다. 평가의 모든 구성은 이 변경이 없는 기준 지식으로 돌았습니다."));
   })();
