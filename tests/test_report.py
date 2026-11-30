@@ -172,3 +172,7 @@ def test_graph_change_comes_from_the_recorded_run(built):
     assert change["run"]["status"] == record["runs"][0]["status"] == "done"
     assert set(change["run"]["approved_by_teams"]) == set(change["run"]["required_approver_teams"])
     assert change["diff"].startswith("diff --git") and "+      - 경매장" in change["diff"]
+    run = yaml.safe_load((ROOT / change["extraction"] / "run.yaml").read_text(encoding="utf-8"))
+    meta = change["extraction_meta"]
+    assert meta["models"] == sorted(set(run["models"].values())) and meta["repetitions"] == run["reps"]
+    assert meta["split"] == run["split"] and meta["used_reps"] == ["r1"]

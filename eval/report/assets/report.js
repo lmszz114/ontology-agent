@@ -365,7 +365,8 @@
           el("dt", {}, "상태"), el("dd", {}, G.run.status === "done" ? "반영 완료" : G.run.status))),
       card(el("h3", { style: "margin-top:0" }, `3. 기준 지식 변경 (커밋 ${G.commit})`), el("div", { class: "scroll" }, diff),
         el("p", { class: "note" }, "승인한 후보 세 개가 기준 지식 파일에 들어갔습니다. 새 별칭 두 개는 시스템 정의에, 세 후보의 출처(문서와 후보 번호)는 출처 파일에 남습니다. 이미 있던 의존 관계에는 출처만 더해집니다. 반려한 후보는 들어가지 않습니다.")),
-      el("p", { class: "meta" }, `실행 ${G.commit_date} (KST) · dev 문서 추출 결과 ${G.extraction} · 기록 ${G.folder}`),
+      el("p", { class: "meta" }, `검수와 반영 실행 ${G.commit_date} (KST) · 기록 ${G.folder}`),
+      el("p", { class: "meta" }, `후보를 뽑은 추출 실행 ${G.extraction_meta.date} · ${G.extraction_meta.models.join(", ")} · ${G.extraction_meta.prompt_version} · ${G.extraction_meta.split} 문서 · ${G.extraction_meta.repetitions}회 반복 가운데 ${G.extraction_meta.used_reps.join(", ")}의 후보 · ${G.extraction}`),
       el("p", { class: "note" }, "개발 중 점검에서 dev 문서의 추출 후보 네 개로 실제 운영 화면의 버튼을 눌러 실행한 기록입니다. 이 변경은 시연용 브랜치에만 커밋했고, 평가에 쓴 기준 지식에는 넣지 않았습니다. 평가의 모든 구성은 이 변경이 없는 기준 지식으로 돌았습니다."));
   })();
 

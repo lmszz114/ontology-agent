@@ -214,20 +214,27 @@ def graph_change(folder: Path, extraction: Path) -> dict:
     patch = (folder / "4-commit.patch").read_text(encoding="utf-8")
     run_name = extraction.name
     candidates = []
+    used_reps = set()
     for key, (status, votes) in sorted(final["candidates"].items()):
         run_id, doc_id, index = key.rsplit(":", 2)
         if not run_id.startswith(run_name):
             raise ReportError(f"{folder}: 후보 {key}가 추출 결과 {run_name}의 것이 아니다")
         rep = run_id[len(run_name) + 1:]
+        used_reps.add(rep)
         c = _yaml(extraction / rep / f"{doc_id}.yaml")["candidates"][int(index) - 1]
         candidates.append({"id": f"{doc_id}:{index}", "relation": c["relation"], "subject": c["subject"].get("name"),
                            "object": c["object"].get("name"), "props": c.get("props") or {}, "match": c.get("match"),
                            "status": status, "votes": votes})
     run = final["runs"][0]
+    ext_run = _yaml(extraction / "run.yaml")
+    # 후보를 뽑은 추출 실행의 정보. 변경을 커밋한 시각(commit_date)과는 다른 날짜다
+    extraction_meta = {"date": str(ext_run["started_at"])[:10], "models": sorted(set(ext_run["models"].values())),
+                       "prompt_version": ext_run["prompt_version"], "split": ext_run["split"],
+                       "repetitions": ext_run["reps"], "used_reps": sorted(used_reps)}
     lines = patch.splitlines()
     diff_at = next(i for i, line in enumerate(lines) if line.startswith("diff --git"))
     return {"folder": folder.relative_to(ROOT).as_posix(), "extraction": extraction.relative_to(ROOT).as_posix(),
-            "candidates": candidates,
+            "extraction_meta": extraction_meta, "candidates": candidates,
             "run": {key: run.get(key) for key in ("run_id", "action_id", "status", "required_approver_teams",
                                                   "approved_by_teams", "executed_by_team")},
             "commit": lines[0].split()[1][:7], "commit_date": _kst(next(l for l in lines if l.startswith("Date:"))[5:].strip()),
