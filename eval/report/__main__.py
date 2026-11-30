@@ -28,7 +28,9 @@ def _git(*args: str) -> str:
 def dirty_paths(status: str, out_rel: str | None) -> list[str]:
     """git status --porcelain 출력에서 리포트 폴더 밖의 바뀐 경로. 줄은 '상태 두 칸, 공백, 경로'다."""
     changed = [line[3:] for line in status.splitlines() if line]
-    return [path for path in changed if out_rel is None or not path.startswith(out_rel)]
+    # 폴더 경계까지 본다. 이름이 같은 글자로 시작할 뿐인 폴더 밖 파일(docs/report-notes.md)은 빼지 않는다 (PR #48 리뷰)
+    inside = (lambda path: path == out_rel or path.startswith(out_rel + "/")) if out_rel else (lambda path: False)
+    return [path for path in changed if not inside(path)]
 
 
 def commit_label(out: Path) -> str:

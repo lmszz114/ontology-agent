@@ -105,3 +105,5 @@ def test_dirty_check_ignores_only_the_report_folder():
     assert dirty_paths(status + "\n M eval/report/data.py", "docs/report") == ["eval/report/data.py"]
     assert dirty_paths("", "docs/report") == []
     assert dirty_paths(" M docs/report/index.html", None) == ["docs/report/index.html"]
+    # 폴더 밖인데 이름이 같은 글자로 시작하는 경로는 바뀐 것으로 센다. 추적하지 않는 폴더는 'docs/report/'로 나온다
+    assert dirty_paths("?? docs/report-notes.md\n?? docs/report/", "docs/report") == ["docs/report-notes.md"]
