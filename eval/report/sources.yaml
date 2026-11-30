@@ -1,0 +1,37 @@
+# 평가 리포트가 읽는 결과 폴더 (설계 6단계 3장). 리포트의 숫자는 모두 여기 적힌 폴더의 결과 파일에서 나온다.
+# 어느 실행을 싣는지는 이 파일에서만 정한다. 생성기는 값을 고치거나 채우지 않는다.
+results_dir: eval/results
+
+# 본 실험: test 세트 최종 실행 (한 번 실행, 4단계 4-2)
+final:
+  title: test 최종 실행 (가상 회사 A)
+  runs: [2026-11-30-m8-test-A, 2026-11-30-m8-test-B, 2026-11-30-m8-test-C, 2026-11-30-m8-test-C-ext]
+# 조직 설정만 바꾼 실행 (가상 회사 B, T7)
+org_b:
+  title: test 최종 실행 (가상 회사 B, T7)
+  runs: [2026-11-30-m8-test-A-org-b, 2026-11-30-m8-test-B-org-b, 2026-11-30-m8-test-C-org-b]
+# dev 세트: 프롬프트와 설정을 다듬는 데 쓴 세트. 최종 코드로 다시 돌린 결과다
+dev:
+  title: dev 다시 돌리기
+  runs: [2026-11-29-m8-dev-A, 2026-11-29-m8-dev-B, 2026-11-29-m8-dev-C, 2026-11-29-m8-dev-C-ext]
+# R4 제거 실험 (구성 C, dev)
+ablation:
+  title: R4 제거 실험
+  runs: [2026-11-30-m8-r4-both, 2026-11-30-m8-r4-prior, 2026-11-30-m8-r4-change, 2026-11-30-m8-r4-none]
+# 모델 파일럿 (구성 C, dev). 기본(Haiku)은 같은 날 돌린 R4 '둘 다' 실행이다
+pilot:
+  title: 모델 파일럿
+  runs: [2026-11-30-m8-r4-both, 2026-11-30-m8-pilot-routing, 2026-11-30-m8-pilot-sonnet]
+
+# 지식 추출
+extraction:
+  final: 2026-11-30-m8-extract-test          # test 문서, 최종
+  dev: 2026-11-29-m8-extract-dev             # dev 문서
+  pilot: 2026-11-30-m8-pilot-extract-sonnet  # dev 문서, Sonnet
+  highlight_rep: r1                          # 원문 하이라이트에 쓰는 반복
+# 근거 문장 표본 확인
+evidence:
+  dev: 2026-11-25-m4-audit/evidence/EVIDENCE.yaml          # Sonnet 판정과 사람 재확인
+  test: 2026-11-30-m8-evidence-test/evidence/EVIDENCE.yaml # Sonnet 판정만
+# 문서 검색 설정 비교 (dev)
+retrieval: 2026-11-26-m5-retrieval-dev/RETRIEVAL.yaml
