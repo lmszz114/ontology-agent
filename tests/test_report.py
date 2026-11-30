@@ -123,12 +123,17 @@ def test_dirty_check_ignores_only_the_report_folder(tmp_path):
     assert dirty_outside("docs/report", tmp_path) is True
     (tmp_path / "docs" / "report-notes.md").unlink()
     assert dirty_outside("docs/report", tmp_path) is False
-    # 폴더 이름에 패턴 글자가 있어도 이름 그대로의 폴더만 뺀다. 'docs/report[1]'을 빼도 'docs/report1'은 변경이다
+    # 폴더 이름에 패턴 글자가 있어도 이름 그대로의 폴더만 뺀다. 다른 변경이 없는 상태에서 추적 중인 'docs/report1'만
+    # 고쳐, 'docs/report[1]'을 패턴으로 풀면 이 파일이 빠져 변경을 놓치는 경우를 본다 (PR #48 리뷰)
+    (tmp_path / "docs" / "report" / "index.html").write_text("a", encoding="utf-8")
+    (tmp_path / "docs" / "report" / "새 파일.txt").unlink()
+    (tmp_path / "docs" / "report1").write_text("a", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "report1")
+    assert dirty_outside(None, tmp_path) is False
     (tmp_path / "docs" / "report1").write_text("b", encoding="utf-8")
     assert dirty_outside("docs/report[1]", tmp_path) is True
-    (tmp_path / "docs" / "report1").unlink()
-    (tmp_path / "docs" / "report").joinpath("index.html").write_text("a", encoding="utf-8")
-    (tmp_path / "docs" / "report" / "새 파일.txt").unlink()
+    (tmp_path / "docs" / "report1").write_text("a", encoding="utf-8")
     (tmp_path / "docs" / "report[1]").mkdir()
     (tmp_path / "docs" / "report[1]" / "index.html").write_text("b", encoding="utf-8")
     assert dirty_outside("docs/report[1]", tmp_path) is False
