@@ -1,0 +1,104 @@
+document_id: CH-04
+run_id: 2026-11-30-m8-pilot-extract-sonnet-r3
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 콘텐츠기획팀
+    id: TM01
+  object:
+    type: System
+    name: 확률 테이블
+    id: SY16
+  props:
+    scope: data
+    area: content
+  evidence_spans:
+  - '박OO(운영팀, 신입): 감사합니다ㅎㅎ 그리고 확률 테이블은 콘텐츠기획팀이 관리한다고 들었는데 맞죠? 문의 내용이 수치 쪽이라 그쪽에 넘기려고요'
+  - '최OO(콘텐츠기획팀): 저 여기 있습니다. 넘기실 때 문의 원문 캡처 같이 붙여 주세요'
+  confidence: 0.6
+  match: new
+  reviewers:
+  - TM03
+- relation: DEPENDS_ON
+  subject:
+    type: System
+    name: 확률 페이지
+    id: SY21
+  object:
+    type: System
+    name: 게임 데이터 테이블
+    id: SY17
+  props: {}
+  evidence_spans:
+  - '최OO(콘텐츠기획팀): 아 참, 확률 페이지는 게임 데이터 테이블에 의존하니까, 테이블에 문제 생기면 페이지에도 바로 영향 갑니다. 신입분들
+    이 부분은 알아두세요'
+  confidence: 0.93
+  match: existing
+  reviewers:
+  - TM01
+  - TM02
+  - TM03
+  - TM06
+- relation: ALIAS
+  subject:
+    type: System
+    name: 확률형 아이템 모듈
+    id: SY16
+  object:
+    type: Name
+    name: 확률 테이블
+    id: null
+  props: {}
+  evidence_spans:
+  - '박OO(운영팀, 신입): 감사합니다ㅎㅎ 그리고 확률 테이블은 콘텐츠기획팀이 관리한다고 들었는데 맞죠? 문의 내용이 수치 쪽이라 그쪽에 넘기려고요'
+  confidence: 0.6
+  match: new
+  reviewers:
+  - TM03
+- relation: ALIAS
+  subject:
+    type: System
+    name: 확률 정보 공개, 모니터링 페이지
+    id: SY21
+  object:
+    type: Name
+    name: 확률 페이지
+    id: null
+  props: {}
+  evidence_spans:
+  - '최OO(콘텐츠기획팀): 아 참, 확률 페이지는 게임 데이터 테이블에 의존하니까, 테이블에 문제 생기면 페이지에도 바로 영향 갑니다. 신입분들
+    이 부분은 알아두세요'
+  confidence: 0.93
+  match: new
+  reviewers:
+  - TM06
+dropped: []
+stats:
+  raw: 2
+  names_by_code: 2
+  names_to_llm: 2
+  names_by_llm: 2
+  kept: 4
+calls:
+- task: extraction
+  model: claude-sonnet-5-5
+  usage:
+    input: 1309
+    output: 463
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.007501
+  stop_reason: end_turn
+- task: normalization
+  model: claude-sonnet-5-5
+  usage:
+    input: 1028
+    output: 44
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.002496
+  stop_reason: end_turn
+cost_usd: 0.009997
