@@ -124,6 +124,7 @@ pre.expl { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.55 inher
 .split2 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; }
 @media (max-width: 860px) { .split2 { grid-template-columns: minmax(0, 1fr); } }
 footer { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; color: var(--ink-2); font-size: 13px; }
+button.pick { font-size: 13px; padding: 2px 7px; white-space: nowrap; }
 
 </style>
 </head>
@@ -131,7 +132,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; color: var(--i
 <header class="top">
   <h1>온톨로지 장애 진단 에이전트 평가 리포트</h1>
   <p>라이브 운영 경험을 바탕으로 MMORPG 운영 조직을 가정하고, 조직과 시스템과 절차를 온톨로지로 설계해 장애 제보의 원인과 담당 팀을 찾는 에이전트를 만들었습니다. 같은 지식을 통째로 넣는 방식, 문서 검색, 온톨로지를 같은 조건에서 비교한 결과입니다.</p>
-  <p>이 페이지의 숫자와 그림은 모두 저장소의 평가 결과 파일에서 생성했습니다. 조직, 시나리오, 문서는 모두 가상이며 가정한 값입니다. 생성 시각 2026-11-30 22:23 (KST), 생성기 커밋 11f098a.</p>
+  <p>이 페이지의 숫자와 그림은 모두 저장소의 평가 결과 파일에서 생성했습니다. 조직, 시나리오, 문서는 모두 가상이며 가정한 값입니다. 생성 시각 2026-11-30 22:34 (KST), 생성기 커밋 28a70cb.</p>
 </header>
 <nav class="toc" aria-label="목차"><div class="inner">
   <a href="#summary">요약</a><a href="#design">실험 설계</a><a href="#compare">구성별 비교</a><a href="#results">진단 결과</a>
@@ -639,12 +640,15 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; color: var(--i
           const missing = c.evidence_spans.filter((s) => d.text.indexOf(s) < 0).length;
           const row = [c.relation, `${c.subject} → ${c.object}${props ? " (" + props + ")" : ""}`, MATCH[c.match] || c.match || "없음",
             c.evidence_spans.join(" / ") + (missing ? ` (원문에 글자 그대로 없는 문장 ${missing}개)` : "")];
-          return row.map((cell, i) => (i === 0 ? el("span", { "data-row": ci }, cell) : cell));
+          // 첫 칸은 버튼이다. 키보드로도 후보를 골라 근거 문장을 볼 수 있다 (PR #48 리뷰)
+          return row.map((cell, i) => (i === 0 ? el("button", { type: "button", class: "pick", "aria-label": `${cell} 후보 ${ci + 1}의 근거 문장 보기` }, cell) : cell));
         })) : el("p", { class: "note" }, d.kind === "distractor" ? "방해 문서입니다. 뽑힌 후보가 없습니다." : "뽑힌 후보가 없습니다."));
       candBox.querySelectorAll("tbody tr").forEach((tr, ci) => {
         tr.className = "cand";
+        // 버튼의 클릭도 줄로 올라와 여기서 한 번만 처리한다
         tr.addEventListener("click", () => {
           docBox.querySelectorAll("mark").forEach((m) => m.classList.toggle("on", m.getAttribute("data-c") === String(ci)));
+          candBox.querySelectorAll("button.pick").forEach((b, bi) => b.setAttribute("aria-pressed", bi === ci ? "true" : "false"));
           const m = docBox.querySelector(`mark[data-c="${ci}"]`);
           if (m) m.scrollIntoView({ block: "nearest" });
         });
@@ -666,6 +670,9 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; color: var(--i
     mount("extraction-final", card(el("h3", { style: "margin-top:0" }, "관계 종류별 (test 문서, 최종)"),
       barChart({ series: ["정밀도", "재현율", "F1"], kind: "rate", max: 1,
         groups: REL.filter((r) => f.relations[r]).map((r) => ({ label: r, values: ["precision", "recall", "f1"].map((k) => f.relations[r][k].mean) })) }),
+      plainTable(["관계", "정밀도", "재현율", "F1"], REL.filter((r) => f.relations[r]).map((r) =>
+        [r, ...["precision", "recall", "f1"].map((k) => `${fmt(f.relations[r][k].mean, "rate")} (${fmt(f.relations[r][k].stdev, "rate")})`)]), 1),
+      el("h3", {}, "전체"),
       plainTable(["지표", "평균", "표본 표준편차"], [
         ["정밀도", fmt(f.overall.precision.mean, "rate"), fmt(f.overall.precision.stdev, "rate")],
         ["재현율", fmt(f.overall.recall.mean, "rate"), fmt(f.overall.recall.stdev, "rate")],
