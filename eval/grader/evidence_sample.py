@@ -68,6 +68,12 @@ def run_split(folder: Path) -> str:
 def load_rep(folder: Path, rep: str) -> list[dict]:
     if not (folder / rep).is_dir():
         raise SystemExit(f"{folder / rep}: 반복 폴더가 없다")
+    # 문서를 모두 돈 반복만 받는다. 추출이 끝나기 전의 반복에서 표본을 뽑으면 일부 문서만 본 결과가 되고, test 문서라면
+    # 최종 실행이 끝나기 전에 원문 일부가 판정 모델로 나간다 (PR #47 리뷰). C-ext 빌더(ontology/cext)와 같은 확인이다
+    expected = set(yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8")).get("documents") or [])
+    missing = sorted(expected - {p.stem for p in (folder / rep).glob("*.yaml")})
+    if missing:
+        raise SystemExit(f"{folder / rep}: 문서를 모두 돌지 않은 반복이다. 빠진 문서 {missing}")
     out = []
     for path in sorted((folder / rep).glob("*.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))

@@ -67,3 +67,17 @@ def test_split_comes_from_the_extraction_run(tmp_path):
     (tmp_path / "run.yaml").write_text("org: org-a\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         run_split(tmp_path)
+
+
+def test_incomplete_rep_is_refused(tmp_path):
+    """문서를 모두 돌지 않은 반복에서는 표본을 뽑지 않는다 (PR #47 리뷰)."""
+    import pytest
+
+    (tmp_path / "run.yaml").write_text("split: test\ndocuments: [PM-01, PM-02]\n", encoding="utf-8")
+    (tmp_path / "r1").mkdir()
+    done = "document_id: PM-01\ncandidates:\n- {relation: OWNS}\n"
+    (tmp_path / "r1" / "PM-01.yaml").write_text(done, encoding="utf-8")
+    with pytest.raises(SystemExit, match="PM-02"):
+        load_rep(tmp_path, "r1")
+    (tmp_path / "r1" / "PM-02.yaml").write_text(done.replace("PM-01", "PM-02"), encoding="utf-8")
+    assert [c["candidate"] for c in load_rep(tmp_path, "r1")] == ["PM-01:001", "PM-02:001"]
