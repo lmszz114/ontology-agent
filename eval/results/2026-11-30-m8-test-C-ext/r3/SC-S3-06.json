@@ -1,0 +1,386 @@
+{
+  "run": {
+    "scenario": "SC-S3-06",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:43:32.922844+09:00",
+    "finished_at": "2026-11-30T10:44:11.144911+09:00",
+    "seconds": 38.2,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "58892d7271fa489be3507a5830e0e1bc",
+    "llm_calls": 12,
+    "usage": {
+      "input": 49342,
+      "output": 5688,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0077782,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "11eae7ef04dfba077e5694bea7d1c4a3f99688c157f1673e61f43aac793d924a",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r3",
+        "run_id": "2026-11-30-m8-extract-test-r3",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "af7cf6a2648a7e8fce781bd1febebaa25034a223254199d7bd4b7028b77ab6d4"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 217,
+        "dropped_new_entity": 9,
+        "default_prior": 0,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 30,
+        "args_from_location": 11,
+        "relationships": {
+          "OWNS": 17,
+          "DEPENDS_ON": 10,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 15,
+          "LOCATED_IN": 14,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 47
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 196,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "24ea1dd703fad715b91f5bb759e0a22b60ff5fe63789abb8da627ae1b74f2940"
+  },
+  "outputs": [
+    {
+      "symptom": "S3",
+      "incident_id": "INC-8fa429ea13f1",
+      "report_ids": [
+        "RP-b8a00da3f49f"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH03",
+        "channel_name": "사내 메신저, 메일",
+        "role_id": "RL03",
+        "role_name": "접수 분류 담당",
+        "team_id": "TM05",
+        "team_name": "개발PM팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C08",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "월드 서버에 관련 오류 로그는 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 월드 서버 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 새 던전 보스 체력이 비정상적으로 높은 것을 재현했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C09",
+          "rank": 2,
+          "score": 2,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "증상 시작 전에 월드 서버 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "증상 시작 전에 월드 서버 배포 이력이 없다",
+              "reused": true
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "QA가 새 던전 보스 체력이 비정상적으로 높은 것을 재현했다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C10",
+          "rank": 3,
+          "score": 1,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY08"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 통합 런처(패치 서버) 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E13",
+              "tool": "query_client_version",
+              "args": {},
+              "result": "rule_out",
+              "detail": "모든 클라이언트가 최신 버전이다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b78b20c78211",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-7553ea5ccdcd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-2468415d2eeb",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-293543c73c4f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-fea273de2b0e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4f7ce3b00710",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-43ac7091463a",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-e405a872793e",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {},
+          "is_error": true
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY08"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_client_version",
+          "check_id": "E13",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S3 업데이트 후 콘텐츠 오류 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C08 서버 적용 로직 오류 (점수 2): rule_out, 근거 ['E04', 'E06', 'E12']. E04(query_server_log, SY10) 결과는 월드 서버에 관련 오류 로그가 없다였다. 원인이면 관련 오류가 남아 있어야 하므로 expect와 다르다. E06(query_deploy_history, SY10) 결과는 증상 시작 전 월드 서버 배포 이력이 없다였다. 원인이면 증상 시작 전 배포가 있어야 하므로 expect와 다르다. E12(request_qa_repro)는 QA가 새 던전 보스 체력이 비정상적으로 높은 것을 재현했다는 결과였다. 이는 증상과 맞아 expect와 일치한다. 하지만 required=true인 근거 중 E04와 E06이 expect와 달라 확정 조건이 충족되지 않으므로, C08 서버 적용 로직 오류는 배제된다. 재현이 되었다는 사실은 서버 로직 원인을 뒷받침하지 않으며, 서버 로그와 배포 이력에 근거가 없다는 점이 판단의 근거다.\n-> 원인 C09 클라이언트 로직 오류 (점수 2): inconclusive, 근거 ['E06', 'E06', 'E12']. E06(배포 이력 조회)은 expect가 '증상 시작 전 클라이언트 패치 이력이 있다'이다. 인자 없이 호출하면 필수 파라미터 system이 없어 오류가 나므로, 문서에 예시로 나온 SY10으로 다시 조회했다. 결과는 K2와 같이 '증상 시작 전 월드 서버 배포 이력이 없다'였다. 이 조회는 월드 서버만 다루고 클라이언트 패치 이력은 포함하지 않는다. 클라이언트 시스템 ID는 목록에 없어 지어내지 않았다. 따라서 E06의 expect를 충족하는지도, 어긋나는지도 확정할 수 없다. E12(QA 재현 확인)는 기존 결과 K3로 판정했다. QA가 새 던전 보스의 비정상적으로 높은 체력을 재현했으므로 expect '같은 조건에서 증상이 재현된다'와 일치한다. 필수 근거 E06이 판단 불가이므로 C09(클라이언트 로직 오류)는 확정도 배제도 할 수 없다. 추가로 필요한 것: 클라이언트 시스템 ID 또는 클라이언트 패치 이력을 조회할 수 있는 경로이다. K1(SY10 서버 오류 로그 없음)은 서버 측 원인 배제에 참고가 되지만 C09 판정 근거는 아니다.\n-> 원인 C10 패치 배포 실행 오류 (점수 1): rule_out, 근거 ['E06', 'E13']. E06(SY08 배포 이력) 결과 증상 시작 전에 통합 런처(패치 서버) 배포 이력이 없어, 'C10 패치 배포 기록이 있고 일부 대상에만 적용됨'이라는 기대와 다르다. E13(클라이언트 버전 분포) 결과 모든 클라이언트가 최신 버전이라 배포가 덜 된 상태로 쏠려 있다는 기대와 다르다. 필수 근거 두 가지가 모두 기대와 다르므로 C10 패치 배포 실행 오류는 배제된다. 참고로 기존 조회 K3에서 QA가 새 던전 보스 체력 비정상 상승을 재현했으므로 원인은 보스 설정/수치 쪽을 별도로 봐야 한다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C09']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

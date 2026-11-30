@@ -1,0 +1,313 @@
+{
+  "run": {
+    "scenario": "SC-S2-04",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:27:24.754766+09:00",
+    "finished_at": "2026-11-30T10:27:44.382148+09:00",
+    "seconds": 19.6,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "f2092cee225390185f4df8b8fa785882",
+    "llm_calls": 6,
+    "usage": {
+      "input": 20080,
+      "output": 2451,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0032335000000000003,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "85e6afcca5de17a227aa11d65a3bc79b6affc9fbf6050423e424ca5d0e967d79",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r2",
+        "run_id": "2026-11-30-m8-extract-test-r2",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "47cf025e0426b47f75eacad9e43627b215abf2d88146b2ad68f7c2037a5e9f25"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 226,
+        "dropped_new_entity": 6,
+        "default_prior": 1,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 38,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 14,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 27,
+          "RESOLVED_BY": 44
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 199,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "14691bb58e421ca44bd378d96acd2d6d7dcc6ce1c64afcb29f813187c54a5cdf"
+  },
+  "outputs": [
+    {
+      "symptom": "S2",
+      "incident_id": "INC-81baa8fbd89c",
+      "report_ids": [
+        "RP-084798489586"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C05",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E03",
+              "tool": "check_cross_title_login",
+              "args": {},
+              "result": "rule_out",
+              "detail": "다른 타이틀 로그인은 정상이다",
+              "reused": false
+            },
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY09"
+              },
+              "result": "rule_out",
+              "detail": "로그인 서버(게이트웨이)에 증상과 관련된 오류 로그가 없다. 로그인 서버(게이트웨이)에 처리 지연 로그가 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C06",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY05"
+              },
+              "result": "confirm",
+              "detail": "5월드 서버군의 네트워크 패킷 손실률이 15시부터 30%를 넘는다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C06",
+      "primary_team": "TM10",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-97ca2eae8984",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-9147a11d9b69",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-948a4366c5f1",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-13e26feae6dc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-2c44ce914e24",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-cc230e14a57c",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-b98d5e5912b3",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-af2d32e3b243",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1ca07fda69db",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-e09054f4921e",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C05",
+          "tool": "check_cross_title_login",
+          "check_id": "E03",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C05",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY09"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C06",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY05"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S2 로그인 불가, 접속 장애 (영향 범위 one_world, 심각도 SEV2)\n-> 원인 C05 게임 로그인 서버 장애 (점수 2): rule_out, 근거 ['E03', 'E04']. E03(다른 타이틀 로그인 상태 확인) 결과는 '다른 타이틀 로그인은 정상이다'로, 기대값과 일치했다. E04(SY09 서버 오류 로그 조회) 결과는 '로그인 서버(게이트웨이)에 증상과 관련된 오류 로그가 없다'와 '처리 지연 로그가 없다'였다. 기대값은 '관련 오류 로그가 쌓여 있다'였으므로 필수 근거 하나가 기대값과 달라 C05 게임 로그인 서버 장애는 배제된다. 또한 영향 범위가 one_world(5월드 한정)이므로 로그인 서버 전체 장애라면 다른 월드에도 영향이 나타났어야 하는데, 친구가 다른 월드는 정상이라고 보고한 점과도 맞지 않는다.\n-> 원인 C06 서버 인프라 장애 (점수 2): confirm, 근거 ['E09']. 필수 판정 근거 E09(query_resource_metrics, system=SY05)를 새로 조회했다. 결과는 5월드 서버군의 네트워크 패킷 손실률이 15시부터 30%를 넘는다는 것이다. 기대값은 인프라 자원 지표가 한계에 가깝거나 이미 넘은 상태이며, 조회 결과가 이에 해당한다. 패킷 손실 급증 시점(15시)은 제보의 증상 시작(15:12)과 맞고, 영향 범위도 5월드 한정으로 one_world 증상과 일치한다. 이미 조회한 K1(타이틀 간 로그인 정상)과 K2(로그인 서버 오류·지연 로그 없음)는 게이트웨이 계층 문제가 아님을 보여 주므로, 인프라 쪽 네트워크 장애 가설을 뒷받침한다. 다만 30%라는 기준치의 정의는 조회 결과에 명시되지 않았으므로, 판정은 '한계를 넘은 상태'라는 결과 문구에 근거한다.\n-> 1차 담당 TM10",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

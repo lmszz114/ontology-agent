@@ -1,0 +1,344 @@
+{
+  "run": {
+    "scenario": "SC-S3-07",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:30:00.566878+09:00",
+    "finished_at": "2026-11-30T10:30:37.211431+09:00",
+    "seconds": 36.6,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "e3a5018882c2e91152a3d09ce3e3b962",
+    "llm_calls": 10,
+    "usage": {
+      "input": 27768,
+      "output": 4389,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0049713000000000005,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "85e6afcca5de17a227aa11d65a3bc79b6affc9fbf6050423e424ca5d0e967d79",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r2",
+        "run_id": "2026-11-30-m8-extract-test-r2",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "47cf025e0426b47f75eacad9e43627b215abf2d88146b2ad68f7c2037a5e9f25"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 226,
+        "dropped_new_entity": 6,
+        "default_prior": 1,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 38,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 14,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 27,
+          "RESOLVED_BY": 44
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 199,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "d4d32627ce45ff005be56efb5be23d068d9efcfe182d4d8da2050f8132974c71"
+  },
+  "outputs": [
+    {
+      "symptom": "S3",
+      "incident_id": "INC-8a134ea726d9",
+      "report_ids": [
+        "RP-d806389a7b87",
+        "RP-f40c85b054bc",
+        "RP-19b51f4c5b7c"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        3
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C09",
+          "rank": 1,
+          "score": 4,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY18"
+              },
+              "result": "confirm",
+              "detail": "게임 클라이언트 패치가 오늘 06:00에 배포 완료됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "confirm",
+              "detail": "QA가 최신 클라이언트에서 미니맵을 열면 프레임이 급락하는 것을 재현했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C10",
+          "rank": 2,
+          "score": 1,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C09",
+      "primary_team": "TM04",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-93d79806f9e7",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e0c4a59d8ef4",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a934b0a16dac",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-9fc209e21a1f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-122de463d359",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-58f80b62f39b",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-2d65362ab6a5",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-45abfb22eb2d",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-8a9a8ff9cefc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-157853c40fd4",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-f40c85b054bc",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-56ba07bb0488"
+        },
+        {
+          "report_id": "RP-19b51f4c5b7c",
+          "channel": "CH03",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-525735fe41fa"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY18"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S3 업데이트 후 콘텐츠 오류 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C09 클라이언트 로직 오류 (점수 4): confirm, 근거 ['E06', 'E12']. E06(배포 이력 조회, SY18): 결과는 클라이언트 패치가 오늘 06:00에 배포 완료됐다는 것이다. 증상 시작(15:00) 이전이므로 expect '증상이 시작되기 전에 클라이언트 패치 이력이 있다'와 일치한다. E12(QA 재현 확인): QA가 최신 클라이언트에서 미니맵을 열면 프레임이 급락하는 것을 재현했다. expect '같은 조건에서 증상이 재현된다'와 일치한다. required 근거 2개가 모두 expect와 맞아 확정 조건을 충족한다. 다만 E12는 원래 QA팀(TM08)이 수행하는 항목이라 이 조회 결과는 도구 응답을 그대로 사용했다. 패치 시점(06:00)과 증상 시작(15:00) 사이 간격은 540분이다. 이 판정은 C09 가설이 패치 이후 클라이언트에서 미니맵 렌더링 시 프레임 급락을 일으킨다는 점을 뒷받침하며, 원인 코드 위치나 수정 내용까지 특정하지는 않는다.\n-> 1차 담당 TM04",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": [
+    {
+      "report_id": "RP-bc3287692ae6",
+      "report_index": 2,
+      "symptom": "none",
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "needs_human": [
+        "증상 8개에 해당하지 않아 사람에게 넘긴다"
+      ]
+    }
+  ]
+}

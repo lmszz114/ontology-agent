@@ -1,0 +1,337 @@
+{
+  "run": {
+    "scenario": "SC-S3-05",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:14:57.040510+09:00",
+    "finished_at": "2026-11-30T10:15:31.578726+09:00",
+    "seconds": 34.5,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "eb250b4abc121e7539b10061f4b69522",
+    "llm_calls": 10,
+    "usage": {
+      "input": 38084,
+      "output": 4157,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0058869000000000005,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "82a08d52c6d45a63f0a006f905b55132ebeaf2fcd2dca18fb2c0a7e920a7d716",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r1",
+        "run_id": "2026-11-30-m8-extract-test-r1",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "02939ec623782e4742872e9e4ca1b605526f2478711a9aae4e8fd1feea5373be"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 231,
+        "dropped_new_entity": 5,
+        "default_prior": 4,
+        "no_scope": 1,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 4,
+        "aliases_added": 33,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 10,
+          "MAY_BE_CAUSED_BY": 16,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 48
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 205,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "8a9dead4def960897118e7fc1c09f46b0649956597c006626d6e8c454ab656e9"
+  },
+  "outputs": [
+    {
+      "symptom": "S3",
+      "incident_id": "INC-6620f8779e93",
+      "report_ids": [
+        "RP-496a60d5f2f8"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C09",
+          "rank": 1,
+          "score": 4,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY18"
+              },
+              "result": "rule_out",
+              "detail": "클라이언트 패치 배포가 일부 배포 서버에서 실패해 부분 완료 상태다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C08",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "월드 서버에 증상과 관련된 오류 로그가 없다. 월드 서버에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 월드 서버 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C10",
+          "rank": 3,
+          "score": 1,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY08"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 통합 런처(패치 서버) 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E13",
+              "tool": "query_client_version",
+              "args": {},
+              "result": "rule_out",
+              "detail": "8월드 접속자의 약 20%가 이전 버전 클라이언트다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b96f891c07fd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c5c5d3d25eca",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-2a9c2eafdbca",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-7e6d61667d2d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e42b5b53b128",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY18"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY08"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_client_version",
+          "check_id": "E13",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S3 업데이트 후 콘텐츠 오류 (영향 범위 one_world, 심각도 SEV3)\n-> 원인 C09 클라이언트 로직 오류 (점수 4): rule_out, 근거 ['E06', 'E12']. E06(배포 이력 조회, SY18)에서 증상 시작(10:15) 이전인 07:00에 클라이언트 패치 이력이 있었고 일부 배포 서버에서 배포가 실패해 부분 완료 상태였다. 이 결과는 expect '증상 전 클라이언트 패치 이력 있음'과 일치한다. E12(QA 재현 확인)를 다시 조회한 결과 QA가 같은 조건에서 재현하지 못했다. expect '같은 조건에서 증상이 재현된다'와 다르다. 필수 판정 근거 중 하나라도 expect와 다르면 배제이므로 C09 클라이언트 로직 오류는 배제된다. 다만 부분 배포 실패는 별도 원인(배포 불일치)으로 조사할 여지가 있으며, 이는 이번 가설의 판정과 별개로 다룬다.\n-> 원인 C08 서버 적용 로직 오류 (점수 2): rule_out, 근거 ['E04', 'E06', 'E12']. 필수 판정 근거 3개가 모두 확정 조건과 달랐다. E04(query_server_log, SY10): 기대는 월드 서버에 관련 오류 로그가 남아 있는 것이었으나, 실제로는 증상과 관련된 오류 로그와 처리 지연 로그가 없었다. E06(query_deploy_history, SY10): 기대는 증상 시작 전 서버 배포 이력이 있는 것이었으나, 실제로는 증상 시작 전 월드 서버 배포 이력이 없었다. E12(QA 재현, 기존 결과 K2 재사용): 기대는 같은 조건에서 증상이 똑같이 나타나는 것이었으나, QA는 같은 조건에서 재현하지 못했다. 하나라도 기대와 다르면 배제이므로 C08 서버 적용 로직 오류는 배제한다. K1은 SY18 배포 결과라 SY10 조회에 쓸 수 없어 재사용하지 않았다.\n-> 원인 C10 패치 배포 실행 오류 (점수 1): rule_out, 근거 ['E06', 'E13']. 판정 근거 E06(SY08 배포 이력)은 증상 시작 전 패치 배포 기록이 없다고 나왔다. 기대값은 증상 전 패치 배포 기록이 있고 부분 적용 상태라는 것이므로 불일치다. 필수 근거 하나가 기대와 다르므로 C10 패치 배포 실행 오류는 배제된다. E13(클라이언트 버전 분포)은 8월드 접속자의 약 20%만 이전 버전이라고 나왔고, 기대값인 한쪽 쏠림과도 맞지 않는다. 기존 K1(SY18)과 K4(SY10)은 조회 대상 시스템이 달라 E06 SY08 결과로 재사용할 수 없어 새로 조회했다. K2, K3는 참고 정보로만 두었다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: []"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

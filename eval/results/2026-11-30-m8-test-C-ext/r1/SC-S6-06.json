@@ -1,0 +1,512 @@
+{
+  "run": {
+    "scenario": "SC-S6-06",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:20:25.559788+09:00",
+    "finished_at": "2026-11-30T10:21:20.472960+09:00",
+    "seconds": 54.9,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "6191a05035bae05c2f5d168fa3795ad6",
+    "llm_calls": 16,
+    "usage": {
+      "input": 49029,
+      "output": 7541,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0086734,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "82a08d52c6d45a63f0a006f905b55132ebeaf2fcd2dca18fb2c0a7e920a7d716",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r1",
+        "run_id": "2026-11-30-m8-extract-test-r1",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "02939ec623782e4742872e9e4ca1b605526f2478711a9aae4e8fd1feea5373be"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 231,
+        "dropped_new_entity": 5,
+        "default_prior": 4,
+        "no_scope": 1,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 4,
+        "aliases_added": 33,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 10,
+          "MAY_BE_CAUSED_BY": 16,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 48
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 205,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "2990fa849d8a08496693b1a9ae1db6a5761a6d6ce522f49c54d31f86fdcdcc27"
+  },
+  "outputs": [
+    {
+      "symptom": "S6",
+      "incident_id": "INC-6c20602196ed",
+      "report_ids": [
+        "RP-fd31d419bb98",
+        "RP-c737e72bdf93"
+      ],
+      "report_indexes": [
+        0,
+        2
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C16",
+          "rank": 1,
+          "score": 4,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": []
+        },
+        {
+          "cause_id": "C15",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E05",
+              "tool": "query_table_change",
+              "args": {
+                "area": "probability"
+              },
+              "result": "rule_out",
+              "detail": "확률 영역 테이블이 오늘 15:00에 변경됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E08",
+              "tool": "compare_probability",
+              "args": {},
+              "result": "rule_out",
+              "detail": "공개 페이지는 4%, 테이블과 실제 결과는 0.4%다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C17",
+          "rank": 3,
+          "score": 1,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E08",
+              "tool": "compare_probability",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "공개 페이지는 4%, 테이블과 실제 결과는 0.4%다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-bbcb21f4aa8c",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5bd6f7c0de4b",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ea2848a94acc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e9f35481c6cd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-fe2de60330a1",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b05c9dcec4c4",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-70ac0fd536c0",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-436a02c5259d",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-c737e72bdf93",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-a762b5c1f3d0"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C15",
+          "tool": "query_table_change",
+          "check_id": "E05",
+          "args": {
+            "area": "probability"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C15",
+          "tool": "compare_probability",
+          "check_id": "E08",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S6 확률형 아이템 확률 표기 불일치 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C16 확률 테이블 값 오류 (점수 4): inconclusive, 근거 []. C16의 확정 조건(필수 판정 근거)을 받지 못했다\n-> 원인 C15 공개 페이지 표기 오류 (점수 2): rule_out, 근거 ['E05', 'E08']. 필수 판정 근거 E05가 기대값과 다르다. 기대는 증상 시작 전 확률 테이블 변경이 없는 것인데, 확률 영역 테이블은 증상 시작(2027-01-26 20:05) 전인 오늘 15:00에 변경되었다. 필수 근거 중 하나라도 어긋나면 배제이므로 C15(공개 페이지 표기 오류, 최근 변경 없음)는 배제한다. E08은 기대와 일치했다. 공개 페이지는 4%, 테이블과 실제 결과는 0.4%로, 공개 수치는 테이블과 다르고 테이블은 실제 결과와 일치한다. 다만 이는 E05 불일치를 뒤집지 못한다. 또한 공개 표기와 테이블 값이 다른 원인이 테이블 변경 시점과 맞물리는지는 이 조회만으로 확정할 수 없으므로, 후속 점검 대상으로 남긴다.\n-> 원인 C17 확률 모듈 로직 오류 (점수 1): inconclusive, 근거 ['E08']. E08 결과(K2)는 공개 페이지 4%, 테이블 0.4%, 실제 결과 0.4%로, 공개 수치만 테이블·실제 결과와 어긋난다. 테이블과 실제 결과는 일치하므로 C17이 테이블 값을 제대로 적용하고 있다는 뜻이다. 확정 조건 expect는 '공개 수치, 테이블 수치, 실제 결과가 서로 맞지 않는다'인데, 세 값이 모두 서로 다르지 않아 이 조건을 그대로 충족했다고 보기 어렵다. 또한 이 비교만으로는 불일치가 C17 로직 오류 때문인지, 공개 페이지 표기 오류 때문인지 구분되지 않는다. K1에 따르면 확률 테이블은 오늘 15:00에 변경됐으며, 이 변경이 공개 표기와 테이블 값의 차이(10배)와 관련 있는지는 현재 결과로 판단할 수 없다. 따라서 C17 로직 오류를 확정하거나 배제할 수 없고, 추가로 필요한 것은 C17의 확률 계산 로직이 테이블 값을 어떻게 읽는지에 대한 확인과 15:00 테이블 변경 전후의 적용 값 비교다.\n-> 1차 담당 TM03",
+      "needs_human": [
+        "C16의 확정 조건(필수 판정 근거)을 받지 못했다",
+        "원인이 확정되지 않았다. 상위 가설: ['C16', 'C17']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    },
+    {
+      "symptom": "S8",
+      "incident_id": "INC-7c6ce359c7f1",
+      "report_ids": [
+        "RP-68d6859c4e89",
+        "RP-e348d08deb69"
+      ],
+      "report_indexes": [
+        1,
+        3
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C21",
+          "rank": 1,
+          "score": 2,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "월드 서버에 증상과 관련된 오류 로그가 없다. 월드 서버에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "모든 월드의 레이드가 20시에 열렸다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": {
+        "cause_id": "C21",
+        "check_id": "E09",
+        "args": {
+          "system": "SY10"
+        },
+        "by": "TM03"
+      },
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4b2ea93b39e3",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d90c5ba5592f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6965600b15bd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6c94099b183d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5e11bb8a52e2",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-852df266ff37",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-9e553f7f2837",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-207bd632b977",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-e348d08deb69",
+          "channel": "CH03",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-43683e7cd032"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_content_schedule",
+          "check_id": "E14",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": true
+        }
+      ],
+      "explanation": "증상 S8 대규모 콘텐츠 중 서버 과부하 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C21 콘텐츠 처리 로직 비효율 (점수 2): inconclusive, 근거 ['E04', 'E14']. 필수 판정 근거 ['E09(system=SY10)']의 결과 없이 rule_out로 답했다. 답한 이유: E04(query_server_log, SY10)는 이번에 직접 조회했고, 월드 서버에 증상과 관련된 오류 로그나 처리 지연 로그가 없었다. expect인 '특정 콘텐츠의 처리 지연 기록이 있다'와 다르므로 필수 근거 불일치다. E09(query_resource_metrics)는 system=SY10으로 재조회했지만 '쓸 수 없는 값'이라는 오류가 나와 결과를 얻지 못했다. 이전에 얻은 E09 결과도 없으므로 재사용할 결과도 없다. E09는 확정에 쓸 수 없어 미수행으로 남는다. E14(query_content_schedule)는 모든 월드의 레이드가 20시에 열렸다는 결과여서 렉 시작 20:07과 겹치므로 expect와 일치한다. 필수 근거 중 E04가 expect와 다르므로 규칙에 따라 배제한다. E09 미수행은 배제 결론을 바꾸지 않는다.\n-> 1차 담당 TM03",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C21']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

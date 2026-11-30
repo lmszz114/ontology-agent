@@ -1,0 +1,293 @@
+{
+  "run": {
+    "scenario": "SC-S8-03",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:21:58.634040+09:00",
+    "finished_at": "2026-11-30T10:22:16.160826+09:00",
+    "seconds": 17.5,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "f6e7263695fee29cbf6b3e9bb0bd936c",
+    "llm_calls": 6,
+    "usage": {
+      "input": 24016,
+      "output": 2668,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0037356000000000004,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "82a08d52c6d45a63f0a006f905b55132ebeaf2fcd2dca18fb2c0a7e920a7d716",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r1",
+        "run_id": "2026-11-30-m8-extract-test-r1",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "02939ec623782e4742872e9e4ca1b605526f2478711a9aae4e8fd1feea5373be"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 231,
+        "dropped_new_entity": 5,
+        "default_prior": 4,
+        "no_scope": 1,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 4,
+        "aliases_added": 33,
+        "args_from_location": 12,
+        "relationships": {
+          "OWNS": 19,
+          "DEPENDS_ON": 12,
+          "OBSERVED_IN": 10,
+          "MAY_BE_CAUSED_BY": 16,
+          "LOCATED_IN": 16,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 48
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 205,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "5bac852fc378033504eabff695fef9975e10225430a2ab6028273d79af543234"
+  },
+  "outputs": [
+    {
+      "symptom": "S8",
+      "incident_id": "INC-57c94f6d0dfb",
+      "report_ids": [
+        "RP-3848ca41421f"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C21",
+          "rank": 1,
+          "score": 2,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "inconclusive",
+              "detail": "월드 서버에서 월드보스 판정 처리가 수 초씩 지연된다는 로그가 반복된다",
+              "reused": false
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "모든 월드의 월드보스가 20시에 시작했다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": {
+        "cause_id": "C21",
+        "check_id": "E09",
+        "args": {
+          "system": "SY10"
+        },
+        "by": "TM03"
+      },
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-00a08be9af3c",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-aace786697af",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-718d7f050486",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e2abfb94076c",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-8ebef94b78e0",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e089cf13877f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-476d50643450",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-8d5a4d283680",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": true
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_content_schedule",
+          "check_id": "E14",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": true
+        }
+      ],
+      "explanation": "증상 S8 대규모 콘텐츠 중 서버 과부하 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C21 콘텐츠 처리 로직 비효율 (점수 2): inconclusive, 근거 ['E04', 'E14']. 필수 판정 근거 E09(system=SY10)를 다시 조회했지만 같은 오류가 발생했다. E09는 system 허용 값이 SY05, SY11뿐이라 SY10으로는 조회할 수 없다. 이전 조회 결과 중 E09에 해당하는 결과 ID(K)가 없으므로 reused_results는 비워 두었다. 허용 값으로 임의 대체하면 판정 기준이 바뀌므로 SY05나 SY11로 조회하지 않았다. E04는 SY10 서버 오류 로그에서 월드보스 판정 처리 지연이 반복된다는 기록이 나와 expect와 맞았고, E14는 모든 월드의 월드보스가 20시에 시작해 렉 시간과 겹쳐 expect와 맞았다. 그러나 E09 자원·네트워크 여유를 확인하지 못해 콘텐츠 처리 로직 비효율과 자원 병목을 구분할 수 없다. 판정 근거의 E09 system 값을 허용 목록에 맞게 정정하거나 대상 시스템을 확정한 뒤 재조회해야 한다.\n-> 1차 담당 TM03",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C21']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

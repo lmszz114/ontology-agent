@@ -1,0 +1,277 @@
+{
+  "run": {
+    "scenario": "SC-S1-03",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:36:38.895437+09:00",
+    "finished_at": "2026-11-30T10:37:00.793036+09:00",
+    "seconds": 21.9,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "11aa729102018e971291570205d0af83",
+    "llm_calls": 7,
+    "usage": {
+      "input": 22281,
+      "output": 2974,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0037151000000000003,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "11eae7ef04dfba077e5694bea7d1c4a3f99688c157f1673e61f43aac793d924a",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r3",
+        "run_id": "2026-11-30-m8-extract-test-r3",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "af7cf6a2648a7e8fce781bd1febebaa25034a223254199d7bd4b7028b77ab6d4"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 217,
+        "dropped_new_entity": 9,
+        "default_prior": 0,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 30,
+        "args_from_location": 11,
+        "relationships": {
+          "OWNS": 17,
+          "DEPENDS_ON": 10,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 15,
+          "LOCATED_IN": 14,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 47
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 196,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "e5282a6f1bb7b27d3369fc3b795b68964ad8fb6d8f22cba579e4cb124651ea64"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-f922006d7be2",
+      "report_ids": [
+        "RP-d269cda550d4"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "some_users",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 결제 플랫폼 승인 응답이 오류 코드로 기록돼 있다. 카드사 쪽 승인 문자는 발송됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건에 대한 우편함 지급 기록이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 2,
+          "score": 2,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "해당 결제 건의 결제 플랫폼 승인 응답이 오류 코드로 기록돼 있다. 카드사 쪽 승인 문자는 발송됐다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 3,
+          "score": 1,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 캐시 상점 설정 변경 이력이 없다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM09",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4526d2bd483f",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-8015cac4a032",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-7e5944057e12",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a30136751e16",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-29f6e67871a8",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C03",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 some_users, 심각도 SEV3)\n-> 원인 C02 우편함 지급 누락 (점수 3): rule_out, 근거 ['E01', 'E02']. E01 결제 기록 조회 결과, 해당 결제 건의 결제 플랫폼 승인 응답이 오류 코드로 기록되어 있어 expect('결제 승인 기록은 남아 있다')와 다르다. 카드사 승인 문자는 발송됐지만 플랫폼 승인은 실패로 남아 있어, 결제가 정상 승인되어 보상이 지급되어야 했던 상황이 아니다. E02 우편함 기록 조회 결과는 같은 건의 지급 기록이 없어 expect와 일치한다. 필수 근거 E01이 expect와 다르므로 'C02 우편함 지급 누락' 가설은 배제된다. 우편함 미지급은 승인 실패로 인한 결과로 보는 것이 자연스럽고, 결제 플랫폼 승인 오류 원인은 이 가설의 범위 밖이다.\n-> 원인 C01 결제 승인, 기록 오류 (점수 2): inconclusive, 근거 ['E01']. E01 결제 기록은 이미 조회됐다(K1). 기록은 존재하며, 해당 결제 건의 결제 플랫폼 승인 응답이 오류 코드로 남아 있다. 확정 기준인 '기록이 안 보이면 승인 쪽을 의심한다'는 기록 부재를 전제로 하는데 실제로는 기록이 보이므로 이 기준으로 바로 판정할 수 없다. 한편 카드사 승인 문자는 발송됐다는 점과 플랫폼 승인 오류 코드가 충돌한다. 플랫폼 오류 코드가 실제 승인 실패인지, 기록 오류인지 가려내려면 카드사 측 승인·매입 내역과의 대조가 필요하다. 현재 조회 도구에는 그 대조 수단이 없다. K2(E02)에서 우편함 지급 기록이 없다는 점은 확인됐으나, 이는 지급 누락을 보여줄 뿐 승인 실패와 기록 오류를 구분하지 못한다. 따라서 C01은 확정도 배제도 할 수 없다.\n-> 원인 C03 상품 설정 오류 (점수 1): rule_out, 근거 ['E07']. E07(query_config_change, SY12) 조회 결과 증상 시작 전 캐시 상점 설정 변경 이력이 없었다. 판정 근거 E07의 expect는 증상 시작 전에 해당 상품의 설정 변경 이력이 남아 있어야 한다는 것이므로 expect와 다르다. E07은 required=true라 하나라도 어긋나면 배제 조건이 충족되어 C03 상품 설정 오류는 rule_out이다. 참고로 기존 조회 K1은 결제 플랫폼 승인 응답이 오류 코드로 기록됐고 카드사 승인 문자는 발송됐다는 점, K2는 해당 결제 건의 우편함 지급 기록이 없다는 점을 보여준다. 이는 설정 오류보다 결제 플랫폼 승인 응답 쪽 문제를 시사하지만, 이 단계에서는 해당 원인을 확정하지 않는다.\n-> 1차 담당 TM09",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C01']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

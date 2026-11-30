@@ -1,0 +1,413 @@
+{
+  "run": {
+    "scenario": "SC-S3-07",
+    "split": "test",
+    "config": "C-ext",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:44:13.318988+09:00",
+    "finished_at": "2026-11-30T10:45:11.397334+09:00",
+    "seconds": 58.1,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "6f6a5517ea68897d20085f2d02b053cf",
+    "llm_calls": 16,
+    "usage": {
+      "input": 56080,
+      "output": 8247,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0097315,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "cext_from": "eval/results/2026-11-30-m8-extract-test",
+    "knowledge_graph": {
+      "hash": "11eae7ef04dfba077e5694bea7d1c4a3f99688c157f1673e61f43aac793d924a",
+      "source": {
+        "folder": "eval/results/2026-11-30-m8-extract-test",
+        "rep": "r3",
+        "run_id": "2026-11-30-m8-extract-test-r3",
+        "extraction_seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+        "files_hash": "af7cf6a2648a7e8fce781bd1febebaa25034a223254199d7bd4b7028b77ab6d4"
+      },
+      "builder": "cext-v2",
+      "stats": {
+        "candidates": 217,
+        "dropped_new_entity": 9,
+        "default_prior": 0,
+        "no_scope": 0,
+        "default_required": 0,
+        "unknown_condition": 0,
+        "voted_slots": 2,
+        "aliases_added": 30,
+        "args_from_location": 11,
+        "relationships": {
+          "OWNS": 17,
+          "DEPENDS_ON": 10,
+          "OBSERVED_IN": 9,
+          "MAY_BE_CAUSED_BY": 15,
+          "LOCATED_IN": 14,
+          "CHECKED_BY": 26,
+          "RESOLVED_BY": 47
+        }
+      },
+      "counts": {
+        "nodes": 119,
+        "relationships": 196,
+        "removed_nodes": 0
+      }
+    },
+    "git_commit": "16179028e47d22e8b0bf9339c44ac7bd43e9e388",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "d4d32627ce45ff005be56efb5be23d068d9efcfe182d4d8da2050f8132974c71"
+  },
+  "outputs": [
+    {
+      "symptom": "S3",
+      "incident_id": "INC-771308c23312",
+      "report_ids": [
+        "RP-57e4dd118fe0",
+        "RP-685a06288387",
+        "RP-086795192645"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        3
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C08",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "월드 서버에 증상과 관련된 오류 로그가 없다. 월드 서버에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 월드 서버 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 최신 클라이언트에서 미니맵을 열면 프레임이 급락하는 것을 재현했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C09",
+          "rank": 2,
+          "score": 2,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "QA가 최신 클라이언트에서 미니맵을 열면 프레임이 급락하는 것을 재현했다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C10",
+          "rank": 3,
+          "score": 1,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY08"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 통합 런처(패치 서버) 배포 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E13",
+              "tool": "query_client_version",
+              "args": {},
+              "result": "rule_out",
+              "detail": "모든 클라이언트가 최신 버전이다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": {
+        "cause_id": "C09",
+        "check_id": "E06",
+        "args": {},
+        "by": null
+      },
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e4c6f9c187d8",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c4176bc78f26",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-61909a806a5e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-9e7a4184239d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c430319f65ee",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1839cb1766df",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-2fe353610619",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-6dc56bf278c1",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-685a06288387",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7e43ab44ac81"
+        },
+        {
+          "report_id": "RP-086795192645",
+          "channel": "CH03",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-3413d326a4f0"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C08",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {},
+          "is_error": true
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY08"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_client_version",
+          "check_id": "E13",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S3 업데이트 후 콘텐츠 오류 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C08 서버 적용 로직 오류 (점수 2): rule_out, 근거 ['E04', 'E06', 'E12']. 필수 판정 근거 E12(QA 재현)를 조회했고, QA가 최신 클라이언트에서 미니맵을 열면 프레임이 급락하는 증상을 재현했다. 이는 원인이면 같은 조건에서 증상이 재현된다는 expect와 일치한다. 그러나 필수 근거 E04는 SY10 월드서버 로그에 증상과 관련된 오류나 처리 지연 로그가 없어 원인이면 관련 오류가 남아 있어야 한다는 expect와 다르다. 필수 근거 E06도 증상 시작 전 SY10 월드서버 배포 이력이 없어 원인이면 배포 이력이 있어야 한다는 expect와 다르다. 확정은 모든 필수 근거가 expect와 일치해야 하고, 하나라도 다르면 배제이므로 rule_out으로 판정한다. E12의 재현 결과는 증상이 클라이언트 조건에서 재현된다는 점을 보여주지만, C08 서버 적용 로직 오류 가설을 뒷받침하지 못한다. 이전 답의 E04·E06 결과는 이번 턴에서 다시 조회하지 않았고 K로 시작하는 결과 ID가 없어 reused_results는 비워 둔다.\n-> 원인 C09 클라이언트 로직 오류 (점수 2): inconclusive, 근거 ['E12']. E06(배포 이력 조회)을 다시 조회했지만 실패했다. query_deploy_history는 system 인자가 필수인데 클라이언트 시스템 ID가 주어진 목록에 없어서, 인자 없이 호출하면 'system 필드가 필요하다'는 검증 오류만 반환된다. 임의의 ID를 지어낼 수 없어 클라이언트 패치 이력을 확인하지 못했다. 기존 K2(SY10)는 월드 서버 배포 이력이라 클라이언트 패치가 증상 시작 전에 있었는지 판단할 근거가 되지 않는다. E12는 기존 결과 K3로 판단했다. QA가 최신 클라이언트에서 미니맵을 열 때 프레임 급락을 재현했으므로 expect('같은 조건에서 증상이 재현된다')와 일치한다. 필수 근거 E06의 결과가 없어 확정도 배제도 할 수 없다. 클라이언트 시스템 ID를 알려주면 E06을 다시 조회할 수 있다.\n-> 원인 C10 패치 배포 실행 오류 (점수 1): rule_out, 근거 ['E06', 'E13']. E06(query_deploy_history, SY08)은 필수 근거로, 기대값은 증상 시작 전 패치 배포 기록이 있고 그 배포가 일부 대상에만 적용된 상태였다. 실제 결과는 증상 시작 전 통합 런처(패치 서버) 배포 이력이 없다는 것이어서 기대와 다르다. E13(query_client_version)도 필수 근거로, 기대값은 클라이언트 버전 분포가 한쪽으로 쏠리는 상태였다. 실제 결과는 모든 클라이언트가 최신 버전이라는 것이어서 기대와 다르다. 필수 근거 두 개가 모두 기대와 다르므로 C10 패치 배포 실행 오류는 배제된다. 이미 조회한 K3(QA 재현)에서도 최신 클라이언트에서 미니맵을 열면 프레임이 급락했는데, 이는 배포가 덜 적용된 것이 원인이 아니라는 결과와 일치한다. K1, K2는 SY10 대상 조회라 이 판정 근거(SY08)와 대상이 달라 판단에 쓰지 않았다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C09']"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": [
+    {
+      "report_id": "RP-91f70874b8ce",
+      "report_index": 2,
+      "symptom": "none",
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "needs_human": [
+        "증상 8개에 해당하지 않아 사람에게 넘긴다"
+      ]
+    }
+  ]
+}
