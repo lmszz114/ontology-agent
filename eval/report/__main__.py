@@ -20,24 +20,26 @@ from eval.report.render import render
 KST = timezone(timedelta(hours=9))
 
 
-def _git(*args: str) -> str:
-    # 끝의 줄바꿈만 뗀다. status --porcelain의 줄은 앞 두 칸이 상태 자리라 앞 공백을 떼면 경로가 한 글자 밀린다 (PR #48 리뷰)
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.rstrip("\n")
+def _git(*args: str, root: Path = ROOT) -> str:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
 
 
-def dirty_paths(status: str, out_rel: str | None) -> list[str]:
-    """git status --porcelain 출력에서 리포트 폴더 밖의 바뀐 경로. 줄은 '상태 두 칸, 공백, 경로'다."""
-    changed = [line[3:] for line in status.splitlines() if line]
-    # 폴더 경계까지 본다. 이름이 같은 글자로 시작할 뿐인 폴더 밖 파일(docs/report-notes.md)은 빼지 않는다 (PR #48 리뷰)
-    inside = (lambda path: path == out_rel or path.startswith(out_rel + "/")) if out_rel else (lambda path: False)
-    return [path for path in changed if not inside(path)]
+def dirty_outside(out_rel: str | None, root: Path = ROOT) -> bool:
+    """리포트 폴더 밖에 커밋하지 않은 변경이 있는가.
+
+    상태 출력의 경로를 직접 풀지 않고 git의 경로 지정으로 리포트 폴더를 뺀다. 이름 바꾸기 줄('R  a -> b')이나 따옴표로 감싼
+    경로(한글 파일 이름)를 손으로 풀다가 틀리는 일을 없앤다 (PR #48 리뷰). 폴더 안의 파일을 밖으로 옮기면 밖의 새 파일이
+    남아 변경으로 잡힌다. 남는 줄이 하나라도 있으면 변경이 있는 것이다
+    """
+    spec = ["--", ".", f":(exclude){out_rel}"] if out_rel else []
+    return bool(_git("status", "--porcelain", *spec, root=root))
 
 
 def commit_label(out: Path) -> str:
     """생성기를 돌린 커밋. 리포트 폴더 밖에 커밋하지 않은 변경이 있으면 표시한다."""
     commit = _git("rev-parse", "--short", "HEAD")
     rel = out.resolve().relative_to(ROOT).as_posix() if out.resolve().is_relative_to(ROOT) else None
-    return commit + (" (커밋하지 않은 변경 있음)" if dirty_paths(_git("status", "--porcelain"), rel) else "")
+    return commit + (" (커밋하지 않은 변경 있음)" if dirty_outside(rel) else "")
 
 
 def main(argv=None) -> int:

@@ -96,14 +96,33 @@ def test_sections_follow_the_design(built):
     assert report_data.SOURCES_PATH.exists()
 
 
-def test_dirty_check_ignores_only_the_report_folder():
-    """git status의 줄은 앞 두 칸이 상태 자리다. 스테이징하지 않은 변경(' M')의 경로가 한 글자 밀리면 안 된다 (PR #48 리뷰)."""
-    from eval.report.__main__ import dirty_paths
+def test_dirty_check_ignores_only_the_report_folder(tmp_path):
+    """리포트 폴더 안의 변경만 뺀다. 경로는 git이 가른다 (PR #48 리뷰)."""
+    import subprocess
 
-    status = " M docs/report/index.html\nM  docs/report/extra.css\n?? docs/report/new.txt"
-    assert dirty_paths(status, "docs/report") == []
-    assert dirty_paths(status + "\n M eval/report/data.py", "docs/report") == ["eval/report/data.py"]
-    assert dirty_paths("", "docs/report") == []
-    assert dirty_paths(" M docs/report/index.html", None) == ["docs/report/index.html"]
-    # 폴더 밖인데 이름이 같은 글자로 시작하는 경로는 바뀐 것으로 센다. 추적하지 않는 폴더는 'docs/report/'로 나온다
-    assert dirty_paths("?? docs/report-notes.md\n?? docs/report/", "docs/report") == ["docs/report-notes.md"]
+    from eval.report.__main__ import dirty_outside
+
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=tmp_path, check=True,
+                       capture_output=True)
+
+    git("init", "-q")
+    (tmp_path / "docs" / "report").mkdir(parents=True)
+    (tmp_path / "docs" / "report" / "index.html").write_text("a", encoding="utf-8")
+    (tmp_path / "code.py").write_text("a", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "init")
+    assert dirty_outside("docs/report", tmp_path) is False
+    # 스테이징하지 않은 변경, 새 파일, 한글 이름: 리포트 폴더 안이면 변경으로 세지 않는다
+    (tmp_path / "docs" / "report" / "index.html").write_text("b", encoding="utf-8")
+    (tmp_path / "docs" / "report" / "새 파일.txt").write_text("b", encoding="utf-8")
+    assert dirty_outside("docs/report", tmp_path) is False
+    assert dirty_outside(None, tmp_path) is True
+    # 이름이 같은 글자로 시작할 뿐인 폴더 밖 파일은 변경이다
+    (tmp_path / "docs" / "report-notes.md").write_text("b", encoding="utf-8")
+    assert dirty_outside("docs/report", tmp_path) is True
+    (tmp_path / "docs" / "report-notes.md").unlink()
+    assert dirty_outside("docs/report", tmp_path) is False
+    # 폴더 안의 파일을 밖으로 옮겨 스테이징하면 밖에 새 파일이 생긴 것이다
+    git("mv", "docs/report/index.html", "elsewhere.html")
+    assert dirty_outside("docs/report", tmp_path) is True
