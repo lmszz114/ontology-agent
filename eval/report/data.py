@@ -5,6 +5,7 @@
 """
 
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -164,6 +165,75 @@ def retrieval(path: Path) -> dict:
             "summary": data["summary"], "random_recall": data["random_recall"]}
 
 
+def failures(path: Path, compared: dict) -> dict:
+    """실패 사례: 고른 사례와 분석 글(failures.yaml)에 결과 파일의 틀린 횟수와 틀린 단계를 붙인다.
+
+    적힌 사례가 실제로 틀린 실행이 아니면 멈춘다. 분석 글만 남고 결과가 바뀐 채로 실리는 일을 막는다.
+    """
+    spec = _yaml(path)
+    scenarios = {s["id"]: s for s in compared["scenarios"]}
+    cases = []
+    for case in spec["cases"]:
+        scenario = scenarios.get(case["scenario"])
+        if scenario is None:
+            raise ReportError(f"{path}: {case['id']}의 시나리오 {case['scenario']}가 최종 실행에 없다")
+        rows = []
+        for config in [case["config"], *case.get("also", [])]:
+            reps = scenario["runs"].get(config)
+            if reps is None:
+                raise ReportError(f"{path}: {case['id']}의 구성 {config}가 최종 실행에 없다")
+            steps = {rep: run["grade"]["first_failure"] for rep, run in sorted(reps.items())}
+            if not any(steps.values()):
+                raise ReportError(f"{path}: {case['id']}는 {config}에서 틀린 실행이 없다. 실패 사례가 아니다")
+            rows.append({"config": config, "first_failures": steps})
+        cases.append({key: case[key] for key in ("id", "title", "scenario", "config", "analysis")}
+                     | {"type": scenario["type"], "runs": rows})
+    # 구성별로 처음 틀린 단계의 분포 (모든 반복). 사례가 전체에서 어느 정도인지 보인다
+    distribution: dict[str, dict[str, int]] = {}
+    for scenario in compared["scenarios"]:
+        for config, reps in scenario["runs"].items():
+            for run in reps.values():
+                step = run["grade"]["first_failure"]
+                if step:
+                    distribution.setdefault(config, {})
+                    distribution[config][step] = distribution[config].get(step, 0) + 1
+    totals = {config: sum(len(s["runs"][config]) for s in compared["scenarios"]) for config in compared["configs"]}
+    return {"selection": spec["selection"].strip(), "cases": cases, "distribution": distribution, "totals": totals,
+            "file": path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name}
+
+
+def _kst(git_date: str) -> str:
+    """git 로그의 날짜('Wed Nov 25 08:14:21 2026 +0000')를 한국 시간으로 적는다."""
+    moment = datetime.strptime(git_date, "%a %b %d %H:%M:%S %Y %z")
+    return moment.astimezone(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+
+
+def graph_change(folder: Path, extraction: Path) -> dict:
+    """그래프 반영 전후: 검수, 승인, 반영을 실제로 실행한 기록(M4 A17 시연)에서 읽는다."""
+    final = _json(folder / "3-execute.json")
+    patch = (folder / "4-commit.patch").read_text(encoding="utf-8")
+    run_name = extraction.name
+    candidates = []
+    for key, (status, votes) in sorted(final["candidates"].items()):
+        run_id, doc_id, index = key.rsplit(":", 2)
+        if not run_id.startswith(run_name):
+            raise ReportError(f"{folder}: 후보 {key}가 추출 결과 {run_name}의 것이 아니다")
+        rep = run_id[len(run_name) + 1:]
+        c = _yaml(extraction / rep / f"{doc_id}.yaml")["candidates"][int(index) - 1]
+        candidates.append({"id": f"{doc_id}:{index}", "relation": c["relation"], "subject": c["subject"].get("name"),
+                           "object": c["object"].get("name"), "props": c.get("props") or {}, "match": c.get("match"),
+                           "status": status, "votes": votes})
+    run = final["runs"][0]
+    lines = patch.splitlines()
+    diff_at = next(i for i, line in enumerate(lines) if line.startswith("diff --git"))
+    return {"folder": folder.relative_to(ROOT).as_posix(), "extraction": extraction.relative_to(ROOT).as_posix(),
+            "candidates": candidates,
+            "run": {key: run.get(key) for key in ("run_id", "action_id", "status", "required_approver_teams",
+                                                  "approved_by_teams", "executed_by_team")},
+            "commit": lines[0].split()[1][:7], "commit_date": _kst(next(l for l in lines if l.startswith("Date:"))[5:].strip()),
+            "diff": "\n".join(lines[diff_at:])}
+
+
 def corpus_counts() -> dict:
     """시나리오와 문서 구성 표 (실험 설계 구역). 저장소 파일을 센다."""
     scenarios: dict[str, dict[str, int]] = {}
@@ -183,6 +253,7 @@ def build(sources: dict | None = None) -> dict:
     sources = sources or load_sources()
     results = ROOT / sources["results_dir"]
     ext = sources["extraction"]
+    compared = compare(results, sources["final"])
     return {
         "names": names(),
         "metrics": [{"key": key, "label": label, "kind": kind} for key, label, kind in ALL_KEYS],
@@ -191,7 +262,10 @@ def build(sources: dict | None = None) -> dict:
         "dev": run_group(results, sources["dev"]),
         "ablation": run_group(results, sources["ablation"]),
         "pilot": run_group(results, sources["pilot"]),
-        "compare": compare(results, sources["final"]),
+        "compare": compared,
+        "failures": failures(Path(__file__).parent / "failures.yaml", compared),
+        "graph_change": graph_change(results / sources["graph_change"]["folder"],
+                                     results / sources["graph_change"]["extraction"]),
         "extraction": {key: extraction_summary(results / ext[key]) for key in ("final", "dev", "pilot")},
         "highlight": {"rep": ext["highlight_rep"], "folder": f"{sources['results_dir']}/{ext['final']}",
                       "documents": highlight(results / ext["final"], ext["highlight_rep"])},

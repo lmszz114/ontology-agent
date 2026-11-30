@@ -92,7 +92,7 @@ def test_sections_follow_the_design(built):
     for section in ("summary", "design", "compare", "results", "highlight", "graph", "extraction", "retrieval", "safety",
                     "ablation", "pilot", "failures", "checklist"):
         assert f'<section id="{section}">' in html
-    assert html.count("아직 싣지 않았습니다") == 2
+    assert html.count("최종 점검을 마친 뒤 싣습니다") == 1  # 아직 싣지 않은 구역은 점검표 하나다
     assert report_data.SOURCES_PATH.exists()
 
 
@@ -141,3 +141,34 @@ def test_dirty_check_ignores_only_the_report_folder(tmp_path):
     # 폴더 안의 파일을 밖으로 옮겨 스테이징하면 밖에 새 파일이 생긴 것이다
     git("mv", "docs/report/index.html", "elsewhere.html")
     assert dirty_outside("docs/report", tmp_path) is True
+
+
+def test_failure_cases_are_real_failures(built, tmp_path):
+    """실패 사례의 틀린 횟수와 단계는 채점 결과에서 온다. 틀리지 않은 실행을 사례로 적으면 멈춘다."""
+    from eval.report.data import failures
+
+    cases = built["failures"]["cases"]
+    assert len(cases) >= 3
+    by_id = {s["id"]: s for s in built["compare"]["scenarios"]}
+    for case in cases:
+        for run in case["runs"]:
+            graded = {rep: r["grade"]["first_failure"] for rep, r in by_id[case["scenario"]]["runs"][run["config"]].items()}
+            assert run["first_failures"] == graded and any(graded.values())
+    passed = next(s for s in built["compare"]["scenarios"]
+                  if not any(r["grade"]["first_failure"] for r in s["runs"]["구성 C"].values()))
+    fake = tmp_path / "failures.yaml"
+    case = {"id": "F1", "title": "t", "scenario": passed["id"], "config": "구성 C", "analysis": "a"}
+    fake.write_text(yaml.safe_dump({"selection": "x", "cases": [case]}, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(ReportError, match="실패 사례가 아니다"):
+        failures(fake, built["compare"])
+
+
+def test_graph_change_comes_from_the_recorded_run(built):
+    """그래프 반영 전후: 검수 판단, 승인, 변경 내역이 실제 실행 기록과 같다."""
+    change = built["graph_change"]
+    record = json.loads((ROOT / change["folder"] / "3-execute.json").read_text(encoding="utf-8"))
+    recorded = {":".join(key.rsplit(":", 2)[1:]): status for key, (status, _) in record["candidates"].items()}
+    assert {c["id"]: c["status"] for c in change["candidates"]} == recorded
+    assert change["run"]["status"] == record["runs"][0]["status"] == "done"
+    assert set(change["run"]["approved_by_teams"]) == set(change["run"]["required_approver_teams"])
+    assert change["diff"].startswith("diff --git") and "+      - 경매장" in change["diff"]
