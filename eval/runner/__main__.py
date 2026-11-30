@@ -14,6 +14,9 @@
 - --split: 그 세트에서 --org 조직 설정의 시나리오만 돈다. test 세트에는 가상 회사 B의 T7이 섞여 있어 조직마다 따로 돌린다
 - --allow-test: test 세트는 최종 실행(M8)에만 쓴다 (4단계 4-2). 이 옵션 없이는 막는다. 결과를 본 뒤 프롬프트나 코드를
   고쳐 다시 돌리지 않는다. 중간에 끊기면 같은 커밋에서 --resume으로 잇는다 (M8 계획, 사용자 결정)
+- --rank-scoring: 원인 점수에 넣는 요소 (both, prior, change, none). R4 제거 실험이다 (4단계 6장)
+- --models: 모델 파일럿 설정 (eval/pilot/models.yaml의 sonnet, routing). 작업별 모델만 바꾼다 (4단계 2-3)
+  두 옵션은 구성 C의 dev 실행에만 쓴다. test는 본 실험 4개 구성에만 쓴다 (M8 계획 결정 1)
 실행 전에 비용 승인 지점(CLAUDE.md 5장)을 확인한다.
 """
 
@@ -27,9 +30,10 @@ import yaml
 
 from agents.diagnosis.prompts import PROMPT_VERSION
 from agents.diagnosis.run import EXT_CONFIGS, KNOWLEDGE, SEARCH_CONFIGS, _b_settings, prompt_uses, run_scenario
-from common.models import LLM, load_model_config, make_anthropic_client
+from common.models import LLM, make_anthropic_client
 from common.packages import PackageError, load_package
 from common.tracing import Tracer
+from eval.pilot import pilot_model_config, preset_names
 from eval.runner.runner import (
     ROOT,
     RunnerError,
@@ -41,6 +45,7 @@ from eval.runner.runner import (
 )
 from eval.labels import scenario_org
 from eval.validate import load_scenarios
+from mcp_servers.ontology_query.queries import SCORINGS
 from ontology import cext
 from ontology.db import get_driver
 from ontology.load import loaded_seed
@@ -60,7 +65,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--allow-dirty", action="store_true", help="커밋하지 않은 변경이 있어도 돌린다")
     parser.add_argument("--cext-from", help="구성 C-ext의 추출 결과 폴더 (eval/results 아래)")
     parser.add_argument("--allow-test", action="store_true", help="test 세트 실행 (M8 최종 실행에서만)")
+    parser.add_argument("--rank-scoring", default="both", choices=list(SCORINGS),
+                        help="원인 점수에 넣는 요소 (R4 제거 실험, 구성 C와 dev에서만)")
+    parser.add_argument("--models", choices=preset_names(), help="모델 파일럿 설정 (구성 C와 dev에서만)")
     args = parser.parse_args(argv)
+    if (args.rank_scoring != "both" or args.models) and (args.config != "C" or args.split == "test"):
+        # 부가 실험은 구성 C, dev로만 한다 (4단계 2-3, 6장, M8 계획 결정 1). test는 본 실험 4개 구성에만 쓴다
+        parser.error("--rank-scoring과 --models는 구성 C의 dev 실행에만 쓴다")
     if (args.config in EXT_CONFIGS) != bool(args.cext_from):
         parser.error("--cext-from은 구성 C-ext에만, C-ext에는 반드시 준다")
     if args.split == "test" and not args.allow_test:
@@ -101,6 +112,10 @@ def prepare(args: argparse.Namespace):
     seed = seed_hash(package.seed)
     expected = {"config": args.config, "org": args.org, "split": split, "prompt_version": PROMPT_VERSION,
                 "git_commit": git.commit, "git_dirty": git.dirty, "seed_hash": seed, "package": package.record()}
+    if split == "test" and (args.rank_scoring != "both" or args.models):
+        raise RunnerError("부가 실험(--rank-scoring, --models)은 dev로만 한다")
+    # 부가 실험의 조건. 기본값(both, 파일럿 없음)도 적어 본 실험 결과와 한 폴더에 섞이지 않게 한다
+    expected |= {"rank_scoring": args.rank_scoring, "model_preset": args.models}
     if args.cext_from:
         check_cext(args, out, split)
         expected["cext_from"] = Path(args.cext_from).as_posix()
@@ -194,7 +209,7 @@ async def main_async(args: argparse.Namespace) -> int:
                 raise RunnerError(str(exc)) from exc
             index_info = {"corpus_hash": meta["corpus_hash"], "model": meta["model"]}
         tracer = Tracer.from_env()
-        llm = LLM(load_model_config(args.org), tracer, make_anthropic_client())
+        llm = LLM(pilot_model_config(args.org, args.models), tracer, make_anthropic_client())
         try:
             # 반복마다 그 반복의 그래프로 돈다. C와 A는 반복 구분 없이 같은 그래프다
             for rep in sorted({r for r, _ in todo}):
@@ -206,8 +221,10 @@ async def main_async(args: argparse.Namespace) -> int:
 
                 async def run_one(scenario: dict, path: Path, info=graph_info) -> dict:
                     result = await run_scenario(scenario, path, config=args.config, org=args.org, tracer=tracer,
-                                                llm=llm, driver=driver, neo4j_uri=uri)
+                                                llm=llm, driver=driver, neo4j_uri=uri,
+                                                rank_scoring=args.rank_scoring)
                     result["run"]["package"] = package_record
+                    result["run"]["model_preset"] = args.models
                     if index_info:
                         # 검색 색인: 조각 목록 해시와 임베딩 모델 (채점기가 지금 문서로 같은 해시가 나오는지 본다)
                         result["run"]["retrieval_index"] = index_info

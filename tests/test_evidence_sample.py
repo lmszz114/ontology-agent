@@ -53,3 +53,17 @@ def test_missing_or_empty_rep_stops(tmp_path):
     (tmp_path / "r1").mkdir()
     with pytest.raises(SystemExit):
         load_rep(tmp_path, "r1")
+
+
+def test_split_comes_from_the_extraction_run(tmp_path):
+    """표본의 단락은 추출한 문서 세트의 원문에서 찾는다. test 추출 결과도 받는다 (M8 최종 실행 뒤)."""
+    import pytest
+
+    from eval.grader.evidence_sample import run_split
+
+    assert run_split(EXTRACT_DEV) == "dev"
+    (tmp_path / "run.yaml").write_text("split: test\n", encoding="utf-8")
+    assert run_split(tmp_path) == "test"
+    (tmp_path / "run.yaml").write_text("org: org-a\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        run_split(tmp_path)

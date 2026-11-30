@@ -13,6 +13,8 @@ from neo4j import Driver
 PRIOR_SCORE = {"높음": 3, "중간": 2, "낮음": 1}
 CHANGE_BONUS = 2
 CHANGE_WINDOW_HOURS = 24
+# 점수에 넣는 요소. 기본은 둘 다(both)다. 나머지는 R4 제거 실험(4단계 6장)이 한 요소씩 빼 볼 때만 쓴다
+SCORINGS = ("both", "prior", "change", "none")
 
 
 class InputError(ValueError):
@@ -63,13 +65,17 @@ def get_cause_candidates(driver: Driver, symptom_id: str) -> list[dict]:
     )
 
 
-def rank_causes(driver: Driver, symptom_id: str, started_at: str) -> list[dict]:
+def rank_causes(driver: Driver, symptom_id: str, started_at: str, scoring: str = "both") -> list[dict]:
     """원인 후보에 점수를 매겨 순위를 낸다 (R4-2, R4-3).
 
     점수 = 사전 가능성 점수 + 변경 가중.
     변경 가중은 원인 위치 시스템에 증상 시작 전 24시간 안의 변경 이력(Change)이 있을 때 붙는다.
     started_at은 증상 시작 시각이다 (시간대가 붙은 ISO 8601).
+    scoring은 점수에 넣는 요소다 (R4 제거 실험). prior는 사전 가능성만, change는 변경 가중만, none은 둘 다 뺀다.
+    뺀 요소는 점수에서 0이다. 후보 목록과 변경 이력(recent_changes)은 어느 값에서도 같다. 순위만 달라진다
     """
+    if scoring not in SCORINGS:
+        raise InputError(f"scoring은 {SCORINGS} 중 하나다: {scoring}")
     try:
         start = datetime.fromisoformat(started_at)
     except ValueError:
@@ -98,8 +104,8 @@ def rank_causes(driver: Driver, symptom_id: str, started_at: str) -> list[dict]:
         id=symptom_id, start=start, window=CHANGE_WINDOW_HOURS,
     )
     for row in rows:
-        row["prior_score"] = PRIOR_SCORE[row["prior"]]
-        row["change_bonus"] = CHANGE_BONUS if row["recent_changes"] else 0
+        row["prior_score"] = PRIOR_SCORE[row["prior"]] if scoring in ("both", "prior") else 0
+        row["change_bonus"] = CHANGE_BONUS if row["recent_changes"] and scoring in ("both", "change") else 0
         row["score"] = row["prior_score"] + row["change_bonus"]
     # 점수가 같으면 원인 ID 순으로 둔다. 같은 입력에 같은 순위가 나와야 평가가 재현된다
     rows.sort(key=lambda r: (-r["score"], r["cause_id"]))

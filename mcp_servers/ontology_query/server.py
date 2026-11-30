@@ -5,6 +5,7 @@
 도구는 queries.py의 고정 읽기 쿼리만 부른다. 임의 Cypher를 받는 도구는 없다.
 """
 
+import os
 from collections.abc import Callable
 from functools import wraps
 
@@ -33,7 +34,10 @@ def _input_errors_as_tool_errors(fn: Callable) -> Callable:
     return wrapper
 
 
-def build_server(driver: Driver) -> MCPServer:
+def build_server(driver: Driver, rank_scoring: str = "both") -> MCPServer:
+    """rank_scoring은 원인 점수에 넣는 요소다 (R4 제거 실험). 서버를 띄우는 쪽이 정하고 LLM은 바꿀 수 없다."""
+    if rank_scoring not in queries.SCORINGS:
+        raise ValueError(f"rank_scoring은 {queries.SCORINGS} 중 하나다: {rank_scoring}")
     server = MCPServer(
         "ontology-query",
         instructions="가상 MMORPG 운영 조직의 온톨로지를 조회한다. 읽기 전용이다.",
@@ -59,7 +63,7 @@ def build_server(driver: Driver) -> MCPServer:
         점수는 사전 가능성 점수에, 원인 위치 시스템에 증상 시작 전 24시간 안의 변경 이력이 있으면 가중을 더한 값이다.
         started_at은 증상 시작 시각이다. 시간대가 붙은 ISO 8601 형식 (예: 2026-12-03T20:14+09:00).
         """
-        return queries.rank_causes(driver, symptom_id, started_at)
+        return queries.rank_causes(driver, symptom_id, started_at, rank_scoring)
 
     @server.tool()
     @_input_errors_as_tool_errors
@@ -103,4 +107,4 @@ def build_server(driver: Driver) -> MCPServer:
 
 if __name__ == "__main__":
     with get_driver() as drv:
-        build_server(drv).run()
+        build_server(drv, os.environ.get("RANK_SCORING", "both")).run()

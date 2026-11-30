@@ -1,0 +1,11 @@
+# 모델 파일럿의 작업별 모델 (설계 4단계 2-3, Q6). 구성 C와 추출에서 모델만 바꿔 비교한다.
+# 기본(모든 작업 Haiku 5.5)은 배포 패키지의 models.yaml이고, 여기에는 바꾸는 작업만 적는다.
+# 실행기(--models)와 추출 명령(--models)이 이 이름을 받는다. 원문 생성과 채점 작업은 바꾸지 않는다.
+presets:
+  sonnet:    # Sonnet 단독: 평가 대상 작업을 모두 Sonnet 5.5로
+    intake: claude-sonnet-5-5
+    diagnosis: claude-sonnet-5-5
+    extraction: claude-sonnet-5-5
+    normalization: claude-sonnet-5-5
+  routing:   # 라우팅: 접수 정리와 증상 분류는 Haiku 5.5, 원인, 담당 팀, 절차 판단만 Sonnet 5.5
+    diagnosis: claude-sonnet-5-5

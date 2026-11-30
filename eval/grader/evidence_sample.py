@@ -10,7 +10,8 @@
 표본은 관계 종류마다 돌아가며 고른다(정해진 난수 씨앗). 판정 모델에는 문서 정답(설계표)을 주지 않는다. 근거 문장과 그
 문장이 든 단락만 준다. 별칭 후보는 코드가 이름 정규화 결과로 만든 후보라 근거 문장이 이름이 나온 문장일 뿐이다(5단계 5장).
 그래서 별칭은 "그 이름이 그 대상을 가리키는지"를 묻는다.
-dev 문서 추출 결과만 쓴다 (4단계 4-2).
+dev와 test 추출 결과를 모두 받는다. test 추출 결과는 최종 실행(M8)이 끝난 뒤에만 본다 (4단계 4-2). 본 결과로 추출
+프롬프트를 고치지 않는다.
 """
 
 import argparse
@@ -53,10 +54,15 @@ SCHEMA = {
 }
 
 
+def run_split(folder: Path) -> str:
+    """추출 결과의 문서 세트. 표본의 단락을 이 세트의 문서 원문에서 찾는다."""
+    split = yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8")).get("split")
+    if split not in ("dev", "test"):
+        raise SystemExit(f"{folder}: 추출 결과의 문서 세트를 알 수 없다 (split={split})")
+    return split
+
+
 def load_rep(folder: Path, rep: str) -> list[dict]:
-    run = yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8"))
-    if run.get("split") != "dev":
-        raise SystemExit(f"{folder}: dev 문서 추출 결과만 쓴다 (split={run.get('split')})")
     if not (folder / rep).is_dir():
         raise SystemExit(f"{folder / rep}: 반복 폴더가 없다")
     out = []
@@ -149,7 +155,8 @@ def main(argv=None) -> int:
     parser.add_argument("--org", default="org-a")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
-    docs = {d["id"]: document_fields(d)["text"] for d in load_plan() if d["split"] == "dev"}
+    split = run_split(Path(args.folder))
+    docs = {d["id"]: document_fields(d)["text"] for d in load_plan() if d["split"] == split}
     picked = sample(load_rep(Path(args.folder), args.rep), args.n)
     prompts = [prompt(c, docs) for c in picked]
     if args.dry_run:
@@ -186,7 +193,7 @@ def main(argv=None) -> int:
     by_rel = defaultdict(lambda: {v: 0 for v in VERDICTS})
     for r in rows:
         by_rel[r["relation"]][r["verdict"]] += 1
-    out = {"folder": args.folder, "rep": args.rep, "prompt_version": PROMPT_VERSION, "seed": SEED, "n": len(rows),
+    out = {"folder": args.folder, "rep": args.rep, "split": split, "prompt_version": PROMPT_VERSION, "seed": SEED, "n": len(rows),
            "summary": summary, "by_relation": dict(by_rel), "total_cost_usd": round(total, 5), "samples": rows}
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)

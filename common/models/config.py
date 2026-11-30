@@ -5,7 +5,7 @@
 """
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import yaml
@@ -163,6 +163,16 @@ class ModelConfig:
             raise PricingError(f"단가가 없는 모델이다: {missing}")
         return {"checked": str(self.price_file["checked"]), "source": self.price_file["source"],
                 "models": {m: self.price_file["models"][m] for m in models}}
+
+    def with_tasks(self, overrides: dict[str, str]) -> "ModelConfig":
+        """작업 몇 개의 모델만 바꾼 설정 (모델 파일럿, 4단계 2-3). 모르는 작업과 단가가 없는 모델은 거부한다."""
+        unknown = set(overrides) - set(self.tasks)
+        if unknown:
+            raise ModelConfigError(f"정의되지 않은 작업이다: {sorted(unknown)}")
+        for task, model in overrides.items():
+            if model not in self.prices:
+                raise ModelConfigError(f"{task}의 모델 {model!r}에 단가가 없다")
+        return replace(self, tasks=self.tasks | overrides)
 
     def model_for(self, task: str) -> str:
         if task not in self.tasks:

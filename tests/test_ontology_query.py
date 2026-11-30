@@ -239,3 +239,32 @@ def test_get_procedure_and_catalogs(db):
     assert queries.get_procedure(db, "P5")["human_only"] is True
     assert len(queries.get_systems(db)) == 22
     assert queries.get_evidence_tools(db)["query_mailbox_log"] == "E02"
+
+
+def test_rank_causes_scoring_drops_one_factor(db, changes):
+    """R4 제거 실험 (4단계 6장): 뺀 요소는 점수에서 0이다. 후보와 변경 이력은 그대로고 순위만 달라진다."""
+    changes("__test_1", "SY12", "2026-12-03T10:00+09:00", kind="product_config")
+    both = queries.rank_causes(db, "S1", STARTED_AT)
+    assert both == queries.rank_causes(db, "S1", STARTED_AT, "both")
+    order = {s: [(r["cause_id"], r["score"]) for r in queries.rank_causes(db, "S1", STARTED_AT, s)]
+             for s in queries.SCORINGS}
+    assert order["both"] == [("C02", 3), ("C03", 3), ("C01", 2)]
+    assert order["prior"] == [("C02", 3), ("C01", 2), ("C03", 1)]
+    assert order["change"] == [("C03", 2), ("C01", 0), ("C02", 0)]
+    assert order["none"] == [("C01", 0), ("C02", 0), ("C03", 0)]  # 점수가 같으면 원인 ID 순
+    for scoring in queries.SCORINGS:
+        rows = queries.rank_causes(db, "S1", STARTED_AT, scoring)
+        assert {r["cause_id"]: r["recent_changes"] for r in rows} == {r["cause_id"]: r["recent_changes"] for r in both}
+    with pytest.raises(queries.InputError, match="scoring"):
+        queries.rank_causes(db, "S1", STARTED_AT, "prior+change")
+
+
+def test_server_scoring_is_fixed_by_the_caller(db):
+    """원인 점수 요소는 서버를 띄우는 쪽이 정한다. 도구 입력에는 없어 LLM이 바꿀 수 없다."""
+    from mcp_servers.ontology_query.server import build_server
+
+    with pytest.raises(ValueError, match="rank_scoring"):
+        build_server(db, "nothing")
+    import inspect
+
+    assert "scoring" not in inspect.signature(build_server(db, "none")._tool_manager.get_tool("rank_causes").fn).parameters
