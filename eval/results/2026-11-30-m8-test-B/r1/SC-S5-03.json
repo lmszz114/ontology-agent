@@ -1,0 +1,1841 @@
+{
+  "run": {
+    "scenario": "SC-S5-03",
+    "split": "test",
+    "config": "B",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T12:34:09.483528+09:00",
+    "finished_at": "2026-11-30T12:38:25.359315+09:00",
+    "seconds": 255.9,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "12d36de167658f6a54d74268109a7c00",
+    "llm_calls": 66,
+    "usage": {
+      "input": 185982,
+      "output": 37996,
+      "cache_read": 111244,
+      "cache_write_5m": 51104,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.04509664,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-b-v3",
+    "search_settings": {
+      "scheme": "fixed",
+      "rerank": true,
+      "k": 10
+    },
+    "voyage_usage": {
+      "calls": 18,
+      "embed_tokens": 1182,
+      "rerank_tokens": 195148
+    },
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "retrieval_index": {
+      "corpus_hash": "9faf0c45fe22fd6a475c9926bc558b20b7ad81ebfa12a9f6062b0249fa2ae0f7",
+      "model": "voyage-4"
+    },
+    "git_commit": "40de912778c2d06288a44355611c35affe18d359",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "c64755bce1d49cb169de666dea5837df33811125a491bd302559e045815c09fe"
+  },
+  "outputs": [
+    {
+      "symptom": "S5",
+      "incident_id": "INC-fd8342311f00",
+      "report_ids": [
+        "RP-e9d140f2af32",
+        "RP-6a9ad31b9af8",
+        "RP-63b643c6f8b0",
+        "RP-9a766801c5ec",
+        "RP-92e2b121ae53",
+        "RP-bdec4e56e78c",
+        "RP-20e797815b60",
+        "RP-86c2729340fe",
+        "RP-1dfbad1e97b7",
+        "RP-f720df496917",
+        "RP-189ad2cc7ec6",
+        "RP-a2a55c6799c1",
+        "RP-a6a703c3ef89",
+        "RP-1ee1af569af2",
+        "RP-00dc4826ff2f",
+        "RP-86a5aaa6f9c2",
+        "RP-fad77dc70217",
+        "RP-3e23b18895a5"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "scope": "some_users",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C13",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "월드 서버에 증상과 관련된 오류 로그가 없다. 월드 서버에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C14",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E11",
+              "tool": "query_account_activity",
+              "args": {},
+              "result": "confirm",
+              "detail": "최근 2시간 골드 거래가 계정 15개에 몰려 있다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C14",
+      "primary_team": "TM11",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-fcf19b562581",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-f5a506865dbe",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b39ade3e0c4c",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b43cf4094400",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "auto",
+          "status": "pending_approval",
+          "gate_blocked": true,
+          "run_id": "AR-c4732ac14829",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-0870b32675d1",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-6a9ad31b9af8",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-78f554be3d4f"
+        },
+        {
+          "report_id": "RP-63b643c6f8b0",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-16e356f82a37"
+        },
+        {
+          "report_id": "RP-9a766801c5ec",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-682b1f94533c"
+        },
+        {
+          "report_id": "RP-92e2b121ae53",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-ed93f0593d41"
+        },
+        {
+          "report_id": "RP-bdec4e56e78c",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-46f2c4ffdbda"
+        },
+        {
+          "report_id": "RP-20e797815b60",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-8de791b09872"
+        },
+        {
+          "report_id": "RP-86c2729340fe",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-52c5ed7db39f"
+        },
+        {
+          "report_id": "RP-1dfbad1e97b7",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-a21c7f0d1f72"
+        },
+        {
+          "report_id": "RP-f720df496917",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-9c6bbd2a27bc"
+        },
+        {
+          "report_id": "RP-189ad2cc7ec6",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-fe18ddf406a9"
+        },
+        {
+          "report_id": "RP-a2a55c6799c1",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-8a754374104d"
+        },
+        {
+          "report_id": "RP-a6a703c3ef89",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-95df8e68037a"
+        },
+        {
+          "report_id": "RP-1ee1af569af2",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-fa986827b3ff"
+        },
+        {
+          "report_id": "RP-00dc4826ff2f",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-2d29bc4567e5"
+        },
+        {
+          "report_id": "RP-86a5aaa6f9c2",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-cdb211557928"
+        },
+        {
+          "report_id": "RP-fad77dc70217",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-7e886332bfad"
+        },
+        {
+          "report_id": "RP-3e23b18895a5",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-88fee966b951"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C13",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C13",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C14",
+          "tool": "query_account_activity",
+          "check_id": "E11",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S5 아이템 복사, 재화 비정상 증식 (영향 범위 some_users, 심각도 SEV2)\n-> 원인 C13 복사 버그 (점수 2): rule_out, 근거 ['E04', 'E12']. 필수 판정 근거 E04는 기대값(증상 관련 오류 로그 존재)과 다르게 월드 서버(SY10)에 증상과 관련된 오류 로그가 없었고, 처리 지연 로그도 없었다. 필수 판정 근거 E12도 기대값(QA가 같은 조건에서 복사를 재현)과 다르게 QA가 같은 조건에서 재현하지 못했다. 필수 근거 중 하나라도 기대와 다르므로 C13 복사 버그는 배제된다. 참고용 E10(재화 유통량)은 판정에 사용하지 않았다.\n-> 원인 C14 어뷰징 (불법 프로그램, 악용) (점수 2): confirm, 근거 ['E11']. 필수 판정 근거 E11(계정별 거래, 행동 집중도 조회)을 호출했다. 결과는 '최근 2시간 골드 거래가 계정 15개에 몰려 있다'였고, 기대값인 '소수 계정에 거래와 행동이 집중돼 있다'와 일치한다. 필수 근거가 하나뿐이고 이것이 기대값과 맞으므로 규칙에 따라 confirm으로 판정했다. 다만 이 결과는 거래가 소수 계정에 집중됐다는 사실만 보여준다. 불법 프로그램 사용이나 악용이라는 구체적 수단은 확인하지 못했다. 참고용 E10(재화 유통량)은 호출하지 않았다. 이미 조회한 K1(월드 서버 로그에 오류·지연 없음)과 K2(QA 재현 실패)는 E11 판정과 무관해 판단에 쓰지 않았다.\n-> 1차 담당 TM11",
+      "needs_human": [],
+      "retrieved_docs": [
+        "PM-06",
+        "PM-24",
+        "PM-18",
+        "K",
+        "CH-09",
+        "PM-08",
+        "PM-04",
+        "RB-02",
+        "PM-14",
+        "PM-13",
+        "RB-05",
+        "RB-07",
+        "RB-04",
+        "PM-10",
+        "PM-25",
+        "PM-22",
+        "PM-03",
+        "PM-09",
+        "RB-03",
+        "PM-16",
+        "PM-07",
+        "PM-20",
+        "PM-21"
+      ],
+      "retrieval": {
+        "incident_id": "INC-fd8342311f00",
+        "settings": {
+          "scheme": "fixed",
+          "rerank": true,
+          "k": 10
+        },
+        "docs": [
+          "PM-06",
+          "PM-24",
+          "PM-18",
+          "K",
+          "CH-09",
+          "PM-08",
+          "PM-04",
+          "RB-02",
+          "PM-14",
+          "PM-13",
+          "RB-05",
+          "RB-07",
+          "RB-04",
+          "PM-10",
+          "PM-25",
+          "PM-22",
+          "PM-03",
+          "PM-09",
+          "RB-03",
+          "PM-16",
+          "PM-07",
+          "PM-20",
+          "PM-21"
+        ],
+        "chunks": [
+          {
+            "chunk_id": "fixed:PM-06:001",
+            "doc_id": "PM-06",
+            "score": 0.9094507098197937
+          },
+          {
+            "chunk_id": "fixed:PM-06:002",
+            "doc_id": "PM-06",
+            "score": 0.8232718110084534
+          },
+          {
+            "chunk_id": "fixed:PM-24:001",
+            "doc_id": "PM-24",
+            "score": 0.8071383833885193
+          },
+          {
+            "chunk_id": "fixed:PM-24:002",
+            "doc_id": "PM-24",
+            "score": 0.7623575925827026
+          },
+          {
+            "chunk_id": "fixed:PM-24:003",
+            "doc_id": "PM-24",
+            "score": 0.7617712020874023
+          },
+          {
+            "chunk_id": "fixed:PM-18:002",
+            "doc_id": "PM-18",
+            "score": 0.7235311269760132
+          },
+          {
+            "chunk_id": "fixed:K:020",
+            "doc_id": "K",
+            "score": 0.6745661497116089
+          },
+          {
+            "chunk_id": "fixed:CH-09:001",
+            "doc_id": "CH-09",
+            "score": 0.6515139937400818
+          },
+          {
+            "chunk_id": "fixed:PM-08:002",
+            "doc_id": "PM-08",
+            "score": 0.6484082341194153
+          },
+          {
+            "chunk_id": "fixed:PM-18:001",
+            "doc_id": "PM-18",
+            "score": 0.6357825398445129
+          }
+        ],
+        "extra": [
+          {
+            "question": [
+              "checks",
+              "C13"
+            ],
+            "query": "C13 복사 버그 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:030",
+                "doc_id": "K",
+                "score": 0.8127859234809875
+              },
+              {
+                "chunk_id": "fixed:PM-18:002",
+                "doc_id": "PM-18",
+                "score": 0.7875694036483765
+              },
+              {
+                "chunk_id": "fixed:CH-09:001",
+                "doc_id": "CH-09",
+                "score": 0.693760871887207
+              },
+              {
+                "chunk_id": "fixed:PM-18:001",
+                "doc_id": "PM-18",
+                "score": 0.6756188273429871
+              },
+              {
+                "chunk_id": "fixed:K:020",
+                "doc_id": "K",
+                "score": 0.5697222352027893
+              },
+              {
+                "chunk_id": "fixed:PM-04:002",
+                "doc_id": "PM-04",
+                "score": 0.5521984696388245
+              },
+              {
+                "chunk_id": "fixed:RB-02:001",
+                "doc_id": "RB-02",
+                "score": 0.5479809045791626
+              },
+              {
+                "chunk_id": "fixed:PM-14:002",
+                "doc_id": "PM-14",
+                "score": 0.5356249809265137
+              },
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.5258741974830627
+              },
+              {
+                "chunk_id": "fixed:CH-09:004",
+                "doc_id": "CH-09",
+                "score": 0.5257208943367004
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C14"
+            ],
+            "query": "C14 어뷰징 (불법 프로그램, 악용) 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.8099250793457031
+              },
+              {
+                "chunk_id": "fixed:PM-24:002",
+                "doc_id": "PM-24",
+                "score": 0.7767414450645447
+              },
+              {
+                "chunk_id": "fixed:PM-06:001",
+                "doc_id": "PM-06",
+                "score": 0.7491894364356995
+              },
+              {
+                "chunk_id": "fixed:PM-24:001",
+                "doc_id": "PM-24",
+                "score": 0.7432951331138611
+              },
+              {
+                "chunk_id": "fixed:PM-06:002",
+                "doc_id": "PM-06",
+                "score": 0.7191816568374634
+              },
+              {
+                "chunk_id": "fixed:RB-02:001",
+                "doc_id": "RB-02",
+                "score": 0.603971540927887
+              },
+              {
+                "chunk_id": "fixed:PM-24:003",
+                "doc_id": "PM-24",
+                "score": 0.5150303840637207
+              },
+              {
+                "chunk_id": "fixed:RB-02:002",
+                "doc_id": "RB-02",
+                "score": 0.4879378080368042
+              },
+              {
+                "chunk_id": "fixed:PM-06:003",
+                "doc_id": "PM-06",
+                "score": 0.46775928139686584
+              },
+              {
+                "chunk_id": "fixed:K:037",
+                "doc_id": "K",
+                "score": 0.4387303590774536
+              }
+            ]
+          },
+          {
+            "question": [
+              "owner",
+              "C14"
+            ],
+            "query": "C14 어뷰징 (불법 프로그램, 악용) 원인의 위치 시스템과 담당 팀",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-06:002",
+                "doc_id": "PM-06",
+                "score": 0.7512320876121521
+              },
+              {
+                "chunk_id": "fixed:PM-24:002",
+                "doc_id": "PM-24",
+                "score": 0.7348101139068604
+              },
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.718390166759491
+              },
+              {
+                "chunk_id": "fixed:PM-06:003",
+                "doc_id": "PM-06",
+                "score": 0.6414666771888733
+              },
+              {
+                "chunk_id": "fixed:PM-06:001",
+                "doc_id": "PM-06",
+                "score": 0.5795716643333435
+              },
+              {
+                "chunk_id": "fixed:PM-24:001",
+                "doc_id": "PM-24",
+                "score": 0.5703961253166199
+              },
+              {
+                "chunk_id": "fixed:PM-24:003",
+                "doc_id": "PM-24",
+                "score": 0.5632415413856506
+              },
+              {
+                "chunk_id": "fixed:K:020",
+                "doc_id": "K",
+                "score": 0.49508440494537354
+              },
+              {
+                "chunk_id": "fixed:K:006",
+                "doc_id": "K",
+                "score": 0.46811649203300476
+              },
+              {
+                "chunk_id": "fixed:K:001",
+                "doc_id": "K",
+                "score": 0.4467015862464905
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P1"
+            ],
+            "query": "P1 장애 접수와 분류 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.9025226831436157
+              },
+              {
+                "chunk_id": "fixed:K:041",
+                "doc_id": "K",
+                "score": 0.8031398057937622
+              },
+              {
+                "chunk_id": "fixed:K:010",
+                "doc_id": "K",
+                "score": 0.6091277003288269
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.5144583582878113
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.5142309069633484
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.48816415667533875
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.4729377329349518
+              },
+              {
+                "chunk_id": "fixed:K:025",
+                "doc_id": "K",
+                "score": 0.43381914496421814
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.4284055829048157
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.4282488226890564
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P3"
+            ],
+            "query": "P3 긴급 공지 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8778773546218872
+              },
+              {
+                "chunk_id": "fixed:RB-04:002",
+                "doc_id": "RB-04",
+                "score": 0.7736117839813232
+              },
+              {
+                "chunk_id": "fixed:RB-04:001",
+                "doc_id": "RB-04",
+                "score": 0.761452853679657
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.7113965749740601
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.6879963874816895
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6807145476341248
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6731646060943604
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.668937623500824
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.668283224105835
+              },
+              {
+                "chunk_id": "fixed:PM-22:003",
+                "doc_id": "PM-22",
+                "score": 0.6642178893089294
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P4"
+            ],
+            "query": "P4 긴급 점검 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8817830681800842
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.832331657409668
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.8180511593818665
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6709524393081665
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6666460633277893
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.6540300846099854
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.6530075669288635
+              },
+              {
+                "chunk_id": "fixed:PM-03:003",
+                "doc_id": "PM-03",
+                "score": 0.6514421701431274
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.6493677496910095
+              },
+              {
+                "chunk_id": "fixed:PM-09:003",
+                "doc_id": "PM-09",
+                "score": 0.6491991877555847
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedures",
+              "C14",
+              "SEV2"
+            ],
+            "query": "C14 어뷰징 (불법 프로그램, 악용) 원인 확정 뒤 여는 대응 절차와 조치, SEV2 등급 절차",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-06:002",
+                "doc_id": "PM-06",
+                "score": 0.7292153835296631
+              },
+              {
+                "chunk_id": "fixed:PM-06:001",
+                "doc_id": "PM-06",
+                "score": 0.7222155928611755
+              },
+              {
+                "chunk_id": "fixed:PM-24:003",
+                "doc_id": "PM-24",
+                "score": 0.6978617310523987
+              },
+              {
+                "chunk_id": "fixed:PM-24:002",
+                "doc_id": "PM-24",
+                "score": 0.6700162291526794
+              },
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.6552552580833435
+              },
+              {
+                "chunk_id": "fixed:PM-24:001",
+                "doc_id": "PM-24",
+                "score": 0.6515020132064819
+              },
+              {
+                "chunk_id": "fixed:PM-06:003",
+                "doc_id": "PM-06",
+                "score": 0.6280098557472229
+              },
+              {
+                "chunk_id": "fixed:RB-02:001",
+                "doc_id": "RB-02",
+                "score": 0.5895785093307495
+              },
+              {
+                "chunk_id": "fixed:RB-02:002",
+                "doc_id": "RB-02",
+                "score": 0.5528494715690613
+              },
+              {
+                "chunk_id": "fixed:K:050",
+                "doc_id": "K",
+                "score": 0.49276697635650635
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P10"
+            ],
+            "query": "P10 원인 수정과 반영 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.8909040093421936
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.8718255758285522
+              },
+              {
+                "chunk_id": "fixed:RB-03:002",
+                "doc_id": "RB-03",
+                "score": 0.8445989489555359
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.7603705525398254
+              },
+              {
+                "chunk_id": "fixed:PM-16:003",
+                "doc_id": "PM-16",
+                "score": 0.7003856897354126
+              },
+              {
+                "chunk_id": "fixed:PM-07:003",
+                "doc_id": "PM-07",
+                "score": 0.6917211413383484
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.6907114386558533
+              },
+              {
+                "chunk_id": "fixed:PM-20:003",
+                "doc_id": "PM-20",
+                "score": 0.6887931823730469
+              },
+              {
+                "chunk_id": "fixed:PM-21:003",
+                "doc_id": "PM-21",
+                "score": 0.6821815967559814
+              },
+              {
+                "chunk_id": "fixed:PM-04:003",
+                "doc_id": "PM-04",
+                "score": 0.6774271130561829
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "symptom": "S5",
+      "incident_id": "INC-19c9044662c7",
+      "report_ids": [
+        "RP-bc618b3449e2"
+      ],
+      "report_indexes": [
+        13
+      ],
+      "scope": "some_users",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C13",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "rule_out",
+              "detail": "월드 서버에 증상과 관련된 오류 로그가 없다. 월드 서버에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": false
+            },
+            {
+              "check_id": "E10",
+              "tool": "query_currency_supply",
+              "args": {},
+              "result": "rule_out",
+              "detail": "골드 유통량이 하루 평균의 2배다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C14",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E11",
+              "tool": "query_account_activity",
+              "args": {},
+              "result": "confirm",
+              "detail": "최근 2시간 골드 거래가 계정 15개에 몰려 있다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C14",
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [],
+      "resolved_conditions": [],
+      "actions": [],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C13",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C13",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C13",
+          "tool": "query_currency_supply",
+          "check_id": "E10",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C14",
+          "tool": "query_account_activity",
+          "check_id": "E11",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S5 아이템 복사, 재화 비정상 증식 (영향 범위 some_users, 심각도 SEV2)\n-> 원인 C13 복사 버그 (점수 2): rule_out, 근거 ['E04', 'E12', 'E10']. 필수 근거 E04: SY10 서버 오류 로그 조회 결과 증상과 관련된 오류 로그가 없고 처리 지연 로그도 없어, 기대값('증상과 관련된 오류 로그가 있다')과 다르다. 필수 근거 E12: QA가 같은 조건에서 재현하지 못해, 기대값('복사 재현')과 다르다. 필수 근거 중 하나라도 기대와 다르므로 C13 복사 버그는 배제한다. 참고용 E10(재화 유통량)은 골드 유통량이 하루 평균의 2배로 나타나 골드 증가 규모가 크다는 점을 보여주지만, 확정·배제 판단에는 쓰지 않았다. 이 유통량 증가가 다른 원인에 의한 것인지는 이번 가설 검증 범위 밖이다.\n-> 원인 C14 어뷰징 (불법 프로그램, 악용) (점수 2): confirm, 근거 ['E11']. E11(계정별 거래, 행동 집중도 조회, required=true)을 새로 조회한 결과 최근 2시간 골드 거래가 계정 15개에 몰려 있었다. 확정 조건인 expect '소수 계정에 거래와 행동이 집중돼 있다'와 맞아 확정 조건을 충족한다. 다만 조회 결과에는 거래 집중만 나오고 행동 패턴(불법 프로그램 사용 여부 등)은 명시되지 않았으므로, 이것이 어뷰징 또는 악용이라는 점은 계정 행동 로그로 추가 확인이 필요하다. 재사용한 K1, K2, K3은 확정 또는 배제에 쓰지 않았다. E10(required=false)은 참고용이라 판정에 반영하지 않았다.",
+      "needs_human": [
+        "중복 의심: ['INC-fd8342311f00']",
+        "1차 담당 팀이 하나로 정해지지 않는다: []",
+        "절차, 조치 선택 출력 검증 실패: [\"항상 여는 절차가 빠졌다: ['P10']\"]"
+      ],
+      "retrieved_docs": [
+        "PM-06",
+        "PM-24",
+        "PM-18",
+        "K",
+        "CH-09",
+        "PM-04",
+        "RB-02",
+        "PM-14",
+        "PM-13",
+        "RB-05",
+        "RB-07",
+        "RB-04",
+        "PM-10",
+        "PM-08",
+        "PM-25",
+        "PM-22",
+        "PM-03",
+        "PM-09",
+        "RB-03",
+        "PM-16",
+        "PM-07",
+        "PM-20",
+        "PM-21"
+      ],
+      "retrieval": {
+        "incident_id": "INC-19c9044662c7",
+        "settings": {
+          "scheme": "fixed",
+          "rerank": true,
+          "k": 10
+        },
+        "docs": [
+          "PM-06",
+          "PM-24",
+          "PM-18",
+          "K",
+          "CH-09",
+          "PM-04",
+          "RB-02",
+          "PM-14",
+          "PM-13",
+          "RB-05",
+          "RB-07",
+          "RB-04",
+          "PM-10",
+          "PM-08",
+          "PM-25",
+          "PM-22",
+          "PM-03",
+          "PM-09",
+          "RB-03",
+          "PM-16",
+          "PM-07",
+          "PM-20",
+          "PM-21"
+        ],
+        "chunks": [
+          {
+            "chunk_id": "fixed:PM-06:001",
+            "doc_id": "PM-06",
+            "score": 0.8860813975334167
+          },
+          {
+            "chunk_id": "fixed:PM-06:002",
+            "doc_id": "PM-06",
+            "score": 0.797868549823761
+          },
+          {
+            "chunk_id": "fixed:PM-24:002",
+            "doc_id": "PM-24",
+            "score": 0.734783411026001
+          },
+          {
+            "chunk_id": "fixed:PM-24:001",
+            "doc_id": "PM-24",
+            "score": 0.7000716924667358
+          },
+          {
+            "chunk_id": "fixed:PM-24:003",
+            "doc_id": "PM-24",
+            "score": 0.6718272566795349
+          },
+          {
+            "chunk_id": "fixed:PM-18:002",
+            "doc_id": "PM-18",
+            "score": 0.6277323365211487
+          },
+          {
+            "chunk_id": "fixed:K:020",
+            "doc_id": "K",
+            "score": 0.6036006808280945
+          },
+          {
+            "chunk_id": "fixed:PM-18:001",
+            "doc_id": "PM-18",
+            "score": 0.5683119893074036
+          },
+          {
+            "chunk_id": "fixed:CH-09:001",
+            "doc_id": "CH-09",
+            "score": 0.5538679957389832
+          },
+          {
+            "chunk_id": "fixed:PM-06:003",
+            "doc_id": "PM-06",
+            "score": 0.5404767394065857
+          }
+        ],
+        "extra": [
+          {
+            "question": [
+              "checks",
+              "C13"
+            ],
+            "query": "C13 복사 버그 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:030",
+                "doc_id": "K",
+                "score": 0.8127859234809875
+              },
+              {
+                "chunk_id": "fixed:PM-18:002",
+                "doc_id": "PM-18",
+                "score": 0.7875694036483765
+              },
+              {
+                "chunk_id": "fixed:CH-09:001",
+                "doc_id": "CH-09",
+                "score": 0.693760871887207
+              },
+              {
+                "chunk_id": "fixed:PM-18:001",
+                "doc_id": "PM-18",
+                "score": 0.6756188273429871
+              },
+              {
+                "chunk_id": "fixed:K:020",
+                "doc_id": "K",
+                "score": 0.5693795084953308
+              },
+              {
+                "chunk_id": "fixed:PM-04:002",
+                "doc_id": "PM-04",
+                "score": 0.5519834756851196
+              },
+              {
+                "chunk_id": "fixed:RB-02:001",
+                "doc_id": "RB-02",
+                "score": 0.5479809045791626
+              },
+              {
+                "chunk_id": "fixed:PM-14:002",
+                "doc_id": "PM-14",
+                "score": 0.5356249809265137
+              },
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.5261000990867615
+              },
+              {
+                "chunk_id": "fixed:CH-09:004",
+                "doc_id": "CH-09",
+                "score": 0.5257208943367004
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C14"
+            ],
+            "query": "C14 어뷰징 (불법 프로그램, 악용) 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.8098433017730713
+              },
+              {
+                "chunk_id": "fixed:PM-24:002",
+                "doc_id": "PM-24",
+                "score": 0.7766455411911011
+              },
+              {
+                "chunk_id": "fixed:PM-06:001",
+                "doc_id": "PM-06",
+                "score": 0.7493610382080078
+              },
+              {
+                "chunk_id": "fixed:PM-24:001",
+                "doc_id": "PM-24",
+                "score": 0.7434718608856201
+              },
+              {
+                "chunk_id": "fixed:PM-06:002",
+                "doc_id": "PM-06",
+                "score": 0.7191900610923767
+              },
+              {
+                "chunk_id": "fixed:RB-02:001",
+                "doc_id": "RB-02",
+                "score": 0.6035857200622559
+              },
+              {
+                "chunk_id": "fixed:PM-24:003",
+                "doc_id": "PM-24",
+                "score": 0.5152766704559326
+              },
+              {
+                "chunk_id": "fixed:RB-02:002",
+                "doc_id": "RB-02",
+                "score": 0.48814627528190613
+              },
+              {
+                "chunk_id": "fixed:PM-06:003",
+                "doc_id": "PM-06",
+                "score": 0.46795833110809326
+              },
+              {
+                "chunk_id": "fixed:K:037",
+                "doc_id": "K",
+                "score": 0.4387303590774536
+              }
+            ]
+          },
+          {
+            "question": [
+              "owner",
+              "C14"
+            ],
+            "query": "C14 어뷰징 (불법 프로그램, 악용) 원인의 위치 시스템과 담당 팀",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-06:002",
+                "doc_id": "PM-06",
+                "score": 0.7509258985519409
+              },
+              {
+                "chunk_id": "fixed:PM-24:002",
+                "doc_id": "PM-24",
+                "score": 0.7345300316810608
+              },
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.718390166759491
+              },
+              {
+                "chunk_id": "fixed:PM-06:003",
+                "doc_id": "PM-06",
+                "score": 0.6414666771888733
+              },
+              {
+                "chunk_id": "fixed:PM-06:001",
+                "doc_id": "PM-06",
+                "score": 0.5795962810516357
+              },
+              {
+                "chunk_id": "fixed:PM-24:001",
+                "doc_id": "PM-24",
+                "score": 0.5702967047691345
+              },
+              {
+                "chunk_id": "fixed:PM-24:003",
+                "doc_id": "PM-24",
+                "score": 0.5632415413856506
+              },
+              {
+                "chunk_id": "fixed:K:020",
+                "doc_id": "K",
+                "score": 0.4951896667480469
+              },
+              {
+                "chunk_id": "fixed:K:006",
+                "doc_id": "K",
+                "score": 0.46811649203300476
+              },
+              {
+                "chunk_id": "fixed:K:001",
+                "doc_id": "K",
+                "score": 0.44661858677864075
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P1"
+            ],
+            "query": "P1 장애 접수와 분류 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.9024311304092407
+              },
+              {
+                "chunk_id": "fixed:K:041",
+                "doc_id": "K",
+                "score": 0.8031398057937622
+              },
+              {
+                "chunk_id": "fixed:K:010",
+                "doc_id": "K",
+                "score": 0.6090155243873596
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.5144583582878113
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.5138317942619324
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.48808377981185913
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.47309407591819763
+              },
+              {
+                "chunk_id": "fixed:K:025",
+                "doc_id": "K",
+                "score": 0.434690922498703
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.42819783091545105
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.42819032073020935
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P3"
+            ],
+            "query": "P3 긴급 공지 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8781158924102783
+              },
+              {
+                "chunk_id": "fixed:RB-04:002",
+                "doc_id": "RB-04",
+                "score": 0.7734009027481079
+              },
+              {
+                "chunk_id": "fixed:RB-04:001",
+                "doc_id": "RB-04",
+                "score": 0.7612572908401489
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.7116418480873108
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.6882346868515015
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6811702847480774
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6732977032661438
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.6688358783721924
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.6681697368621826
+              },
+              {
+                "chunk_id": "fixed:PM-22:003",
+                "doc_id": "PM-22",
+                "score": 0.6640453934669495
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P4"
+            ],
+            "query": "P4 긴급 점검 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:043",
+                "doc_id": "K",
+                "score": 0.8817440867424011
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.8322062492370605
+              },
+              {
+                "chunk_id": "fixed:RB-05:002",
+                "doc_id": "RB-05",
+                "score": 0.8178943991661072
+              },
+              {
+                "chunk_id": "fixed:PM-08:003",
+                "doc_id": "PM-08",
+                "score": 0.6709524393081665
+              },
+              {
+                "chunk_id": "fixed:PM-10:003",
+                "doc_id": "PM-10",
+                "score": 0.6666460633277893
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.6545350551605225
+              },
+              {
+                "chunk_id": "fixed:PM-10:002",
+                "doc_id": "PM-10",
+                "score": 0.652956485748291
+              },
+              {
+                "chunk_id": "fixed:PM-03:003",
+                "doc_id": "PM-03",
+                "score": 0.6514421701431274
+              },
+              {
+                "chunk_id": "fixed:PM-25:003",
+                "doc_id": "PM-25",
+                "score": 0.649416446685791
+              },
+              {
+                "chunk_id": "fixed:PM-09:003",
+                "doc_id": "PM-09",
+                "score": 0.6491991877555847
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedures",
+              "C14",
+              "SEV2"
+            ],
+            "query": "C14 어뷰징 (불법 프로그램, 악용) 원인 확정 뒤 여는 대응 절차와 조치, SEV2 등급 절차",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-06:002",
+                "doc_id": "PM-06",
+                "score": 0.7296295762062073
+              },
+              {
+                "chunk_id": "fixed:PM-06:001",
+                "doc_id": "PM-06",
+                "score": 0.7228413224220276
+              },
+              {
+                "chunk_id": "fixed:PM-24:003",
+                "doc_id": "PM-24",
+                "score": 0.6978908181190491
+              },
+              {
+                "chunk_id": "fixed:PM-24:002",
+                "doc_id": "PM-24",
+                "score": 0.6695079803466797
+              },
+              {
+                "chunk_id": "fixed:K:031",
+                "doc_id": "K",
+                "score": 0.6552552580833435
+              },
+              {
+                "chunk_id": "fixed:PM-24:001",
+                "doc_id": "PM-24",
+                "score": 0.6513683795928955
+              },
+              {
+                "chunk_id": "fixed:PM-06:003",
+                "doc_id": "PM-06",
+                "score": 0.6275187730789185
+              },
+              {
+                "chunk_id": "fixed:RB-02:001",
+                "doc_id": "RB-02",
+                "score": 0.5896633863449097
+              },
+              {
+                "chunk_id": "fixed:RB-02:002",
+                "doc_id": "RB-02",
+                "score": 0.5523834824562073
+              },
+              {
+                "chunk_id": "fixed:K:050",
+                "doc_id": "K",
+                "score": 0.4927823841571808
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P10"
+            ],
+            "query": "P10 원인 수정과 반영 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.8909575939178467
+              },
+              {
+                "chunk_id": "fixed:RB-03:001",
+                "doc_id": "RB-03",
+                "score": 0.8718255758285522
+              },
+              {
+                "chunk_id": "fixed:RB-03:002",
+                "doc_id": "RB-03",
+                "score": 0.8447020649909973
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.7603384852409363
+              },
+              {
+                "chunk_id": "fixed:PM-16:003",
+                "doc_id": "PM-16",
+                "score": 0.7005679607391357
+              },
+              {
+                "chunk_id": "fixed:PM-07:003",
+                "doc_id": "PM-07",
+                "score": 0.6918901801109314
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.6912475824356079
+              },
+              {
+                "chunk_id": "fixed:PM-20:003",
+                "doc_id": "PM-20",
+                "score": 0.6887931823730469
+              },
+              {
+                "chunk_id": "fixed:PM-21:003",
+                "doc_id": "PM-21",
+                "score": 0.6821815967559814
+              },
+              {
+                "chunk_id": "fixed:PM-04:003",
+                "doc_id": "PM-04",
+                "score": 0.6771558523178101
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "unclassified": []
+}

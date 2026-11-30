@@ -1,0 +1,573 @@
+{
+  "run": {
+    "scenario": "SC-S3-05",
+    "split": "test",
+    "config": "B",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T13:43:22.828498+09:00",
+    "finished_at": "2026-11-30T13:44:10.428809+09:00",
+    "seconds": 47.6,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "e622bca4c713b6629f4eb15454f4d01d",
+    "llm_calls": 12,
+    "usage": {
+      "input": 34478,
+      "output": 7842,
+      "cache_read": 24141,
+      "cache_write_5m": 20167,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.010131085,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-b-v3",
+    "search_settings": {
+      "scheme": "fixed",
+      "rerank": true,
+      "k": 10
+    },
+    "voyage_usage": {
+      "calls": 5,
+      "embed_tokens": 0,
+      "rerank_tokens": 48177
+    },
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "retrieval_index": {
+      "corpus_hash": "9faf0c45fe22fd6a475c9926bc558b20b7ad81ebfa12a9f6062b0249fa2ae0f7",
+      "model": "voyage-4"
+    },
+    "git_commit": "40de912778c2d06288a44355611c35affe18d359",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "8a9dead4def960897118e7fc1c09f46b0649956597c006626d6e8c454ab656e9"
+  },
+  "outputs": [
+    {
+      "symptom": "S3",
+      "incident_id": "INC-7dc9b5926c23",
+      "report_ids": [
+        "RP-8dfebfb0f9d1"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C09",
+          "rank": 1,
+          "score": 4,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY18"
+              },
+              "result": "rule_out",
+              "detail": "클라이언트 패치 배포가 일부 배포 서버에서 실패해 부분 완료 상태다",
+              "reused": false
+            },
+            {
+              "check_id": "E12",
+              "tool": "request_qa_repro",
+              "args": {},
+              "result": "rule_out",
+              "detail": "QA가 같은 조건에서 재현하지 못했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C10",
+          "rank": 2,
+          "score": 1,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E13",
+              "tool": "query_client_version",
+              "args": {},
+              "result": "inconclusive",
+              "detail": "8월드 접속자의 약 20%가 이전 버전 클라이언트다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY18"
+              },
+              "result": "inconclusive",
+              "detail": "클라이언트 패치 배포가 일부 배포 서버에서 실패해 부분 완료 상태다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY18"
+              },
+              "result": "inconclusive",
+              "detail": "클라이언트 패치 배포가 일부 배포 서버에서 실패해 부분 완료 상태다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": "TM10",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4e100be46aef",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a721af353b50",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-db8ada46667e",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY18"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C09",
+          "tool": "request_qa_repro",
+          "check_id": "E12",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_client_version",
+          "check_id": "E13",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C10",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY18"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S3 업데이트 후 콘텐츠 오류 (영향 범위 one_world, 심각도 SEV3)\n-> 원인 C09 클라이언트 로직 오류 (점수 4): rule_out, 근거 ['E06', 'E12']. E12(QA 재현 확인, 필수)의 기대값은 'QA가 같은 조건에서 재현했다'인데, 조회 결과는 'QA가 같은 조건에서 재현하지 못했다'였다. 필수 근거 하나가 기대값과 다르므로 C09 클라이언트 로직 오류는 배제된다. E06(배포 이력 조회, 필수)에서는 증상 시작 전 클라이언트 패치 배포 이력이 확인되었으나 일부 배포 서버에서 실패해 부분 완료 상태라고 나왔다. 이 결과만으로는 C09를 확정할 수 없다. 다만 재현 실패가 확정 조건에서 벗어났으므로 판정은 rule_out이다.\n-> 원인 C10 패치 배포 실행 오류 (점수 1): inconclusive, 근거 ['E13', 'E06', 'E06']. E13(query_client_version): 8월드 접속자의 약 20%가 이전 버전 클라이언트다. 기대값 '배포 후에도 최신 버전이 아닌 클라이언트가 남아 있다'와 일치한다. E06(query_deploy_history, SY18): 클라이언트 패치 배포가 일부 배포 서버에서 실패해 부분 완료 상태다. 실패/부분 적용 조건은 일치한다. 다만 기대값에는 '증상 시작 전에 패치 배포 이력이 있다'는 시점 조건이 있는데, 조회 결과(K1과 재조회 결과 모두)에는 배포 시각이 없어 이 조건을 확인할 수 없다. 제보의 '패치 후 8월드 진입'은 제보자 진술일 뿐 배포 로그 근거가 아니다. 필수 근거 중 시점 조건이 검증되지 않았으므로 확정도 배제도 할 수 없다. 부족한 정보: E06 배포 로그의 배포 완료/실패 시각과 증상 시작 시각(2027-01-11T10:15:00+09:00)의 선후 관계. 참고로 E12 QA 재현 실패(K2)는 참고 근거이므로 판정에 쓰지 않았다.\n-> 1차 담당 TM10",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: ['C10']"
+      ],
+      "retrieved_docs": [
+        "CH-08",
+        "PM-16",
+        "PM-15",
+        "PM-14",
+        "K",
+        "PM-20",
+        "PM-07",
+        "PM-18",
+        "PM-08",
+        "PM-13",
+        "RB-05",
+        "RB-07"
+      ],
+      "retrieval": {
+        "incident_id": "INC-7dc9b5926c23",
+        "settings": {
+          "scheme": "fixed",
+          "rerank": true,
+          "k": 10
+        },
+        "docs": [
+          "CH-08",
+          "PM-16",
+          "PM-15",
+          "PM-14",
+          "K",
+          "PM-20",
+          "PM-07",
+          "PM-18",
+          "PM-08",
+          "PM-13",
+          "RB-05",
+          "RB-07"
+        ],
+        "chunks": [
+          {
+            "chunk_id": "fixed:CH-08:001",
+            "doc_id": "CH-08",
+            "score": 0.7918630838394165
+          },
+          {
+            "chunk_id": "fixed:PM-16:002",
+            "doc_id": "PM-16",
+            "score": 0.6744155883789062
+          },
+          {
+            "chunk_id": "fixed:CH-08:002",
+            "doc_id": "CH-08",
+            "score": 0.6123349666595459
+          },
+          {
+            "chunk_id": "fixed:PM-15:002",
+            "doc_id": "PM-15",
+            "score": 0.5622122287750244
+          },
+          {
+            "chunk_id": "fixed:PM-15:003",
+            "doc_id": "PM-15",
+            "score": 0.5546464920043945
+          },
+          {
+            "chunk_id": "fixed:PM-16:003",
+            "doc_id": "PM-16",
+            "score": 0.5443514585494995
+          },
+          {
+            "chunk_id": "fixed:PM-16:001",
+            "doc_id": "PM-16",
+            "score": 0.5291374921798706
+          },
+          {
+            "chunk_id": "fixed:PM-15:001",
+            "doc_id": "PM-15",
+            "score": 0.518706202507019
+          },
+          {
+            "chunk_id": "fixed:PM-14:003",
+            "doc_id": "PM-14",
+            "score": 0.4997352659702301
+          },
+          {
+            "chunk_id": "fixed:CH-08:003",
+            "doc_id": "CH-08",
+            "score": 0.4575648605823517
+          }
+        ],
+        "extra": [
+          {
+            "question": [
+              "checks",
+              "C09"
+            ],
+            "query": "C09 클라이언트 로직 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:027",
+                "doc_id": "K",
+                "score": 0.8304687738418579
+              },
+              {
+                "chunk_id": "fixed:PM-15:002",
+                "doc_id": "PM-15",
+                "score": 0.7815912365913391
+              },
+              {
+                "chunk_id": "fixed:PM-15:001",
+                "doc_id": "PM-15",
+                "score": 0.7427601218223572
+              },
+              {
+                "chunk_id": "fixed:PM-15:003",
+                "doc_id": "PM-15",
+                "score": 0.6242707967758179
+              },
+              {
+                "chunk_id": "fixed:PM-20:002",
+                "doc_id": "PM-20",
+                "score": 0.6165392398834229
+              },
+              {
+                "chunk_id": "fixed:PM-16:002",
+                "doc_id": "PM-16",
+                "score": 0.5855205655097961
+              },
+              {
+                "chunk_id": "fixed:PM-14:002",
+                "doc_id": "PM-14",
+                "score": 0.5604318380355835
+              },
+              {
+                "chunk_id": "fixed:PM-07:002",
+                "doc_id": "PM-07",
+                "score": 0.5239946246147156
+              },
+              {
+                "chunk_id": "fixed:K:026",
+                "doc_id": "K",
+                "score": 0.5136327147483826
+              },
+              {
+                "chunk_id": "fixed:PM-18:002",
+                "doc_id": "PM-18",
+                "score": 0.4989590346813202
+              }
+            ]
+          },
+          {
+            "question": [
+              "checks",
+              "C10"
+            ],
+            "query": "C10 패치 배포 실행 오류 원인을 확인하는 판정 근거와 확정 조건",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-16:002",
+                "doc_id": "PM-16",
+                "score": 0.850459635257721
+              },
+              {
+                "chunk_id": "fixed:K:027",
+                "doc_id": "K",
+                "score": 0.8427234888076782
+              },
+              {
+                "chunk_id": "fixed:PM-16:001",
+                "doc_id": "PM-16",
+                "score": 0.711235761642456
+              },
+              {
+                "chunk_id": "fixed:PM-16:003",
+                "doc_id": "PM-16",
+                "score": 0.6795381903648376
+              },
+              {
+                "chunk_id": "fixed:CH-08:001",
+                "doc_id": "CH-08",
+                "score": 0.6472048163414001
+              },
+              {
+                "chunk_id": "fixed:PM-15:002",
+                "doc_id": "PM-15",
+                "score": 0.6455569863319397
+              },
+              {
+                "chunk_id": "fixed:PM-14:002",
+                "doc_id": "PM-14",
+                "score": 0.6395212411880493
+              },
+              {
+                "chunk_id": "fixed:CH-08:002",
+                "doc_id": "CH-08",
+                "score": 0.6185696125030518
+              },
+              {
+                "chunk_id": "fixed:PM-15:001",
+                "doc_id": "PM-15",
+                "score": 0.6068143844604492
+              },
+              {
+                "chunk_id": "fixed:K:028",
+                "doc_id": "K",
+                "score": 0.6047911643981934
+              }
+            ]
+          },
+          {
+            "question": [
+              "owner",
+              "C10"
+            ],
+            "query": "C10 패치 배포 실행 오류 원인의 위치 시스템과 담당 팀",
+            "chunks": [
+              {
+                "chunk_id": "fixed:PM-16:002",
+                "doc_id": "PM-16",
+                "score": 0.8052161335945129
+              },
+              {
+                "chunk_id": "fixed:K:027",
+                "doc_id": "K",
+                "score": 0.7639252543449402
+              },
+              {
+                "chunk_id": "fixed:PM-16:003",
+                "doc_id": "PM-16",
+                "score": 0.69172602891922
+              },
+              {
+                "chunk_id": "fixed:PM-15:002",
+                "doc_id": "PM-15",
+                "score": 0.6628414988517761
+              },
+              {
+                "chunk_id": "fixed:PM-15:003",
+                "doc_id": "PM-15",
+                "score": 0.6356614828109741
+              },
+              {
+                "chunk_id": "fixed:PM-14:002",
+                "doc_id": "PM-14",
+                "score": 0.6265703439712524
+              },
+              {
+                "chunk_id": "fixed:PM-08:002",
+                "doc_id": "PM-08",
+                "score": 0.5903066992759705
+              },
+              {
+                "chunk_id": "fixed:CH-08:002",
+                "doc_id": "CH-08",
+                "score": 0.587407648563385
+              },
+              {
+                "chunk_id": "fixed:K:028",
+                "doc_id": "K",
+                "score": 0.5867806673049927
+              },
+              {
+                "chunk_id": "fixed:PM-14:003",
+                "doc_id": "PM-14",
+                "score": 0.5843660235404968
+              }
+            ]
+          },
+          {
+            "question": [
+              "procedure",
+              "P1"
+            ],
+            "query": "P1 장애 접수와 분류 절차의 조치와 단계",
+            "chunks": [
+              {
+                "chunk_id": "fixed:K:042",
+                "doc_id": "K",
+                "score": 0.9024322628974915
+              },
+              {
+                "chunk_id": "fixed:K:041",
+                "doc_id": "K",
+                "score": 0.8025000691413879
+              },
+              {
+                "chunk_id": "fixed:K:010",
+                "doc_id": "K",
+                "score": 0.6091277003288269
+              },
+              {
+                "chunk_id": "fixed:PM-13:002",
+                "doc_id": "PM-13",
+                "score": 0.5142309069633484
+              },
+              {
+                "chunk_id": "fixed:K:045",
+                "doc_id": "K",
+                "score": 0.5140145421028137
+              },
+              {
+                "chunk_id": "fixed:RB-05:001",
+                "doc_id": "RB-05",
+                "score": 0.48816415667533875
+              },
+              {
+                "chunk_id": "fixed:RB-07:002",
+                "doc_id": "RB-07",
+                "score": 0.4729377329349518
+              },
+              {
+                "chunk_id": "fixed:K:025",
+                "doc_id": "K",
+                "score": 0.43379199504852295
+              },
+              {
+                "chunk_id": "fixed:K:024",
+                "doc_id": "K",
+                "score": 0.4286663234233856
+              },
+              {
+                "chunk_id": "fixed:PM-13:001",
+                "doc_id": "PM-13",
+                "score": 0.4284055829048157
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "unclassified": []
+}
