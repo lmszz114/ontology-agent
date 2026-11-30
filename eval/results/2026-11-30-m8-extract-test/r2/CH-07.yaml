@@ -1,0 +1,167 @@
+document_id: CH-07
+run_id: 2026-11-30-m8-extract-test-r2
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 플랫폼팀
+    id: TM09
+  object:
+    type: System
+    name: 결제 시스템
+    id: SY02
+  props:
+    scope: logic
+  evidence_spans:
+  - 결제 시스템 로직은 저희 플랫폼팀이 맡고 있으니 저희가 먼저 봅니다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM09
+- relation: MAY_BE_CAUSED_BY
+  subject:
+    type: SymptomType
+    name: 결제했는데 승인이 안 됐다는 문의
+    id: S1
+  object:
+    type: Cause
+    name: 승인 오류
+    id: C01
+  props: {}
+  evidence_spans:
+  - 조회했을 때 기록이 안 보이면 승인 쪽을 의심하고, 기록은 있는데 상태가 이상하면 기록 오류로 분류하세요.
+  confidence: 0.6
+  match: existing
+  reviewers:
+  - TM09
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 승인 오류
+    id: C01
+  object:
+    type: EvidenceCheck
+    name: 결제 기록 조회
+    id: E01
+  props:
+    required: true
+    expect: 기록이 안 보인다
+  evidence_spans:
+  - 조회했을 때 기록이 안 보이면 승인 쪽을 의심하고, 기록은 있는데 상태가 이상하면 기록 오류로 분류하세요.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM09
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 기록 오류
+    id: C01
+  object:
+    type: EvidenceCheck
+    name: 결제 기록 조회
+    id: E01
+  props:
+    required: true
+    expect: 기록은 있는데 상태가 이상하다
+  evidence_spans:
+  - 기록은 있는데 상태가 이상하면 기록 오류로 분류하세요.
+  confidence: 0.8
+  match: existing
+  reviewers:
+  - TM09
+- relation: ALIAS
+  subject:
+    type: System
+    name: 결제 플랫폼
+    id: SY02
+  object:
+    type: Name
+    name: 결제 시스템
+    id: null
+  props: {}
+  evidence_spans:
+  - 결제 시스템 로직은 저희 플랫폼팀이 맡고 있으니 저희가 먼저 봅니다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM09
+- relation: ALIAS
+  subject:
+    type: SymptomType
+    name: 결제 후 아이템 미지급
+    id: S1
+  object:
+    type: Name
+    name: 결제했는데 승인이 안 됐다는 문의
+    id: null
+  props: {}
+  evidence_spans:
+  - '김OO(CS팀): 오전부터 결제했는데 승인이 안 됐다는 문의가 계속 들어옵니다. 다들 같은 말을 하는데 이게 승인 자체가 안 된 건지, 돈은
+    나갔는데 화면만 이상한 건지 구분이 안 돼요.'
+  confidence: 0.6
+  match: new
+  reviewers:
+  - TM05
+- relation: ALIAS
+  subject:
+    type: Cause
+    name: 결제 승인, 기록 오류
+    id: C01
+  object:
+    type: Name
+    name: 승인 오류
+    id: null
+  props: {}
+  evidence_spans:
+  - 2026-10-20 결제 승인 오류 대응 채널
+  confidence: 0.6
+  match: new
+  reviewers:
+  - TM09
+- relation: ALIAS
+  subject:
+    type: Cause
+    name: 결제 승인, 기록 오류
+    id: C01
+  object:
+    type: Name
+    name: 기록 오류
+    id: null
+  props: {}
+  evidence_spans:
+  - 기록은 있는데 상태가 이상하면 기록 오류로 분류하세요.
+  confidence: 0.6
+  match: new
+  reviewers:
+  - TM09
+dropped: []
+stats:
+  raw: 5
+  names_by_code: 3
+  names_to_llm: 4
+  names_by_llm: 4
+  duplicates: 1
+  kept: 8
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1722
+    output: 3030
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0017125
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 2260
+    output: 75
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0002635
+  stop_reason: end_turn
+cost_usd: 0.001976

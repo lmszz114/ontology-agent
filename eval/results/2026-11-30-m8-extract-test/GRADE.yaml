@@ -1,0 +1,355 @@
+run:
+  prompt_version: extraction-v1
+  git_commit: 35494444f4160843d3ad600cb97844d1c4760abe
+  git_dirty: false
+  models:
+    extraction: claude-haiku-5-5
+    normalization: claude-haiku-5-5
+  started_at: '2026-11-30T09:02:47+09:00'
+reps: 3
+incomplete_reps: {}
+summary:
+  overall:
+    precision:
+      mean: 0.8628
+      stdev: 0.0265
+    recall:
+      mean: 0.9231
+      stdev: 0.0144
+    f1:
+      mean: 0.8917
+      stdev: 0.0164
+  relations:
+    OWNS:
+      precision:
+        mean: 0.9722
+        stdev: 0.0481
+      recall:
+        mean: 0.9333
+        stdev: 0.0462
+      f1:
+        mean: 0.9524
+        stdev: 0.0471
+    DEPENDS_ON:
+      precision:
+        mean: 0.9649
+        stdev: 0.0608
+      recall:
+        mean: 0.9649
+        stdev: 0.0608
+      f1:
+        mean: 0.9649
+        stdev: 0.0608
+    OBSERVED_IN:
+      precision:
+        mean: 0.6239
+        stdev: 0.1525
+      recall:
+        mean: 0.8519
+        stdev: 0.0641
+      f1:
+        mean: 0.7151
+        stdev: 0.1111
+    MAY_BE_CAUSED_BY:
+      precision:
+        mean: 0.875
+        stdev: 0.125
+      recall:
+        mean: 0.9778
+        stdev: 0.0385
+      f1:
+        mean: 0.9201
+        stdev: 0.0729
+    LOCATED_IN:
+      precision:
+        mean: 0.7588
+        stdev: 0.0274
+      recall:
+        mean: 0.9778
+        stdev: 0.0385
+      f1:
+        mean: 0.8543
+        stdev: 0.0295
+    CHECKED_BY:
+      precision:
+        mean: 0.959
+        stdev: 0.017
+      recall:
+        mean: 0.8857
+        stdev: 0.0
+      f1:
+        mean: 0.9209
+        stdev: 0.0079
+    RESOLVED_BY:
+      precision:
+        mean: 0.9823
+        stdev: 0.0011
+      recall:
+        mean: 0.9126
+        stdev: 0.0527
+      f1:
+        mean: 0.9457
+        stdev: 0.0292
+    ALIAS:
+      precision:
+        mean: 0.6452
+        stdev: 0.0749
+      recall:
+        mean: 0.9195
+        stdev: 0.0199
+      f1:
+        mean: 0.7569
+        stdev: 0.0535
+  props_accuracy:
+    mean: 0.9886
+    stdev: 0.0003
+  normalization_accuracy:
+    mean: 0.9815
+    stdev: 0.0321
+  evidence_match_rate:
+    mean: 0.9703
+    stdev: 0.0195
+  conflict_detection_rate:
+    mean: 0.6667
+    stdev: 0.0
+  distractor_candidates:
+    mean: 0
+    stdev: 0.0
+  false_positive_in_k:
+    mean: 7.3333
+    stdev: 3.5119
+  cost_usd:
+    mean: 0.0526
+    stdev: 0.002
+per_rep:
+  r1:
+    documents: 44
+    overall:
+      tp: 195
+      fp: 34
+      fn: 13
+      precision: 0.8515
+      recall: 0.9375
+      f1: 0.8924
+    relations:
+      OWNS:
+        tp: 24
+        fp: 0
+        fn: 1
+        precision: 1.0
+        recall: 0.96
+        f1: 0.9796
+      DEPENDS_ON:
+        tp: 19
+        fp: 0
+        fn: 0
+        precision: 1.0
+        recall: 1.0
+        f1: 1.0
+      OBSERVED_IN:
+        tp: 8
+        fp: 7
+        fn: 1
+        precision: 0.5333
+        recall: 0.8889
+        f1: 0.6667
+      MAY_BE_CAUSED_BY:
+        tp: 15
+        fp: 5
+        fn: 0
+        precision: 0.75
+        recall: 1.0
+        f1: 0.8571
+      LOCATED_IN:
+        tp: 15
+        fp: 4
+        fn: 0
+        precision: 0.7895
+        recall: 1.0
+        f1: 0.8824
+      CHECKED_BY:
+        tp: 31
+        fp: 1
+        fn: 4
+        precision: 0.9688
+        recall: 0.8857
+        f1: 0.9254
+      RESOLVED_BY:
+        tp: 57
+        fp: 1
+        fn: 4
+        precision: 0.9828
+        recall: 0.9344
+        f1: 0.958
+      ALIAS:
+        tp: 26
+        fp: 16
+        fn: 3
+        precision: 0.619
+        recall: 0.8966
+        f1: 0.7324
+    props_accuracy: 0.9889
+    props_compared: 90
+    normalization_accuracy: 1.0
+    normalization_names: 53
+    evidence_match_rate: 0.9794
+    conflict_detection_rate: 0.6667
+    stale_extracted: 2
+    stale_total: 3
+    distractor_candidates: 0
+    false_positive_in_k: 11
+    cost_usd: 0.0545
+  r2:
+    documents: 44
+    overall:
+      tp: 189
+      fp: 35
+      fn: 19
+      precision: 0.8438
+      recall: 0.9087
+      f1: 0.875
+    relations:
+      OWNS:
+        tp: 24
+        fp: 0
+        fn: 1
+        precision: 1.0
+        recall: 0.96
+        f1: 0.9796
+      DEPENDS_ON:
+        tp: 19
+        fp: 0
+        fn: 0
+        precision: 1.0
+        recall: 1.0
+        f1: 1.0
+      OBSERVED_IN:
+        tp: 7
+        fp: 6
+        fn: 2
+        precision: 0.5385
+        recall: 0.7778
+        f1: 0.6364
+      MAY_BE_CAUSED_BY:
+        tp: 14
+        fp: 2
+        fn: 1
+        precision: 0.875
+        recall: 0.9333
+        f1: 0.9032
+      LOCATED_IN:
+        tp: 15
+        fp: 5
+        fn: 0
+        precision: 0.75
+        recall: 1.0
+        f1: 0.8571
+      CHECKED_BY:
+        tp: 31
+        fp: 2
+        fn: 4
+        precision: 0.9394
+        recall: 0.8857
+        f1: 0.9118
+      RESOLVED_BY:
+        tp: 52
+        fp: 1
+        fn: 9
+        precision: 0.9811
+        recall: 0.8525
+        f1: 0.9123
+      ALIAS:
+        tp: 27
+        fp: 19
+        fn: 2
+        precision: 0.587
+        recall: 0.931
+        f1: 0.72
+    props_accuracy: 0.9886
+    props_compared: 88
+    normalization_accuracy: 1.0
+    normalization_names: 55
+    evidence_match_rate: 0.9479
+    conflict_detection_rate: 0.6667
+    stale_extracted: 2
+    stale_total: 3
+    distractor_candidates: 0
+    false_positive_in_k: 7
+    cost_usd: 0.052761
+  r3:
+    documents: 44
+    overall:
+      tp: 192
+      fp: 23
+      fn: 16
+      precision: 0.893
+      recall: 0.9231
+      f1: 0.9078
+    relations:
+      OWNS:
+        tp: 22
+        fp: 2
+        fn: 3
+        precision: 0.9167
+        recall: 0.88
+        f1: 0.898
+      DEPENDS_ON:
+        tp: 17
+        fp: 2
+        fn: 2
+        precision: 0.8947
+        recall: 0.8947
+        f1: 0.8947
+      OBSERVED_IN:
+        tp: 8
+        fp: 2
+        fn: 1
+        precision: 0.8
+        recall: 0.8889
+        f1: 0.8421
+      MAY_BE_CAUSED_BY:
+        tp: 15
+        fp: 0
+        fn: 0
+        precision: 1.0
+        recall: 1.0
+        f1: 1.0
+      LOCATED_IN:
+        tp: 14
+        fp: 5
+        fn: 1
+        precision: 0.7368
+        recall: 0.9333
+        f1: 0.8235
+      CHECKED_BY:
+        tp: 31
+        fp: 1
+        fn: 4
+        precision: 0.9688
+        recall: 0.8857
+        f1: 0.9254
+      RESOLVED_BY:
+        tp: 58
+        fp: 1
+        fn: 3
+        precision: 0.9831
+        recall: 0.9508
+        f1: 0.9667
+      ALIAS:
+        tp: 27
+        fp: 10
+        fn: 2
+        precision: 0.7297
+        recall: 0.931
+        f1: 0.8182
+    props_accuracy: 0.9884
+    props_compared: 86
+    normalization_accuracy: 0.9444
+    normalization_names: 54
+    evidence_match_rate: 0.9836
+    conflict_detection_rate: 0.6667
+    stale_extracted: 2
+    stale_total: 3
+    distractor_candidates: 0
+    false_positive_in_k: 4
+    cost_usd: 0.050479

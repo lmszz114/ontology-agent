@@ -1,0 +1,100 @@
+document_id: CH-13
+run_id: 2026-11-30-m8-extract-test-r3
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 서버개발팀
+    id: TM03
+  object:
+    type: System
+    name: 이벤트 시스템
+    id: SY15
+  props:
+    scope: logic
+  evidence_spans:
+  - 이벤트 시스템 로직은 저희 서버개발팀 담당이에요
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+- relation: CHECKED_BY
+  subject:
+    type: Cause
+    name: 이벤트 로직 오류
+    id: null
+  object:
+    type: EvidenceCheck
+    name: 서버 오류 로그 조회
+    id: E04
+  props:
+    required: true
+    expect: 로그에 오류가 찍혀 있으면 로직 오류로 본다
+  evidence_spans:
+  - 로직 오류인지는 서버 오류 로그 조회로 확인하면 됩니다. 로그에 오류가 찍혀 있는지가 기준이에요
+  confidence: 0.8
+  match: new
+  reviewers:
+  - TM05
+- relation: LOCATED_IN
+  subject:
+    type: Cause
+    name: 이벤트 로직 오류
+    id: null
+  object:
+    type: System
+    name: 이벤트 시스템
+    id: SY15
+  props:
+    scope: logic
+  evidence_spans:
+  - 이벤트 시스템 로직은 저희 서버개발팀 담당이에요
+  confidence: 0.5
+  match: new
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 이벤트 로직 오류
+    id: null
+  object:
+    type: Procedure
+    name: 서버개발팀 이관
+    id: P2
+  props: {}
+  evidence_spans:
+  - 오류로 확인되면 서버개발팀 쪽에 넘기면 되는 거죠?
+  confidence: 0.6
+  match: new
+  reviewers:
+  - TM05
+dropped: []
+stats:
+  raw: 4
+  names_by_code: 4
+  names_to_llm: 2
+  names_by_llm: 1
+  kept: 4
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1036
+    output: 1847
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0010524
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1236
+    output: 621
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0004341
+  stop_reason: end_turn
+cost_usd: 0.001486

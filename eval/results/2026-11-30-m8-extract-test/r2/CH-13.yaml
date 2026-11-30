@@ -1,0 +1,100 @@
+document_id: CH-13
+run_id: 2026-11-30-m8-extract-test-r2
+candidates:
+- relation: OWNS
+  subject:
+    type: Team
+    name: 서버개발팀
+    id: TM03
+  object:
+    type: System
+    name: 이벤트 시스템
+    id: SY15
+  props:
+    scope: logic
+  evidence_spans:
+  - 이벤트 시스템 로직은 저희 서버개발팀 담당이에요
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+- relation: LOCATED_IN
+  subject:
+    type: Cause
+    name: 이벤트 시스템 로직 오류
+    id: null
+  object:
+    type: System
+    name: 이벤트 시스템
+    id: SY15
+  props:
+    scope: logic
+  evidence_spans:
+  - 로직 오류인지는 서버 오류 로그 조회로 확인하면 됩니다. 로그에 오류가 찍혀 있는지가 기준이에요
+  confidence: 0.6
+  match: new
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 이벤트 시스템 로직 오류
+    id: null
+  object:
+    type: Procedure
+    name: 서버개발팀에 넘기기
+    id: P2
+  props: {}
+  evidence_spans:
+  - 아 그럼 오류로 확인되면 서버개발팀 쪽에 넘기면 되는 거죠?
+  - 네, 그렇게 주세요. 로그 조회는 지금 바로 해볼게요
+  confidence: 0.55
+  match: new
+  reviewers:
+  - TM05
+dropped:
+- reason: 근거 문장이 원문에 없다
+  raw:
+    relation: CHECKED_BY
+    subject_type: Cause
+    subject_name: 이벤트 시스템 로직 오류
+    object_type: EvidenceCheck
+    object_name: 서버 오류 로그 조회
+    scope: ''
+    area: ''
+    prior: ''
+    required: 'true'
+    expect: 서버 오류 로그에 오류가 찍혀 있으면 로직 오류로 확인된다
+    condition: ''
+    evidence:
+    - 로직 오류인지는 서버 오류 로그 조회로 확인하면 됩니다. 로그에 오류가 찍혀 있는지가 기준이에요
+    - '이오OO(운영팀): 아 그럼 이벤트 시스템 로그라고 한 건 정정할게요. 서버 오류 로그 조회가 맞네요'
+    confidence: 0.8
+stats:
+  raw: 4
+  names_by_code: 3
+  names_to_llm: 2
+  names_by_llm: 1
+  kept: 3
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 1036
+    output: 2102
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0011799
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1243
+    output: 521
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.00038480000000000003
+  stop_reason: end_turn
+cost_usd: 0.001565

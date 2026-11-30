@@ -1,0 +1,97 @@
+document_id: RB-04
+run_id: 2026-11-30-m8-extract-test-r2
+candidates:
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 결제 승인이나 기록의 오류
+    id: C01
+  object:
+    type: Procedure
+    name: 긴급 공지 절차
+    id: P3
+  props: {}
+  evidence_spans:
+  - 결제 승인이나 기록에 오류가 생기면 이 절차를 연다.
+  confidence: 0.6
+  match: existing
+  reviewers:
+  - TM09
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 우편함 지급 누락
+    id: C02
+  object:
+    type: Procedure
+    name: 긴급 공지 절차
+    id: P3
+  props:
+    condition: 미지급
+  evidence_spans:
+  - 우편함으로 나가야 할 지급이 누락된 경우에도 연다.
+  confidence: 0.6
+  match: conflict
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  object:
+    type: Procedure
+    name: 긴급 공지 절차
+    id: P3
+  props: {}
+  evidence_spans:
+  - 상품 설정이 잘못되어 있는 것을 확인했을 때, 그리고 공통 계정 인증에 장애가 생겼을 때도 같다.
+  confidence: 0.55
+  match: existing
+  reviewers:
+  - TM06
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 공통 계정 인증 장애
+    id: C04
+  object:
+    type: Procedure
+    name: 긴급 공지 절차
+    id: P3
+  props: {}
+  evidence_spans:
+  - 상품 설정이 잘못되어 있는 것을 확인했을 때, 그리고 공통 계정 인증에 장애가 생겼을 때도 같다.
+  confidence: 0.55
+  match: existing
+  reviewers:
+  - TM09
+dropped: []
+stats:
+  raw: 4
+  names_by_code: 3
+  names_to_llm: 2
+  names_by_llm: 2
+  kept: 4
+calls:
+- task: extraction
+  model: claude-haiku-5-5
+  usage:
+    input: 941
+    output: 2028
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.0011334
+  stop_reason: end_turn
+- task: normalization
+  model: claude-haiku-5-5
+  usage:
+    input: 1240
+    output: 42
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.000145
+  stop_reason: end_turn
+cost_usd: 0.001278
