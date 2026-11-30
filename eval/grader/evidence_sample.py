@@ -31,6 +31,9 @@ from eval.corpus.load import document_fields
 PROMPT_VERSION = "evidence-check-v1"
 SEED = 20261125
 VERDICTS = ("supported", "partial", "unsupported")
+# 판정 하나의 출력 한도. 400으로는 test 표본에서 이유 문장이 한도에 걸려 판정이 끝나지 않은 후보가 있었다 (M8).
+# 판정 프롬프트는 그대로다. 한도에 걸리면 지금처럼 멈추고 판정을 지어내지 않는다
+MAX_TOKENS = 1000
 MEANING = {
     "OWNS": "{s} 팀이 {o} 시스템을 담당한다", "DEPENDS_ON": "{s} 시스템이 {o} 시스템에 의존한다",
     "OBSERVED_IN": "{s} 증상이 {o} 시스템에서 나타난다", "MAY_BE_CAUSED_BY": "{s} 증상의 원인 후보로 {o}가 있다",
@@ -176,7 +179,7 @@ def main(argv=None) -> int:
                         input={"folder": args.folder, "rep": args.rep, "n": len(picked)}):
             for c, text in zip(picked, prompts):
                 result = llm.call(task="grading", name=f"evidence.{c['candidate']}", system=SYSTEM,
-                                  messages=[{"role": "user", "content": text}], max_tokens=400, output_schema=SCHEMA,
+                                  messages=[{"role": "user", "content": text}], max_tokens=MAX_TOKENS, output_schema=SCHEMA,
                                   metadata={"candidate": c["candidate"], "prompt_version": PROMPT_VERSION})
                 if result.message.stop_reason != "end_turn":
                     raise SystemExit(f"{c['candidate']}: 판정이 끝나지 않았다 (stop_reason={result.message.stop_reason})")
