@@ -311,6 +311,65 @@
     fill();
   })();
 
+  // ---- 실패 사례 ----
+  (function failures() {
+    const F = DATA.failures;
+    const steps = [...new Set(Object.values(F.distribution).flatMap((d) => Object.keys(d)))].sort();
+    const dist = plainTable(["처음 틀린 단계", ...DATA.compare.configs],
+      steps.map((s) => [s, ...DATA.compare.configs.map((c) => (F.distribution[c] || {})[s] || 0)])
+        .concat([["틀린 실행 합계 / 전체 실행", ...DATA.compare.configs.map((c) =>
+          `${Object.values(F.distribution[c] || {}).reduce((a, b) => a + b, 0)} / ${F.totals[c]}`)]]), 1);
+    function show(c) {
+      // 구성별 비교 화면에서 이 시나리오를 연다
+      const type = document.getElementById("cmp-type"), sc = document.getElementById("cmp-scenario"), rep = document.getElementById("cmp-rep");
+      type.value = ""; type.dispatchEvent(new Event("change"));
+      const wrong = Object.entries(c.runs[0].first_failures).find(([, step]) => step);
+      sc.value = c.scenario; rep.value = wrong ? wrong[0] : "r1"; sc.dispatchEvent(new Event("change"));
+      document.getElementById("compare").scrollIntoView();
+    }
+    const cards = F.cases.map((c) => card(
+      el("h3", { style: "margin-top:0" }, `${c.id}. ${c.title}`),
+      el("p", { class: "meta" }, `${c.scenario} (${c.type}) · ${c.config}`),
+      plainTable(["구성", "r1", "r2", "r3"], c.runs.map((r) => [r.config, ...["r1", "r2", "r3"].map((rep) => r.first_failures[rep] || "맞음")])),
+      el("p", {}, el("strong", {}, "분석 "), c.analysis),
+      el("button", { type: "button", onclick: () => show(c) }, "구성별 비교에서 이 실행 보기")));
+    mount("failures-body", card(el("h3", { style: "margin-top:0" }, "처음 틀린 단계의 분포"), dist, groupMeta(DATA.final),
+      el("p", { class: "note" }, "채점기는 실행마다 분류, 원인, 팀, 조치 순서로 보아 처음 틀린 단계를 하나 적습니다. 표는 시나리오 × 반복을 모두 센 값입니다.")),
+      el("p", { class: "note" }, F.selection), cards,
+      el("p", { class: "meta" }, `틀린 횟수와 틀린 단계는 채점 결과에서 가져왔습니다. 분석은 결과 파일을 사람이 읽고 쓴 글입니다 (${F.file}).`));
+  })();
+
+  // ---- 그래프 반영 전후 ----
+  (function graphChange() {
+    const G = DATA.graph_change;
+    const MATCH = { existing: "기준 지식과 같음", new: "새 후보", conflict: "기준 지식과 충돌" };
+    const STATUS = { approved: "승인", rejected: "반려", pending: "대기" };
+    const VOTE = { approve: "승인", reject: "반려" };
+    const diff = el("pre", { class: "patch" }, G.diff.split("\n").map((line) => {
+      const cls = line.startsWith("+") && !line.startsWith("+++") ? "add" : line.startsWith("-") && !line.startsWith("---") ? "del" : null;
+      return el("span", { class: cls }, line + "\n");
+    }));
+    mount("graph-body",
+      card(el("h3", { style: "margin-top:0" }, "1. 검수: 후보마다 담당 팀이 판단"),
+        plainTable(["후보", "관계", "주장", "기준 지식과 대조", "검수 판단", "결과"], G.candidates.map((c) => {
+          const props = Object.entries(c.props).map(([k, v]) => `${k}: ${v}`).join(", ");
+          return [c.id, c.relation, `${c.subject} → ${c.object}${props ? " (" + props + ")" : ""}`, MATCH[c.match] || c.match,
+            Object.entries(c.votes).map(([team, v]) => `${named(team)} ${VOTE[v] || v}`).join(", "), STATUS[c.status] || c.status];
+        }))),
+      card(el("h3", { style: "margin-top:0" }, "2. 반영 요청과 승인"),
+        el("dl", { class: "kv" },
+          el("dt", {}, "조치"), el("dd", {}, `${named(G.run.action_id)} (실행 기록 ${G.run.run_id})`),
+          el("dt", {}, "실행 팀"), el("dd", {}, named(G.run.executed_by_team)),
+          el("dt", {}, "승인이 필요한 팀"), el("dd", {}, G.run.required_approver_teams.map(named).join(", ")),
+          el("dt", {}, "승인한 팀"), el("dd", {}, G.run.approved_by_teams.map(named).join(", ")),
+          el("dt", {}, "상태"), el("dd", {}, G.run.status === "done" ? "반영 완료" : G.run.status))),
+      card(el("h3", { style: "margin-top:0" }, `3. 기준 지식 변경 (커밋 ${G.commit})`), el("div", { class: "scroll" }, diff),
+        el("p", { class: "note" }, "승인한 후보 세 개가 기준 지식 파일에 들어갔습니다. 새 별칭 두 개는 시스템 정의에, 세 후보의 출처(문서와 후보 번호)는 출처 파일에 남습니다. 이미 있던 의존 관계에는 출처만 더해집니다. 반려한 후보는 들어가지 않습니다.")),
+      el("p", { class: "meta" }, `기준 지식 변경 커밋 ${G.commit_date} (KST) · 기록 ${G.folder}`),
+      el("p", { class: "meta" }, `후보를 뽑은 추출 실행 ${G.extraction_meta.date} · ${G.extraction_meta.models.join(", ")} · ${G.extraction_meta.prompt_version} · ${G.extraction_meta.split} 문서 · ${G.extraction_meta.repetitions}회 반복 가운데 ${G.extraction_meta.used_reps.join(", ")}의 후보 · ${G.extraction}`),
+      el("p", { class: "note" }, "개발 중 점검에서 dev 문서의 추출 후보 네 개로 실제 운영 화면의 버튼을 눌러 실행한 기록입니다. 이 변경은 시연용 브랜치에만 커밋했고, 평가에 쓴 기준 지식에는 넣지 않았습니다. 평가의 모든 구성은 이 변경이 없는 기준 지식으로 돌았습니다."));
+  })();
+
   // ---- 4. 진단 결과 ----
   (function results() {
     const main = ["symptom", "top1", "top3", "pre_rank_top1", "team", "severity", "procedures", "dup_f1", "required_coverage", "verdict_agreement"];
