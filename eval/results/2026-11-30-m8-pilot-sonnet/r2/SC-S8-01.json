@@ -1,0 +1,217 @@
+{
+  "run": {
+    "scenario": "SC-S8-01",
+    "split": "dev",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T17:35:18.935093+09:00",
+    "finished_at": "2026-11-30T17:35:27.989143+09:00",
+    "seconds": 9.1,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "24d7133ea40d4b0f478427ef9a8d43df",
+    "rank_scoring": "both",
+    "llm_calls": 4,
+    "usage": {
+      "input": 12325,
+      "output": 904,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.03369,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "model_preset": "sonnet",
+    "git_commit": "79cda48cbbb3273896dc07980efde74a7986c99f",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-30",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-sonnet-5-5": {
+          "input": 2.0,
+          "output": 10.0,
+          "cache_write_5m": 2.5,
+          "cache_write_1h": 4.0,
+          "cache_read": 0.1
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "a7259aa03784197b6c39b91e52320cf30c50188313384d4cea063b465fae35c6"
+  },
+  "outputs": [
+    {
+      "symptom": "S8",
+      "incident_id": "INC-0552f55b9046",
+      "report_ids": [
+        "RP-fb6a5110d70c"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C20",
+          "rank": 1,
+          "score": 3,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY05"
+              },
+              "result": "confirm",
+              "detail": "3월드 서버 호스트의 CPU 사용률이 21:00부터 한계에 닿아 있다. 네트워크 지표는 정상이다",
+              "reused": false
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "confirm",
+              "detail": "21:00부터 3월드 공성전이 진행 중이다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C21",
+          "rank": 2,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C20",
+      "primary_team": "TM10",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6c8c9eea5898",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-34326a9debdf",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-afc11e08dc24",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d165955c2261",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5f3a30c5dc82",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-9a7c6e942cc8",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-575fa0aefe51",
+          "required_approver_teams": [
+            "TM05"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C20",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY05"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C20",
+          "tool": "query_content_schedule",
+          "check_id": "E14",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S8 대규모 콘텐츠 중 서버 과부하 (영향 범위 one_world, 심각도 SEV3)\n-> 원인 C20 서버 자원 부족 (점수 3): confirm, 근거 ['E09', 'E14']. 필수 근거 두 개가 모두 expect와 맞았다. E09(SY05) 조회에서 3월드 서버 호스트의 CPU 사용률이 21:00부터 한계에 닿아 있었다. 네트워크 지표는 정상이었고, 이는 서버 자원 지표가 한계에 가깝다는 조건과 맞다. E14 조회에서는 21:00부터 3월드 공성전이 진행 중이었다. 이는 대규모 콘텐츠 진행 시간과 겹친다는 조건과 맞다. 따라서 C20 서버 자원 부족 가설을 확정한다.\n-> 1차 담당 TM10",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

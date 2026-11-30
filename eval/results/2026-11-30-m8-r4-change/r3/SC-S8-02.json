@@ -1,0 +1,621 @@
+{
+  "run": {
+    "scenario": "SC-S8-02",
+    "split": "dev",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T16:58:20.668377+09:00",
+    "finished_at": "2026-11-30T16:59:54.464374+09:00",
+    "seconds": 93.8,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "ede7cedcfcf5b42869d608bf301873cc",
+    "rank_scoring": "change",
+    "llm_calls": 45,
+    "usage": {
+      "input": 125882,
+      "output": 10923,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.018049700000000002,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "model_preset": null,
+    "git_commit": "ffa52380abb48adad49900bf21d4c871b109eeac",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-30",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "7d7556cad5a5d162c8d7910c9fdbbe18739e65b0618a00a75b10f7760602991c"
+  },
+  "outputs": [
+    {
+      "symptom": "S8",
+      "incident_id": "INC-80bffc3bd4a3",
+      "report_ids": [
+        "RP-82b7558d3c7a",
+        "RP-fe6ab27d1101",
+        "RP-8dfac1abf02f",
+        "RP-cd4ea4555441",
+        "RP-017a89c263fd",
+        "RP-f796e9b97fb7",
+        "RP-f46cc0af5fa5",
+        "RP-6e3d507e8bae",
+        "RP-73920a9045e3",
+        "RP-523b39056549",
+        "RP-bc8c0315229e",
+        "RP-24fb591448cb",
+        "RP-e8696bbde99a",
+        "RP-b68228f3b17d",
+        "RP-52f13ca1162b",
+        "RP-698816cabb3e",
+        "RP-362bdbd62210",
+        "RP-46c4cb75fd0e",
+        "RP-eaf6c3581f01",
+        "RP-c85afdf48588"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "scope": "one_world",
+      "severity": "SEV2",
+      "escalated": true,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C20",
+          "rank": 1,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY05"
+              },
+              "result": "rule_out",
+              "detail": "서버 인프라의 자원, 네트워크 지표가 정상 범위다",
+              "reused": false
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "rule_out",
+              "detail": "21시부터 3월드 공성전이 진행 중이다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C21",
+          "rank": 2,
+          "score": 0,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "confirm",
+              "detail": "3월드 월드 서버에 공성전 시작 직후부터 처리 지연 로그가 계속 남는다",
+              "reused": false
+            },
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY05"
+              },
+              "result": "confirm",
+              "detail": "서버 인프라의 자원, 네트워크 지표가 정상 범위다",
+              "reused": true
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "confirm",
+              "detail": "21시부터 3월드 공성전이 진행 중이다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": "C21",
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1d3bde20b9ce",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d8ea11bc11fb",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-3a5c1d0cea80",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d6fddfdea3cd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-5983f4d8b2b5",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-988f271aba77",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-db2ca1807021",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-1b63f69a51e9",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ac5acc6c90c8",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-e206b4ac00a6",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-fe6ab27d1101",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-21258099da04"
+        },
+        {
+          "report_id": "RP-8dfac1abf02f",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-3b06f9012bd0"
+        },
+        {
+          "report_id": "RP-cd4ea4555441",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-3bbb22f404eb"
+        },
+        {
+          "report_id": "RP-017a89c263fd",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-a6386a547ade"
+        },
+        {
+          "report_id": "RP-f796e9b97fb7",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-e8f1ad652232"
+        },
+        {
+          "report_id": "RP-f46cc0af5fa5",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-c0e520102b1d"
+        },
+        {
+          "report_id": "RP-6e3d507e8bae",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-1a19bbab36b7"
+        },
+        {
+          "report_id": "RP-73920a9045e3",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-2c5fce1fddb4"
+        },
+        {
+          "report_id": "RP-523b39056549",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-8dd57bed9699"
+        },
+        {
+          "report_id": "RP-bc8c0315229e",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-c4b1f2674f18"
+        },
+        {
+          "report_id": "RP-24fb591448cb",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-e8aa1a6fdf87"
+        },
+        {
+          "report_id": "RP-e8696bbde99a",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-cb738292c1ac"
+        },
+        {
+          "report_id": "RP-b68228f3b17d",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-3a7dd9a61a68"
+        },
+        {
+          "report_id": "RP-52f13ca1162b",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-11ca50df2e9c"
+        },
+        {
+          "report_id": "RP-698816cabb3e",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-c326cafb6412"
+        },
+        {
+          "report_id": "RP-362bdbd62210",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-6ea972ffae92"
+        },
+        {
+          "report_id": "RP-46c4cb75fd0e",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-5427cd6b038f"
+        },
+        {
+          "report_id": "RP-eaf6c3581f01",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-1dd0fe09d890"
+        },
+        {
+          "report_id": "RP-c85afdf48588",
+          "channel": "CH01",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-46e2ca428456"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C20",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY05"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C20",
+          "tool": "query_content_schedule",
+          "check_id": "E14",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S8 대규모 콘텐츠 중 서버 과부하 (영향 범위 one_world, 심각도 SEV2)\n-> 원인 C20 서버 자원 부족 (점수 0): rule_out, 근거 ['E09', 'E14']. E09(query_resource_metrics, SY05) 결과는 '서버 인프라의 자원, 네트워크 지표가 정상 범위다'로 기대값(한계에 가깝거나 넘음)과 다르다. E14(query_content_schedule) 결과는 '21시부터 3월드 공성전이 진행 중이다'로 기대값(대규모 콘텐츠 시간과 겹침)과 일치한다. 필수 근거 중 하나가 기대값과 다르므로 C20 서버 자원 부족 가설은 배제된다. 공성 시간과의 겹침은 확인됐지만 자원 지표가 정상이므로 자원 부족 원인으로 보기 어렵다.\n-> 원인 C21 콘텐츠 처리 로직 비효율 (점수 0): confirm, 근거 ['E04', 'E09', 'E14']. 필수 판정 근거 3개가 모두 expect와 일치했다. E04(query_server_log, SY10) 결과는 3월드 월드 서버에 공성전 시작 직후부터 처리 지연 로그가 계속 남는다는 것으로, '특정 콘텐츠 처리 지연 로그가 있다'와 맞는다. E09 결과 K1(SY05 자원·네트워크 지표 정상 범위)은 '서버 인프라 자원에 여유가 있다'와 맞는다. E14 결과 K2는 21시부터 3월드 공성전이 진행 중이라는 것으로, '대규모 콘텐츠 진행 시간과 겹친다'와 맞는다. 제보들도 모두 3월드 공성 시작 직후 스킬 지연, 이동 튐, 끊김 증상을 말하고 있어 시간과 범위가 일치한다. 다만 로그는 공성 콘텐츠 처리 지연이 있었다는 사실까지만 보여 주고, 처리 로직 자체가 비효율적이라는 근거는 직접 제시하지 않는다. 따라서 확정은 판정 규칙에 따른 것이며, 로직 수준의 원인 특정은 추가 확인이 필요하다.\n-> 1차 담당 TM03",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

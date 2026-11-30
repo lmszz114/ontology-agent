@@ -2,6 +2,7 @@
 
 실행: python -m agents.extraction.run --out eval/results/<폴더> [--reps 3] [--only PM-01,CH-04] [--resume] [--allow-dirty]
       python -m agents.extraction.run --split test --allow-test --reps 3 --out eval/results/<폴더>   (M8 최종 실행)
+      python -m agents.extraction.run --models sonnet --reps 3 --out eval/results/<폴더>            (모델 파일럿, dev만)
 
 한 번의 실행은 한 세트의 문서만 돈다 (기본 dev). test 문서는 M8 최종 실행에서 처음 추출하므로 (4단계 4-2) --allow-test
 없이는 막는다. 문서는 먼저 python -m eval.corpus.load --split <세트>로 개발용 Neo4j에 적재한다. 결과는 <폴더>/rN/<문서 id>.yaml에 문서마다 남기고, 후보는 실행 ID <폴더 이름>-rN으로
@@ -20,12 +21,13 @@ from agents.extraction.pipeline import ExtractionError, run_document
 from agents.extraction.prompts import PROMPT_VERSION
 from agents.extraction.rules import Knowledge
 from common.files import write_text_atomic
-from common.models import LLM, load_model_config, make_anthropic_client
+from common.models import LLM, make_anthropic_client
 from common.packages import PackageError, load_package
 from common.tracing import Tracer
 from common.writers.extraction import ID_PATTERN, list_candidates, record_candidates
 from eval.corpus.check import PLAN_PATH, load_plan
 from eval.corpus.generate import doc_path
+from eval.pilot import pilot_model_config, preset_names
 from eval.runner.__main__ import check_loaded_seed
 from eval.runner.runner import RESULTS_DIR, ROOT, RunnerError, check_out_dir, git_state
 from ontology.db import get_driver
@@ -33,7 +35,8 @@ from ontology.seed import load_seed, seed_hash
 
 KST = timezone(timedelta(hours=9))
 # 이어서 돌릴 때 앞 실행과 같아야 하는 값
-SAME = ("org", "split", "prompt_version", "git_commit", "git_dirty", "seed_hash", "plan_hash", "models", "package")
+SAME = ("org", "split", "prompt_version", "git_commit", "git_dirty", "seed_hash", "plan_hash", "models", "package",
+        "model_preset")
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -46,7 +49,11 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--resume", action="store_true", help="결과 파일이 있는 문서는 건너뛴다")
     p.add_argument("--allow-dirty", action="store_true")
     p.add_argument("--org", default="org-a")
-    return p.parse_args(argv)
+    p.add_argument("--models", choices=preset_names(), help="모델 파일럿 설정 (dev 문서에서만, 4단계 2-3)")
+    args = p.parse_args(argv)
+    if args.models and args.split == "test":
+        p.error("모델 파일럿(--models)은 dev 문서로만 한다. test는 본 실험에만 쓴다")
+    return args
 
 
 def _hash(path: Path) -> str:
@@ -95,10 +102,11 @@ def prepare(args) -> tuple[Path, dict, list[dict]]:
         package = load_package(args.org, uses={"extraction": PROMPT_VERSION})
     except (PackageError, ValueError) as exc:
         raise RunnerError(f"배포 패키지를 쓸 수 없다: {exc}") from exc
-    config = package.models
+    config = pilot_model_config(args.org, args.models)
     meta = {"org": args.org, "split": args.split, "prompt_version": PROMPT_VERSION, "git_commit": git.commit,
             "git_dirty": git.dirty, "seed_hash": seed_hash(package.seed), "plan_hash": _hash(PLAN_PATH),
-            "models": {t: config.model_for(t) for t in ("extraction", "normalization")}, "package": package.record()}
+            "models": {t: config.model_for(t) for t in ("extraction", "normalization")}, "package": package.record(),
+            "model_preset": args.models}
     run_file = out / "run.yaml"
     if run_file.exists():
         before = yaml.safe_load(run_file.read_text(encoding="utf-8"))
@@ -132,7 +140,7 @@ def main(argv=None) -> int:
             check_loaded_seed(driver, args.org, meta["seed_hash"])
             check_documents(driver, docs)
             tracer = Tracer.from_env()
-            llm = LLM(load_model_config(args.org), tracer, make_anthropic_client())
+            llm = LLM(pilot_model_config(args.org, args.models), tracer, make_anthropic_client())
             out.mkdir(parents=True, exist_ok=True)
             run_file = out / "run.yaml"
             if not run_file.exists():

@@ -122,15 +122,16 @@ def prepare_event_layer(driver, scenario: dict) -> None:
 
 @asynccontextmanager
 async def agent_deps(scenario_path: Path, *, config: str, org: str, tracer: Tracer, llm: LLM, driver,
-                     neo4j_uri: str | None = None, approval: bool = False):
+                     neo4j_uri: str | None = None, approval: bool = False, rank_scoring: str = "both"):
     """MCP 서버(온톨로지 조회, 모의 도구, 문서 검색)를 띄우고 진단 그래프의 의존 객체를 만든다.
 
-    평가 실행(run_scenario)과 데모 실행(agents.diagnosis.demo)이 같이 쓴다. 모의 도구는 scenario_path의 environment로 답한다
+    평가 실행(run_scenario)과 데모 실행(agents.diagnosis.demo)이 같이 쓴다. 모의 도구는 scenario_path의 environment로 답한다.
+    rank_scoring은 온톨로지 조회 서버의 원인 점수 요소다 (R4 제거 실험, 기본은 둘 다)
     """
     if config not in KNOWLEDGE:
         raise ValueError(f"등록되지 않은 구성이다: {config} (구성: {sorted(KNOWLEDGE)})")
     onto_params = _server("mcp_servers.ontology_query.server",
-                          {"ORG": org} | ({"NEO4J_URI": neo4j_uri} if neo4j_uri else {}))
+                          {"ORG": org, "RANK_SCORING": rank_scoring} | ({"NEO4J_URI": neo4j_uri} if neo4j_uri else {}))
     mock_params = _server("mcp_servers.mock_tools.server", {"ORG": org, "MOCK_ENV_FILE": str(scenario_path.resolve())})
     docs_params = (_server("mcp_servers.doc_search.server",
                            {"ORG": org} | {k: os.environ[k] for k in SEARCH_ENV if k in os.environ})
@@ -151,13 +152,13 @@ async def agent_deps(scenario_path: Path, *, config: str, org: str, tracer: Trac
 
 
 async def run_scenario(scenario: dict, scenario_path: Path, *, config: str, org: str, tracer: Tracer, llm: LLM,
-                       driver, neo4j_uri: str | None = None) -> dict:
+                       driver, neo4j_uri: str | None = None, rank_scoring: str = "both") -> dict:
     """neo4j_uri를 주면 온톨로지 조회 서버가 그 DB를 읽는다. driver도 같은 DB에 연결돼 있어야 한다 (C-ext)."""
     if config not in KNOWLEDGE:
         raise ValueError(f"등록되지 않은 구성이다: {config} (구성: {sorted(KNOWLEDGE)})")
     prepare_event_layer(driver, scenario)
     async with agent_deps(scenario_path, config=config, org=org, tracer=tracer, llm=llm, driver=driver,
-                          neo4j_uri=neo4j_uri) as deps:
+                          neo4j_uri=neo4j_uri, rank_scoring=rank_scoring) as deps:
         knowledge = deps.knowledge
         graph = build_graph(deps)
         started = datetime.now(KST)
@@ -179,6 +180,8 @@ async def run_scenario(scenario: dict, scenario_path: Path, *, config: str, org:
             "seconds": round((finished - started).total_seconds(), 1),
             "models": sorted({r.model for r in deps.llm_results}), "prompt_version": PROMPT_VERSION,
             "trace_id": trace_id,
+            # 원인 점수에 넣은 요소. 기본은 both이고 나머지는 R4 제거 실험이다 (4단계 6장)
+            "rank_scoring": rank_scoring,
             "llm_calls": len(deps.llm_results), "usage": usage,
             "cost_usd": sum(r.cost["total"] for r in deps.llm_results),
             # 지식 공급자의 답이 검증에 두 번 실패한 질문 (구성 A). 그래프 공급자는 없다

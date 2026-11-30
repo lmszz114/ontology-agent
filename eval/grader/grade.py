@@ -45,7 +45,7 @@ OUTPUT_FIELDS = ("symptom", "scope", "severity", "hypotheses", "root_cause", "pr
 # git_dirty는 실행기(eval/runner)가 남긴다. 그 전 결과에는 없어서 없음(None)으로 읽는다
 # package(배포 패키지 id와 버전)는 M6부터 남긴다. 그 전 결과는 없음으로 같다
 SAME_IN_FOLDER = ("config", "org", "mode", "split", "models", "prompt_version", "git_commit", "git_dirty", "seed_hash",
-                  "cext_from", "search_settings", "package")
+                  "cext_from", "search_settings", "package", "rank_scoring", "model_preset")
 
 # 처음 틀린 단계를 찾는 순서 (4단계 5-5). 검색 단계는 구성 B를 붙일 때 더한다
 STAGES = (
@@ -179,6 +179,10 @@ def load_results(folder: Path) -> list[tuple[str, list[dict]]]:
             for i, output in enumerate(data["outputs"]):
                 _check_fields(f"{where} outputs[{i}]", output, OUTPUT_FIELDS)
             for key in SAME_IN_FOLDER:
+                if key == "models" and data["run"].get("model_preset"):
+                    # models는 그 시나리오에서 실제로 부른 모델이다. 작업마다 모델이 다른 파일럿(라우팅)에서는 접수만 하고
+                    # 끝난 시나리오와 진단까지 간 시나리오가 다르다. 같은 조건인지는 파일럿 설정 이름으로 본다
+                    continue
                 value = data["run"].get(key)
                 value = tuple(value) if isinstance(value, list) else value
                 if key in seen and seen[key][0] != value:
@@ -519,7 +523,9 @@ def grade_folder(folder: Path, seed: dict | None = None) -> dict:
         "folder": str(folder),
         "meta": {
             "config": first["config"], "org": first["org"], "mode": first["mode"], "split": first["split"],
-            "models": first["models"], "prompt_version": first["prompt_version"], "git_commit": first["git_commit"],
+            "models": sorted({m for _, results in reps for r in results for m in r["run"]["models"]}),
+            "rank_scoring": first.get("rank_scoring"), "model_preset": first.get("model_preset"),
+            "prompt_version": first["prompt_version"], "git_commit": first["git_commit"],
             "git_dirty": first.get("git_dirty"), "seed_hash": first.get("seed_hash"),
             "cext_from": first.get("cext_from"),
             "knowledge_graphs": {name: results[0]["run"]["knowledge_graph"]["hash"] for name, results in reps

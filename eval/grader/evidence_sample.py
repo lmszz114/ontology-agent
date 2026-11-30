@@ -10,7 +10,8 @@
 표본은 관계 종류마다 돌아가며 고른다(정해진 난수 씨앗). 판정 모델에는 문서 정답(설계표)을 주지 않는다. 근거 문장과 그
 문장이 든 단락만 준다. 별칭 후보는 코드가 이름 정규화 결과로 만든 후보라 근거 문장이 이름이 나온 문장일 뿐이다(5단계 5장).
 그래서 별칭은 "그 이름이 그 대상을 가리키는지"를 묻는다.
-dev 문서 추출 결과만 쓴다 (4단계 4-2).
+dev와 test 추출 결과를 모두 받는다. test 추출 결과는 최종 실행(M8)이 끝난 뒤에만 본다 (4단계 4-2). 본 결과로 추출
+프롬프트를 고치지 않는다.
 """
 
 import argparse
@@ -30,6 +31,9 @@ from eval.corpus.load import document_fields
 PROMPT_VERSION = "evidence-check-v1"
 SEED = 20261125
 VERDICTS = ("supported", "partial", "unsupported")
+# 판정 하나의 출력 한도. 400으로는 test 표본에서 이유 문장이 한도에 걸려 판정이 끝나지 않은 후보가 있었다 (M8).
+# 판정 프롬프트는 그대로다. 한도에 걸리면 지금처럼 멈추고 판정을 지어내지 않는다
+MAX_TOKENS = 1000
 MEANING = {
     "OWNS": "{s} 팀이 {o} 시스템을 담당한다", "DEPENDS_ON": "{s} 시스템이 {o} 시스템에 의존한다",
     "OBSERVED_IN": "{s} 증상이 {o} 시스템에서 나타난다", "MAY_BE_CAUSED_BY": "{s} 증상의 원인 후보로 {o}가 있다",
@@ -53,12 +57,27 @@ SCHEMA = {
 }
 
 
+def run_split(folder: Path) -> str:
+    """추출 결과의 문서 세트. 표본의 단락을 이 세트의 문서 원문에서 찾는다."""
+    split = yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8")).get("split")
+    if split not in ("dev", "test"):
+        raise SystemExit(f"{folder}: 추출 결과의 문서 세트를 알 수 없다 (split={split})")
+    return split
+
+
 def load_rep(folder: Path, rep: str) -> list[dict]:
-    run = yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8"))
-    if run.get("split") != "dev":
-        raise SystemExit(f"{folder}: dev 문서 추출 결과만 쓴다 (split={run.get('split')})")
     if not (folder / rep).is_dir():
         raise SystemExit(f"{folder / rep}: 반복 폴더가 없다")
+    # 문서를 모두 돈 반복만 받는다. 추출이 끝나기 전의 반복에서 표본을 뽑으면 일부 문서만 본 결과가 되고, test 문서라면
+    # 최종 실행이 끝나기 전에 원문 일부가 판정 모델로 나간다 (PR #47 리뷰). C-ext 빌더(ontology/cext)와 같은 확인이다
+    # 문서 목록(documents)을 남기기 전의 실행 기록(M4 dev 추출)은 모든 반복 폴더에 있는 문서의 합집합을 기준으로 삼는다.
+    # 이때는 모든 반복에서 똑같이 빠진 문서를 찾지 못한다. 지금의 추출 명령은 항상 목록을 남긴다
+    found = {p.name: {f.stem for f in p.glob("*.yaml")} for p in folder.glob("r*") if p.is_dir()}
+    expected = set(yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8")).get("documents") or [])
+    expected = expected or set().union(*found.values())
+    missing = sorted(expected - found[rep])
+    if missing:
+        raise SystemExit(f"{folder / rep}: 문서를 모두 돌지 않은 반복이다. 빠진 문서 {missing}")
     out = []
     for path in sorted((folder / rep).glob("*.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -149,7 +168,8 @@ def main(argv=None) -> int:
     parser.add_argument("--org", default="org-a")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
-    docs = {d["id"]: document_fields(d)["text"] for d in load_plan() if d["split"] == "dev"}
+    split = run_split(Path(args.folder))
+    docs = {d["id"]: document_fields(d)["text"] for d in load_plan() if d["split"] == split}
     picked = sample(load_rep(Path(args.folder), args.rep), args.n)
     prompts = [prompt(c, docs) for c in picked]
     if args.dry_run:
@@ -169,7 +189,7 @@ def main(argv=None) -> int:
                         input={"folder": args.folder, "rep": args.rep, "n": len(picked)}):
             for c, text in zip(picked, prompts):
                 result = llm.call(task="grading", name=f"evidence.{c['candidate']}", system=SYSTEM,
-                                  messages=[{"role": "user", "content": text}], max_tokens=400, output_schema=SCHEMA,
+                                  messages=[{"role": "user", "content": text}], max_tokens=MAX_TOKENS, output_schema=SCHEMA,
                                   metadata={"candidate": c["candidate"], "prompt_version": PROMPT_VERSION})
                 if result.message.stop_reason != "end_turn":
                     raise SystemExit(f"{c['candidate']}: 판정이 끝나지 않았다 (stop_reason={result.message.stop_reason})")
@@ -186,7 +206,7 @@ def main(argv=None) -> int:
     by_rel = defaultdict(lambda: {v: 0 for v in VERDICTS})
     for r in rows:
         by_rel[r["relation"]][r["verdict"]] += 1
-    out = {"folder": args.folder, "rep": args.rep, "prompt_version": PROMPT_VERSION, "seed": SEED, "n": len(rows),
+    out = {"folder": args.folder, "rep": args.rep, "split": split, "prompt_version": PROMPT_VERSION, "seed": SEED, "n": len(rows),
            "summary": summary, "by_relation": dict(by_rel), "total_cost_usd": round(total, 5), "samples": rows}
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)

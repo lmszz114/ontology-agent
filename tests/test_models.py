@@ -301,3 +301,26 @@ def test_output_schema_is_sent_as_json_format(config):
         task="intake", name="intake", messages=[{"role": "user", "content": "x"}], output_schema=schema)
     assert messages.calls[0]["output_config"] == {"format": {"type": "json_schema", "schema": schema}}
     assert result.json() == {"symptom_id": "S1"}
+
+
+def test_pilot_presets_change_only_listed_tasks(config):
+    """모델 파일럿 (4단계 2-3): 적은 작업의 모델만 바꾼다. 원문 생성과 채점은 그대로다."""
+    from eval.pilot import pilot_model_config, preset_names
+
+    assert preset_names() == ["routing", "sonnet"]
+    assert pilot_model_config("org-a", None).tasks == config.tasks
+    routing = pilot_model_config("org-a", "routing").tasks
+    assert routing == config.tasks | {"diagnosis": "claude-sonnet-5-5"}
+    sonnet = pilot_model_config("org-a", "sonnet").tasks
+    assert {sonnet[t] for t in ("intake", "diagnosis", "extraction", "normalization")} == {"claude-sonnet-5-5"}
+    assert (sonnet["generation"], sonnet["grading"]) == (config.tasks["generation"], config.tasks["grading"])
+    with pytest.raises(ModelConfigError, match="파일럿 설정"):
+        pilot_model_config("org-a", "opus")
+
+
+def test_with_tasks_refuses_unknown_task_or_unpriced_model(config):
+    with pytest.raises(ModelConfigError, match="작업"):
+        config.with_tasks({"review": "claude-sonnet-5-5"})
+    with pytest.raises(ModelConfigError, match="단가"):
+        config.with_tasks({"diagnosis": "no-such-model"})
+    assert config.tasks["diagnosis"] == "claude-haiku-5-5"  # 원래 설정은 바뀌지 않는다

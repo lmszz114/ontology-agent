@@ -53,3 +53,46 @@ def test_missing_or_empty_rep_stops(tmp_path):
     (tmp_path / "r1").mkdir()
     with pytest.raises(SystemExit):
         load_rep(tmp_path, "r1")
+
+
+def test_split_comes_from_the_extraction_run(tmp_path):
+    """표본의 단락은 추출한 문서 세트의 원문에서 찾는다. test 추출 결과도 받는다 (M8 최종 실행 뒤)."""
+    import pytest
+
+    from eval.grader.evidence_sample import run_split
+
+    assert run_split(EXTRACT_DEV) == "dev"
+    (tmp_path / "run.yaml").write_text("split: test\n", encoding="utf-8")
+    assert run_split(tmp_path) == "test"
+    (tmp_path / "run.yaml").write_text("org: org-a\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        run_split(tmp_path)
+
+
+def test_incomplete_rep_is_refused(tmp_path):
+    """문서를 모두 돌지 않은 반복에서는 표본을 뽑지 않는다 (PR #47 리뷰)."""
+    import pytest
+
+    (tmp_path / "run.yaml").write_text("split: test\ndocuments: [PM-01, PM-02]\n", encoding="utf-8")
+    (tmp_path / "r1").mkdir()
+    done = "document_id: PM-01\ncandidates:\n- {relation: OWNS}\n"
+    (tmp_path / "r1" / "PM-01.yaml").write_text(done, encoding="utf-8")
+    with pytest.raises(SystemExit, match="PM-02"):
+        load_rep(tmp_path, "r1")
+    (tmp_path / "r1" / "PM-02.yaml").write_text(done.replace("PM-01", "PM-02"), encoding="utf-8")
+    assert [c["candidate"] for c in load_rep(tmp_path, "r1")] == ["PM-01:001", "PM-02:001"]
+
+
+def test_incomplete_rep_is_refused_without_document_list(tmp_path):
+    """문서 목록이 없는 예전 기록은 반복들의 합집합과 견준다. 다른 반복에 있는 문서가 빠진 반복은 받지 않는다."""
+    import pytest
+
+    (tmp_path / "run.yaml").write_text("split: dev\n", encoding="utf-8")
+    done = "document_id: PM-01\ncandidates:\n- {relation: OWNS}\n"
+    for rep, docs in (("r1", ["PM-01"]), ("r2", ["PM-01", "PM-02"])):
+        (tmp_path / rep).mkdir()
+        for doc in docs:
+            (tmp_path / rep / f"{doc}.yaml").write_text(done.replace("PM-01", doc), encoding="utf-8")
+    with pytest.raises(SystemExit, match="PM-02"):
+        load_rep(tmp_path, "r1")
+    assert len(load_rep(tmp_path, "r2")) == 2

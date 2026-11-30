@@ -1,0 +1,327 @@
+{
+  "run": {
+    "scenario": "SC-S6-02",
+    "split": "dev",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T16:50:10.616421+09:00",
+    "finished_at": "2026-11-30T16:50:38.125398+09:00",
+    "seconds": 27.5,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "5dd9db9578d4d4d7a18e99cdcfd88c7f",
+    "rank_scoring": "change",
+    "llm_calls": 11,
+    "usage": {
+      "input": 31933,
+      "output": 3771,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0050788,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "model_preset": null,
+    "git_commit": "ffa52380abb48adad49900bf21d4c871b109eeac",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-30",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "306905b4305aba82261485a88750562692203285acf6bf8e1e851ff2367ca001"
+  },
+  "outputs": [
+    {
+      "symptom": "S6",
+      "incident_id": "INC-f6d31dbf3087",
+      "report_ids": [
+        "RP-fcfc779e6201",
+        "RP-60fd274860e7",
+        "RP-4a001a0e9e4d",
+        "RP-6d0614c44f72"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C15",
+          "rank": 1,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E05",
+              "tool": "query_table_change",
+              "args": {
+                "area": "probability"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 게임 데이터 테이블 확률 영역의 변경 이력이 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E08",
+              "tool": "compare_probability",
+              "args": {},
+              "result": "rule_out",
+              "detail": "공개 페이지의 최고 등급 확률은 3.0%, 확률 테이블은 0.3%, 최근 실제 결과는 0.3%다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C16",
+          "rank": 2,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E05",
+              "tool": "query_table_change",
+              "args": {
+                "area": "probability"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 게임 데이터 테이블 확률 영역의 변경 이력이 없다",
+              "reused": true
+            },
+            {
+              "check_id": "E08",
+              "tool": "compare_probability",
+              "args": {},
+              "result": "rule_out",
+              "detail": "공개 페이지의 최고 등급 확률은 3.0%, 확률 테이블은 0.3%, 최근 실제 결과는 0.3%다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C17",
+          "rank": 3,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E08",
+              "tool": "compare_probability",
+              "args": {},
+              "result": "rule_out",
+              "detail": "공개 페이지의 최고 등급 확률은 3.0%, 확률 테이블은 0.3%, 최근 실제 결과는 0.3%다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-cad4338fe3f2",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-44acba0af9cc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-021e890a426a",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a98e65876110",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-fca982a0a4e4",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-29ead71b8ca7",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-99d4d7fa3ad2",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-02ecf97e7185",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-60fd274860e7",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-02dd32425dc7"
+        },
+        {
+          "report_id": "RP-4a001a0e9e4d",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-faf6e2866158"
+        },
+        {
+          "report_id": "RP-6d0614c44f72",
+          "channel": "CH03",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-80d29eeac23f"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C15",
+          "tool": "query_table_change",
+          "check_id": "E05",
+          "args": {
+            "area": "probability"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C15",
+          "tool": "compare_probability",
+          "check_id": "E08",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S6 확률형 아이템 확률 표기 불일치 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C15 공개 페이지 표기 오류 (점수 0): rule_out, 근거 ['E05', 'E08']. E05 결과: 증상 시작 전 확률 테이블 변경 이력이 없어 expect(변경 이력 없음)와 일치한다. E08 결과: 공개 페이지 최고 등급 확률은 3.0%, 확률 테이블은 0.3%, 실제 결과는 0.3%로, 공개 수치와 테이블 수치가 다르지만 테이블 수치와 실제 결과는 같다. expect는 '공개 수치와 테이블 수치가 다르고, 테이블 수치와 실제 결과가 같다'이므로 일치한다. 두 required 근거가 모두 expect와 맞아 확정 조건이 충족되었다. 다만 판정 근거상 expect는 '공개 페이지 표기 오류'가 맞다는 방향이었고, 이 조회 결과는 실제 뽑기 결과가 테이블(0.3%)을 따르고 공개 페이지(3.0%)만 다르다는 것을 보여준다. 따라서 원인 가설 C15 '공개 페이지 표기 오류'와 일관되며, 가설의 판정 근거 기준으로는 확정 조건이 모두 맞은 상태이므로 rule_out이 아닌 확정 방향의 결과다. 단, 입력된 result 선택지 중 확정 결과는 confirm이므로 아래 값을 확인해야 한다.\n-> 원인 C16 확률 테이블 값 오류 (점수 0): rule_out, 근거 ['E05', 'E08']. 판정 근거 E05는 증상 시작 전 확률 테이블 변경 이력이 있어야 한다는 조건이었지만, 이미 조회된 K1에서 증상 시작 전 확률 영역 변경 이력이 없다고 확인되었다. 필수 근거 중 하나가 expect와 다르므로 확정할 수 없고 배제된다. E08은 expect와 일치했다(K2: 공개 최고 등급 확률 3.0%, 테이블 0.3%, 실제 결과 0.3%로 테이블 수치와 실제 결과가 같음). 다만 공개 페이지 표기(3.0%)와 테이블(0.3%)의 차이가 있으므로 이는 테이블 값 자체가 아닌 공개 표기 쪽 문제일 가능성이 있으며, 이 부분은 이번 가설의 판정 범위 밖이다.\n-> 원인 C17 확률 모듈 로직 오류 (점수 0): rule_out, 근거 ['E08']. 필수 판정 근거 E08의 기대값은 공개 수치와 테이블 수치가 같은데 실제 결과가 테이블과 다른 경우다. 이미 조회한 K2에서 공개 최고 등급 확률은 3.0%, 확률 테이블은 0.3%, 최근 실제 결과는 0.3%로 나왔다. 공개 수치와 테이블 수치가 달라 기대값과 맞지 않으므로 필수 조건 하나가 어긋났다. 실제 결과는 테이블과 일치하므로 확률 모듈이 테이블 값대로 동작하고 있다고 볼 수 있다. 따라서 C17(확률 모듈 로직 오류)은 배제한다. 불일치는 모듈 로직이 아니라 안내 페이지에 적힌 공개 확률 표기 쪽에서 생긴 것으로 보인다. 참고용 E06은 확정·배제에 쓰지 않아 조회하지 않았고, K1에서 확률 테이블 변경 이력이 없다는 점도 이 판단과 일치한다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: []"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

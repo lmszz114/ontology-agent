@@ -423,3 +423,13 @@ def test_output_errors_are_counted_even_when_the_run_finishes():
     g = grade(r)
     assert len(g["output_errors"]) == 2
     assert aggregate([g])["output_errors"] == 2
+
+
+def test_config_label_names_the_side_experiment():
+    """부가 실험은 모두 구성 C다. 비교표에서 바꾼 조건으로 구분한다."""
+    from eval.grader.report import config_label
+
+    assert config_label({"config": "C"}) == "구성 C"
+    assert config_label({"config": "C", "rank_scoring": "both", "model_preset": None}) == "구성 C"
+    assert config_label({"config": "C", "rank_scoring": "prior"}) == "구성 C (원인 점수 prior)"
+    assert config_label({"config": "C", "rank_scoring": "both", "model_preset": "routing"}) == "구성 C (모델 routing)"

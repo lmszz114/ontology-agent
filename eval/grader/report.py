@@ -46,10 +46,21 @@ def _spread(s: dict, kind: str) -> str:
     return text
 
 
+def config_label(meta: dict) -> str:
+    """구성 이름. 부가 실험(R4 제거 실험, 모델 파일럿)은 같은 구성 C라서 바꾼 조건을 붙여 구분한다."""
+    label = f"구성 {meta['config']}"
+    extra = []
+    if meta.get("rank_scoring") not in (None, "both"):
+        extra.append(f"원인 점수 {meta['rank_scoring']}")
+    if meta.get("model_preset"):
+        extra.append(f"모델 {meta['model_preset']}")
+    return label + (f" ({', '.join(extra)})" if extra else "")
+
+
 def meta_lines(meta: dict) -> list[str]:
     return [
         f"- 실행: {meta['started_at'][:10]} (KST), 첫 시나리오 시작 {meta['started_at']}, 마지막 시작 {meta['finished_at']}",
-        f"- 구성 {meta['config']}, 조직 설정 {meta['org']}, 모드 {meta['mode']}",
+        f"- {config_label(meta)}, 조직 설정 {meta['org']}, 모드 {meta['mode']}",
         f"- 모델 {', '.join(meta['models'])}, 프롬프트 {meta['prompt_version']}, 커밋 {meta['git_commit'][:7]}"
         + {True: " (커밋하지 않은 변경 있음)", False: "", None: " (커밋하지 않은 변경 여부 기록 없음)"}[meta.get("git_dirty")],
         f"- 시나리오 묶음 {meta['split']} {len(meta['scenarios'])}건, 반복 {meta['repetitions']}회",
@@ -78,7 +89,7 @@ NOTES = [
 def folder_markdown(result: dict) -> str:
     meta, summary = result["meta"], result["summary"]
     reps = result["reps"]
-    lines = [f"# 채점 결과 (구성 {meta['config']})", "", *meta_lines(meta), *NOTES, "", "## 지표", "",
+    lines = [f"# 채점 결과 ({config_label(meta)})", "", *meta_lines(meta), *NOTES, "", "## 지표", "",
              "| 지표 | " + " | ".join(r["rep"] for r in reps) + " | 평균 (표본 표준편차) |",
              "| --- | " + " | ".join("---" for _ in reps) + " | --- |"]
     for key, label, kind in ALL_KEYS:
@@ -144,12 +155,12 @@ def compare_markdown(results: list[dict]) -> str:
     """여러 폴더(구성)를 나란히 놓는다. 시나리오 묶음이 다르면 비교표 위에 적는다."""
     lines = ["# 구성 비교", ""]
     for r in results:
-        lines += [f"## 구성 {r['meta']['config']}: {r['folder']}", *meta_lines(r["meta"]), ""]
+        lines += [f"## {config_label(r['meta'])}: {r['folder']}", *meta_lines(r["meta"]), ""]
     sets = {tuple(r["meta"]["scenarios"]) for r in results}
     if len(sets) > 1:
         lines += ["- 주의: 폴더마다 시나리오 묶음이 다르다. 같은 조건의 비교가 아니다", ""]
     lines += _condition_warnings(results)
-    lines += ["| 지표 | " + " | ".join(f"구성 {r['meta']['config']}" for r in results) + " |",
+    lines += ["| 지표 | " + " | ".join(config_label(r["meta"]) for r in results) + " |",
               "| --- | " + " | ".join("---" for _ in results) + " |"]
     for key, label, kind in ALL_KEYS:
         lines.append(f"| {label} | " + " | ".join(_spread(r["summary"][key], kind) for r in results) + " |")

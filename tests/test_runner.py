@@ -388,3 +388,21 @@ def test_result_file_link_is_replaced_not_followed(tmp_path):
     run([(1, PATHS[0])], out)
     assert victim.read_text(encoding="utf-8") == "원래 내용"
     assert not (out / "r1" / "SC-S1-01.json").is_symlink()
+
+
+def test_side_experiment_options_only_for_config_c_on_dev(tmp_path, monkeypatch):
+    """R4 제거 실험과 모델 파일럿은 구성 C의 dev로만 한다 (M8 계획 결정 1). 조건은 이어 돌리기 확인에 들어간다."""
+    for extra in (["--rank-scoring", "prior"], ["--models", "sonnet"]):
+        with pytest.raises(SystemExit):
+            cli.parse_args(["--config", "A", "--split", "dev", "--out", str(tmp_path)] + extra)
+        with pytest.raises(SystemExit):
+            cli.parse_args(["--config", "C", "--split", "test", "--allow-test", "--out", str(tmp_path)] + extra)
+    monkeypatch.setattr(cli, "check_out_dir", lambda out: None)
+    monkeypatch.setattr(cli, "git_state", lambda out, inputs=(): GitState("abc", False, []))
+    base = ["--config", "C", "--scenario", str(PATHS[0]), "--out", str(tmp_path)]
+    seen = {}
+    monkeypatch.setattr(cli, "plan", lambda paths, **kw: seen.update(kw["expected"]) or [])
+    cli.prepare(cli.parse_args(base))
+    assert (seen["rank_scoring"], seen["model_preset"]) == ("both", None)
+    cli.prepare(cli.parse_args(base + ["--rank-scoring", "none", "--models", "routing"]))
+    assert (seen["rank_scoring"], seen["model_preset"]) == ("none", "routing")

@@ -1,0 +1,118 @@
+document_id: RB-01
+run_id: 2026-11-30-m8-pilot-extract-sonnet-r3
+candidates:
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 결제 승인·기록 오류
+    id: C01
+  object:
+    type: Procedure
+    name: 보상 지급
+    id: P6
+  props:
+    condition: 미지급
+  evidence_spans:
+  - 첫째, 결제 승인이나 기록에 오류가 있었고 그 결과 상품이 미지급 상태인 경우다.
+  - 결제 승인·기록 오류와 이벤트 설정 오류는 미지급이 확인되어야 절차를 연다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM09
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 이벤트 설정 오류
+    id: C11
+  object:
+    type: Procedure
+    name: 보상 지급
+    id: P6
+  props:
+    condition: 미지급
+  evidence_spans:
+  - 넷째, 이벤트 설정 오류로 보상이 미지급된 경우다.
+  - 결제 승인·기록 오류와 이벤트 설정 오류는 미지급이 확인되어야 절차를 연다.
+  confidence: 0.9
+  match: existing
+  reviewers:
+  - TM01
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 우편함 지급 누락
+    id: C02
+  object:
+    type: Procedure
+    name: 보상 지급
+    id: P6
+  props: {}
+  evidence_spans:
+  - 둘째, 우편함 지급 누락이 확인된 경우다.
+  - 반면 우편함 지급 누락과 상품 설정 오류는 원인이 확인되면 이 절차를 연다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM03
+- relation: RESOLVED_BY
+  subject:
+    type: Cause
+    name: 상품 설정 오류
+    id: C03
+  object:
+    type: Procedure
+    name: 보상 지급
+    id: P6
+  props: {}
+  evidence_spans:
+  - 셋째, 상품 설정 오류가 확인된 경우다.
+  - 반면 우편함 지급 누락과 상품 설정 오류는 원인이 확인되면 이 절차를 연다.
+  confidence: 0.85
+  match: existing
+  reviewers:
+  - TM06
+- relation: ALIAS
+  subject:
+    type: Cause
+    name: 결제 승인, 기록 오류
+    id: C01
+  object:
+    type: Name
+    name: 결제 승인·기록 오류
+    id: null
+  props: {}
+  evidence_spans:
+  - 결제 승인·기록 오류와 이벤트 설정 오류는 미지급이 확인되어야 절차를 연다.
+  confidence: 0.9
+  match: new
+  reviewers:
+  - TM09
+dropped: []
+stats:
+  raw: 4
+  names_by_code: 7
+  names_to_llm: 1
+  names_by_llm: 1
+  kept: 5
+calls:
+- task: extraction
+  model: claude-sonnet-5-5
+  usage:
+    input: 1020
+    output: 1354
+    cache_read: 2530
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.015833
+  stop_reason: end_turn
+- task: normalization
+  model: claude-sonnet-5-5
+  usage:
+    input: 1010
+    output: 26
+    cache_read: 0
+    cache_write_5m: 0
+    cache_write_1h: 0
+  cost: 0.00228
+  stop_reason: end_turn
+cost_usd: 0.018113
