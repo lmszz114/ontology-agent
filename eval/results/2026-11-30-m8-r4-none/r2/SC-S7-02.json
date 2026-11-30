@@ -1,0 +1,380 @@
+{
+  "run": {
+    "scenario": "SC-S7-02",
+    "split": "dev",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T17:11:29.378143+09:00",
+    "finished_at": "2026-11-30T17:11:58.339396+09:00",
+    "seconds": 29.0,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "93044677be57697e004272afcb9d678d",
+    "rank_scoring": "none",
+    "llm_calls": 13,
+    "usage": {
+      "input": 39287,
+      "output": 3690,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0057737000000000005,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "model_preset": null,
+    "git_commit": "38dfd13d5dab35c1300e4cc761534fadb5bbbc03",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-30",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "caec21171dcca6df28f0aa76250814ad9f7a56550ff03b88a2364f4930a2f2cb"
+  },
+  "outputs": [
+    {
+      "symptom": "S7",
+      "incident_id": "INC-548a603133b4",
+      "report_ids": [
+        "RP-b8e99ddff51c",
+        "RP-7921d71daa26",
+        "RP-f5d94a2b71da"
+      ],
+      "report_indexes": [
+        0,
+        1,
+        3
+      ],
+      "scope": "all_service",
+      "severity": "SEV1",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C14",
+          "rank": 1,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E11",
+              "tool": "query_account_activity",
+              "args": {},
+              "result": "rule_out",
+              "detail": "거래와 행동이 여러 계정에 고르게 퍼져 있다",
+              "reused": false
+            },
+            {
+              "check_id": "E10",
+              "tool": "query_currency_supply",
+              "args": {},
+              "result": "rule_out",
+              "detail": "재화 유통량이 평소 범위다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C18",
+          "rank": 2,
+          "score": 0,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY14"
+              },
+              "result": "rule_out",
+              "detail": "거래소에 증상과 관련된 오류 로그가 없다. 거래소에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY14"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 거래소 배포 이력이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C19",
+          "rank": 3,
+          "score": 0,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY11"
+              },
+              "result": "confirm",
+              "detail": "게임 DB의 쿼리 대기 시간이 20시부터 평소의 15배이고 연결 수가 한계에 가깝다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C19",
+      "primary_team": "TM10",
+      "collaborators": [
+        {
+          "team_id": "TM03",
+          "why": "같은 시스템의 다른 부분 담당"
+        }
+      ],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-7bdbb0162a90",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-787d53df5775",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-8720e702a5b4",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c2ce60f505d5",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a918fe8838ff",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-49bf6658d9e2",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-2a7cbb1a8afa",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-ea454b1858ce",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-fb22859f5715",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-9e963e35b462",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-7921d71daa26",
+          "channel": "CH02",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-d1affeb51016"
+        },
+        {
+          "report_id": "RP-f5d94a2b71da",
+          "channel": "CH03",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-3e18fbc8070a"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C14",
+          "tool": "query_account_activity",
+          "check_id": "E11",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C14",
+          "tool": "query_currency_supply",
+          "check_id": "E10",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C18",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY14"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C18",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY14"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C19",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY11"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S7 거래소 장애 (영향 범위 all_service, 심각도 SEV1)\n-> 원인 C14 어뷰징 (불법 프로그램, 악용) (점수 0): rule_out, 근거 ['E11', 'E10']. E11(계정별 거래, 행동 집중도 조회) 결과는 거래와 행동이 여러 계정에 고르게 퍼져 있다는 것이다. 확정 조건인 expect '소수 계정에 거래와 행동이 집중돼 있다'와 다르므로 필수 근거가 불일치한다. 따라서 C14 어뷰징 가설은 배제된다. 참고용 E10(재화 유통량 규모 산정) 결과는 평소 범위로, 유통량 급증이 없어 어뷰징 가설과도 맞지 않는다. 보고 증상은 CH01, CH02, CH03 모두 거래소 응답 지연과 등록/구매 실패이며 영향 범위가 all_service이므로 특정 계정의 악용보다는 서버 측 부하나 장애 원인을 우선 확인하는 것이 적절하다.\n-> 원인 C18 거래소 서버 오류 (점수 0): rule_out, 근거 ['E04', 'E06']. 필수 판정 근거 E04(서버 오류 로그 조회, SY14)의 결과는 '거래소에 증상과 관련된 오류 로그가 없다', '거래소에 처리 지연 로그가 없다'로, 기대값('거래소에 증상과 관련된 오류 로그가 있다')과 다르다. 필수 판정 근거 E06(배포 이력 조회, SY14)의 결과는 '증상 시작 전에 거래소 배포 이력이 없다'로, 기대값('증상 시작 전에 거래소 배포 이력이 있다')과 다르다. 필수 근거 중 하나라도 기대와 다르면 배제이므로 C18 거래소 서버 오류는 rule_out으로 판정한다. 참고로 재사용한 K1(계정 활동 고른 분산)과 K2(재화 유통량 평소 범위)는 필수 근거가 아니므로 판정에 사용하지 않았다.\n-> 원인 C19 게임 DB 부하 (점수 0): confirm, 근거 ['E09']. 판정 근거 E09(query_resource_metrics, system=SY11)를 새로 조회했다. 결과는 게임 DB의 쿼리 대기 시간이 20시부터 평소의 15배이고 연결 수가 한계에 가깝다는 것이었다. required 근거의 expect인 '게임 DB의 자원(부하) 지표가 한계에 가깝거나 넘었다'와 일치하므로 C19 게임 DB 부하 가설은 확정된다. 이미 조회한 K1(거래 분포 고름), K2(재화 유통량 평소 범위), K3(거래소 오류 로그 없음), K4(거래소 배포 이력 없음)은 DB 부하 판정 조건이 아니므로 이번 판단에는 사용하지 않았다. 다만 DB 부하가 확인됐으므로 시작 시각 20시 전후의 부하 원인(부하 유발 요인)은 별도로 확인이 필요하다.\n-> 1차 담당 TM10",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": [
+    {
+      "report_id": "RP-f72c8fe0ab99",
+      "report_index": 2,
+      "symptom": "none",
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "needs_human": [
+        "증상 8개에 해당하지 않아 사람에게 넘긴다"
+      ]
+    }
+  ]
+}
