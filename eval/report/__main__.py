@@ -21,16 +21,21 @@ KST = timezone(timedelta(hours=9))
 
 
 def _git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    # 끝의 줄바꿈만 뗀다. status --porcelain의 줄은 앞 두 칸이 상태 자리라 앞 공백을 떼면 경로가 한 글자 밀린다 (PR #48 리뷰)
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.rstrip("\n")
+
+
+def dirty_paths(status: str, out_rel: str | None) -> list[str]:
+    """git status --porcelain 출력에서 리포트 폴더 밖의 바뀐 경로. 줄은 '상태 두 칸, 공백, 경로'다."""
+    changed = [line[3:] for line in status.splitlines() if line]
+    return [path for path in changed if out_rel is None or not path.startswith(out_rel)]
 
 
 def commit_label(out: Path) -> str:
     """생성기를 돌린 커밋. 리포트 폴더 밖에 커밋하지 않은 변경이 있으면 표시한다."""
     commit = _git("rev-parse", "--short", "HEAD")
     rel = out.resolve().relative_to(ROOT).as_posix() if out.resolve().is_relative_to(ROOT) else None
-    changed = [line[3:] for line in _git("status", "--porcelain").splitlines()]
-    dirty = [path for path in changed if rel is None or not path.startswith(rel)]
-    return commit + (" (커밋하지 않은 변경 있음)" if dirty else "")
+    return commit + (" (커밋하지 않은 변경 있음)" if dirty_paths(_git("status", "--porcelain"), rel) else "")
 
 
 def main(argv=None) -> int:

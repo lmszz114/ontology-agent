@@ -94,3 +94,14 @@ def test_sections_follow_the_design(built):
         assert f'<section id="{section}">' in html
     assert html.count("아직 싣지 않았습니다") == 2
     assert report_data.SOURCES_PATH.exists()
+
+
+def test_dirty_check_ignores_only_the_report_folder():
+    """git status의 줄은 앞 두 칸이 상태 자리다. 스테이징하지 않은 변경(' M')의 경로가 한 글자 밀리면 안 된다 (PR #48 리뷰)."""
+    from eval.report.__main__ import dirty_paths
+
+    status = " M docs/report/index.html\nM  docs/report/extra.css\n?? docs/report/new.txt"
+    assert dirty_paths(status, "docs/report") == []
+    assert dirty_paths(status + "\n M eval/report/data.py", "docs/report") == ["eval/report/data.py"]
+    assert dirty_paths("", "docs/report") == []
+    assert dirty_paths(" M docs/report/index.html", None) == ["docs/report/index.html"]

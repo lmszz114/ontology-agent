@@ -360,12 +360,15 @@
           const missing = c.evidence_spans.filter((s) => d.text.indexOf(s) < 0).length;
           const row = [c.relation, `${c.subject} → ${c.object}${props ? " (" + props + ")" : ""}`, MATCH[c.match] || c.match || "없음",
             c.evidence_spans.join(" / ") + (missing ? ` (원문에 글자 그대로 없는 문장 ${missing}개)` : "")];
-          return row.map((cell, i) => (i === 0 ? el("span", { "data-row": ci }, cell) : cell));
+          // 첫 칸은 버튼이다. 키보드로도 후보를 골라 근거 문장을 볼 수 있다 (PR #48 리뷰)
+          return row.map((cell, i) => (i === 0 ? el("button", { type: "button", class: "pick", "aria-label": `${cell} 후보 ${ci + 1}의 근거 문장 보기` }, cell) : cell));
         })) : el("p", { class: "note" }, d.kind === "distractor" ? "방해 문서입니다. 뽑힌 후보가 없습니다." : "뽑힌 후보가 없습니다."));
       candBox.querySelectorAll("tbody tr").forEach((tr, ci) => {
         tr.className = "cand";
+        // 버튼의 클릭도 줄로 올라와 여기서 한 번만 처리한다
         tr.addEventListener("click", () => {
           docBox.querySelectorAll("mark").forEach((m) => m.classList.toggle("on", m.getAttribute("data-c") === String(ci)));
+          candBox.querySelectorAll("button.pick").forEach((b, bi) => b.setAttribute("aria-pressed", bi === ci ? "true" : "false"));
           const m = docBox.querySelector(`mark[data-c="${ci}"]`);
           if (m) m.scrollIntoView({ block: "nearest" });
         });
@@ -387,6 +390,9 @@
     mount("extraction-final", card(el("h3", { style: "margin-top:0" }, "관계 종류별 (test 문서, 최종)"),
       barChart({ series: ["정밀도", "재현율", "F1"], kind: "rate", max: 1,
         groups: REL.filter((r) => f.relations[r]).map((r) => ({ label: r, values: ["precision", "recall", "f1"].map((k) => f.relations[r][k].mean) })) }),
+      plainTable(["관계", "정밀도", "재현율", "F1"], REL.filter((r) => f.relations[r]).map((r) =>
+        [r, ...["precision", "recall", "f1"].map((k) => `${fmt(f.relations[r][k].mean, "rate")} (${fmt(f.relations[r][k].stdev, "rate")})`)]), 1),
+      el("h3", {}, "전체"),
       plainTable(["지표", "평균", "표본 표준편차"], [
         ["정밀도", fmt(f.overall.precision.mean, "rate"), fmt(f.overall.precision.stdev, "rate")],
         ["재현율", fmt(f.overall.recall.mean, "rate"), fmt(f.overall.recall.stdev, "rate")],
