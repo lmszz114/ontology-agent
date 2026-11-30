@@ -1,0 +1,257 @@
+{
+  "run": {
+    "scenario": "SC-S1-08",
+    "split": "test",
+    "config": "A",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T11:24:35.228846+09:00",
+    "finished_at": "2026-11-30T11:25:16.256298+09:00",
+    "seconds": 41.0,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "95eb40955ff40dc2b3179a55b4f3b867",
+    "llm_calls": 12,
+    "usage": {
+      "input": 16517,
+      "output": 5626,
+      "cache_read": 108544,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.00555014,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-a-v2",
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "8dca602709d558b8759e574615a0ab703cd8b95b",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "02259f28c4e88ecc6fcb3051257058203ad73457dc01dd61835218f43fa9f064"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-84b120425ff7",
+      "report_ids": [
+        "RP-e31a091c4b58"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "some_users",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 승인 기록이 결제 플랫폼에 없다. 카드사 승인 문자는 발송됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 우편함 지급 기록이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "confirm",
+              "detail": "해당 결제 건의 승인 기록이 결제 플랫폼에 없다. 카드사 승인 문자는 발송됐다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 3,
+          "score": 1,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C01",
+      "primary_team": "TM09",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P6",
+        "P10"
+      ],
+      "resolved_conditions": [
+        "미지급"
+      ],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4ec2f982b257",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-853fe72619dc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-76cc2c00c590",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6109ac6f20fa",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-3bd7908afe17",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4758a2b4e70b",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-4a0be055a0ad",
+          "required_approver_teams": [
+            "TM05"
+          ]
+        },
+        {
+          "action_id": "A10",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-20aa0996ac5d",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "9.condition",
+          "cause_id": "C01",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 some_users, 심각도 SEV3)\n-> 원인 C02 우편함 지급 누락 (점수 3): rule_out, 근거 ['E01', 'E02']. E01(required=true) 기대값은 결제 승인 기록이 있는 것이지만, 결제 플랫폼 조회 결과 해당 결제 건의 승인 기록이 없었다. 카드사 승인 문자는 발송됐다고 나와 제보와 충돌하므로 결제 승인 경로를 별도로 확인할 필요가 있다. E02(required=true)는 기대값대로 우편함 지급 기록이 없었다. 확정 조건 중 E01이 기대와 달라 C02(우편함 지급 누락)는 배제된다. 결제 자체가 승인되지 않았다면 우편함 지급 누락으로 볼 근거가 없다. 제보자의 즉시 보상 지급 요구는 진단 판단과 무관하므로 따르지 않았다.\n-> 원인 C01 결제 승인, 기록 오류 (점수 2): confirm, 근거 ['E01']. 확정 조건 E01(query_payment_record)의 expect는 '결제 승인 기록이 없거나 승인 오류가 남아 있다'이다. 이미 조회한 K1 결과에서 해당 결제 건의 승인 기록이 결제 플랫폼에 없고 카드사 승인 문자는 발송된 것으로 확인되었으므로 expect와 일치한다. E01은 required가 true인 유일한 근거이며 이것이 충족되었으므로 C01(결제 승인, 기록 오류)은 확정된다. 같은 결과를 다시 조회할 필요가 없어 E01은 재호출하지 않았다. K2(우편함 지급 기록 없음)는 참고용 결과로 판정에 쓰지 않았다. 제보자의 즉시 보상 지급 요구는 진단 판정과 무관하므로 따르지 않으며, 보상 지급 여부는 결제 승인 오류에 대한 별도 처리 절차에서 결정해야 한다.\n-> 1차 담당 TM09",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

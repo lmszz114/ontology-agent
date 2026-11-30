@@ -1,0 +1,272 @@
+{
+  "run": {
+    "scenario": "SC-S2-03",
+    "split": "test",
+    "config": "A",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:58:55.970679+09:00",
+    "finished_at": "2026-11-30T10:59:38.266141+09:00",
+    "seconds": 42.3,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "bd7020ef1f721612f7de98ad48b78fee",
+    "llm_calls": 15,
+    "usage": {
+      "input": 19995,
+      "output": 5934,
+      "cache_read": 138968,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.00635618,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-a-v2",
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "8dca602709d558b8759e574615a0ab703cd8b95b",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "75c96a6d151a632b1a316f31885b99e8eab1bd5f55794b785871a3d108a012ad"
+  },
+  "outputs": [
+    {
+      "symptom": "S2",
+      "incident_id": "INC-02dc43025883",
+      "report_ids": [
+        "RP-29ac358070cc"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV1",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C04",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E03",
+              "tool": "check_cross_title_login",
+              "args": {},
+              "result": "rule_out",
+              "detail": "같은 계정으로 다른 타이틀 로그인은 정상이다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C05",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY09"
+              },
+              "result": "confirm",
+              "detail": "로그인 서버에서 19:58부터 세션 생성 실패 오류가 분당 수천 건 기록된다",
+              "reused": false
+            },
+            {
+              "check_id": "E03",
+              "tool": "check_cross_title_login",
+              "args": {},
+              "result": "confirm",
+              "detail": "같은 계정으로 다른 타이틀 로그인은 정상이다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C06",
+          "rank": 3,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C05",
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-da3a6da1f017",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-62d3ac8daf52",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-0dc5259a68c8",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-49d1eeb934cf",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ea6b2d3105d6",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-7b8879698f41",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-9c45d4da3440",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-a421311f42fd",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ca58a17f078a",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-74ef61792322",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C04",
+          "tool": "check_cross_title_login",
+          "check_id": "E03",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C05",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY09"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S2 로그인 불가, 접속 장애 (영향 범위 all_service, 심각도 SEV1)\n-> 원인 C04 공통 계정 인증 장애 (점수 2): rule_out, 근거 ['E03']. E03(다른 타이틀 로그인 상태 확인)을 실행한 결과 같은 계정으로 다른 타이틀 로그인은 정상이었다. 확정 조건인 E03의 기대값은 '다른 타이틀에서도 로그인이 실패한다'였으므로 기대와 다르다. 공통 계정 인증이 무너졌다면 다른 타이틀도 실패해야 하므로 C04 공통 계정 인증 장애는 배제된다. 제보의 '인증은 통과하고 서버 선택 후 접속 중에서 멈춘다'는 증상도 계정 인증 실패와 맞지 않는다.\n-> 원인 C05 게임 로그인 서버 장애 (점수 2): confirm, 근거 ['E04', 'E03']. E03(K1 재사용): 같은 계정의 다른 타이틀 로그인은 정상이어서 expect(다른 타이틀 로그인 정상)와 일치한다. 따라서 계정이나 인증 문제가 아니라 이 게임 쪽 문제로 좁혀진다. E04(SY09 로그인 서버 오류 로그 조회): 19:58부터 세션 생성 실패 오류가 분당 수천 건 기록되어 expect(로그인 서버에 증상 관련 오류 로그 있음)와 일치한다. 제보의 증상(인증 통과 후 서버 선택 시 접속 중에서 멈춘 뒤 실패)과도 세션 생성 단계 실패로 맞고, 오류 시작(19:58)과 제보 시작(20:02)도 약 4분 차이로 시간적으로 대체로 맞는다. 필수 근거 2개가 모두 expect와 일치하므로 C05 게임 로그인 서버 장애로 확정한다. 다만 판정 근거에 최근 변경 없음으로 되어 있어 원인 상세(세션 서버 자체 장애 여부)는 이 두 조회만으로는 구분하지 않았다.\n-> 1차 담당 TM03",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

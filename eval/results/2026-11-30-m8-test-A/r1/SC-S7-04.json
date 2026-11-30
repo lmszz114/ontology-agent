@@ -1,0 +1,317 @@
+{
+  "run": {
+    "scenario": "SC-S7-04",
+    "split": "test",
+    "config": "A",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T11:15:34.353670+09:00",
+    "finished_at": "2026-11-30T11:16:24.692044+09:00",
+    "seconds": 50.3,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "250512bfa232cafa56b89be2393b370b",
+    "llm_calls": 18,
+    "usage": {
+      "input": 27931,
+      "output": 7452,
+      "cache_read": 154492,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.00806402,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-a-v2",
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "8dca602709d558b8759e574615a0ab703cd8b95b",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "6df7b9028892ac2ca255dbb39e9531f8c6ab50eb893ffb9aa6f2d1cf5f1a4d75"
+  },
+  "outputs": [
+    {
+      "symptom": "S7",
+      "incident_id": "INC-250fbe7d5ced",
+      "report_ids": [
+        "RP-6be65170397d"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C18",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY14"
+              },
+              "result": "rule_out",
+              "detail": "거래소 서버 오류 로그는 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E06",
+              "tool": "query_deploy_history",
+              "args": {
+                "system": "SY14"
+              },
+              "result": "rule_out",
+              "detail": "증상 시작 전에 거래소 배포 이력이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C19",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY11"
+              },
+              "result": "rule_out",
+              "detail": "게임 DB 자원 지표는 평소 범위다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C14",
+          "rank": 3,
+          "score": 1,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E11",
+              "tool": "query_account_activity",
+              "args": {},
+              "result": "confirm",
+              "detail": "6월드 거래소 거래량의 80%가 신규 계정 9개에서 나왔다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C14",
+      "primary_team": "TM11",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P7",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-981cad18fb82",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ebdde4dd4620",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-542c084f60fb",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-06f6950d3e75",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-89e1b74592f4",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-bcfc9376c603",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-6b415815cf00",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-d37d716d4d28",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1b126e9c2808",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-46ee889ec533",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A11",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-c5b50f848b32",
+          "required_approver_teams": [
+            "TM06",
+            "TM11"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C18",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY14"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C18",
+          "tool": "query_deploy_history",
+          "check_id": "E06",
+          "args": {
+            "system": "SY14"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C19",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY11"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C14",
+          "tool": "query_account_activity",
+          "check_id": "E11",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S7 거래소 장애 (영향 범위 one_world, 심각도 SEV2)\n-> 원인 C18 거래소 서버 오류 (점수 3): rule_out, 근거 ['E04', 'E06']. E04(서버 오류 로그 조회, SY14): 결과는 '거래소 서버 오류 로그는 없다'로, 기대값인 '증상 관련 오류 로그가 있다'와 다르다. E06(배포 이력 조회, SY14): 결과는 '증상 시작 전에 거래소 배포 이력이 없다'로, 기대값인 '증상 시작 전 거래소 배포 이력이 있다'와 다르다. 두 판정 근거 모두 required=true이고 하나라도 expect와 다르면 배제이므로 C18 거래소 서버 오류는 배제된다. 다만 이 결과만으로 골드 시세 하락 원인이나 구매 실패의 다른 원인까지 설명되지는 않으며, 그 부분은 이번 판정 범위 밖이다.\n-> 원인 C19 게임 DB 부하 (점수 2): rule_out, 근거 ['E09']. E09(query_resource_metrics, SY11)를 새로 조회한 결과 게임 DB 자원 지표는 평소 범위였다. 필수 근거 E09의 expect는 '자원(부하) 지표가 한계에 가깝거나 넘었다'였으므로 결과와 다르다. 필수 근거가 하나뿐이고 그 조건이 충족되지 않았으므로 C19 게임 DB 부하 가설은 배제된다. 이미 조회한 K1(SY14 서버 오류 로그 없음), K2(SY14 증상 전 배포 없음)는 거래소 서버 상태에 관한 결과라 이 가설의 판정 근거가 아니어서 판단에 쓰지 않았다.\n-> 원인 C14 어뷰징 (불법 프로그램, 악용) (점수 1): confirm, 근거 ['E11']. 필수 판정 근거 E11(계정별 거래, 행동 집중도 조회)을 조회했다. 결과는 6월드 거래소 거래량의 80%가 신규 계정 9개에서 나왔다는 것이며, 기대값인 '소수 계정에 거래와 행동이 집중돼 있다'와 일치한다. 필수 근거가 모두 expect와 맞으므로 C14 어뷰징 가설은 확정된다. E10(재화 유통량)은 required가 false인 참고용이라 확정과 배제에 쓰지 않았고 조회하지 않았다. 이미 조회된 K1(거래소 서버 오류 로그 없음), K2(증상 전 거래소 배포 없음), K3(게임 DB 자원 지표 평소 범위)은 이 가설의 판정 근거가 아니므로 판단에 쓰지 않았다. 다만 제보의 '거래소 서버 이상'과 '골드 시세 반 토막'은 이 확정으로 설명되는 범위만 다루며, 악용 계정의 경로나 불법 프로그램 사용 여부는 이번 조회로 확인하지 않았다.\n-> 1차 담당 TM11",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

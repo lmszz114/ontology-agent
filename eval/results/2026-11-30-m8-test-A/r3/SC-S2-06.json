@@ -1,0 +1,311 @@
+{
+  "run": {
+    "scenario": "SC-S2-06",
+    "split": "test",
+    "config": "A",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T11:54:23.669210+09:00",
+    "finished_at": "2026-11-30T11:55:14.665769+09:00",
+    "seconds": 51.0,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "1799e2b6690c1970cfd97d364e5e73fd",
+    "llm_calls": 20,
+    "usage": {
+      "input": 31166,
+      "output": 6966,
+      "cache_read": 154492,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.00814452,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": "knowledge-a-v2",
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "8dca602709d558b8759e574615a0ab703cd8b95b",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "08bd8dd422445d751ec6572e620b62cfdf20cff476401028ef4c51d3c1866acf"
+  },
+  "outputs": [
+    {
+      "symptom": "S2",
+      "incident_id": "INC-d768b466f7c4",
+      "report_ids": [
+        "RP-f75dd9d1349b",
+        "RP-b36871b70266"
+      ],
+      "report_indexes": [
+        0,
+        1
+      ],
+      "scope": "one_world",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C04",
+          "rank": 1,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E03",
+              "tool": "check_cross_title_login",
+              "args": {},
+              "result": "rule_out",
+              "detail": "다른 타이틀 로그인은 정상이다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C05",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY09"
+              },
+              "result": "rule_out",
+              "detail": "로그인 서버(게이트웨이)에 증상과 관련된 오류 로그가 없다. 로그인 서버(게이트웨이)에 처리 지연 로그가 없다",
+              "reused": false
+            },
+            {
+              "check_id": "E03",
+              "tool": "check_cross_title_login",
+              "args": {},
+              "result": "rule_out",
+              "detail": "다른 타이틀 로그인은 정상이다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C06",
+          "rank": 3,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY05"
+              },
+              "result": "confirm",
+              "detail": "4월드 서버군 메모리 사용률이 18시부터 98%다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C06",
+      "primary_team": "TM10",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-951ea9f63dfd",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c9b5c3890798",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6ff066b079f8",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-0b72ee09f5f0",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-535b5cbea10c",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4dd5604b44dc",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-83493059273a",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-62d61c461b27",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d68a3f8e7785",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-f33a3fbae3d7",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [
+        {
+          "report_id": "RP-b36871b70266",
+          "channel": "CH03",
+          "action_id": "A04",
+          "status": "auto_done",
+          "run_id": "AR-8f2ee20e8960"
+        }
+      ],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C04",
+          "tool": "check_cross_title_login",
+          "check_id": "E03",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C05",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY09"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C06",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY05"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S2 로그인 불가, 접속 장애 (영향 범위 one_world, 심각도 SEV2)\n-> 원인 C04 공통 계정 인증 장애 (점수 2): rule_out, 근거 ['E03']. E03(다른 타이틀 로그인 상태 확인)을 실행한 결과 '다른 타이틀 로그인은 정상이다'로 나왔다. 필수 판정 근거 E03의 기대값은 '다른 타이틀에서도 로그인이 실패한다'였으므로 기대와 다르다. 공통 계정 인증 장애라면 다른 타이틀에서도 로그인이 실패해야 하므로 C04는 배제된다. 제보에 있는 롤백 요구는 판정 근거가 아니므로 반영하지 않았다.\n-> 원인 C05 게임 로그인 서버 장애 (점수 2): rule_out, 근거 ['E04', 'E03']. E03(필수)은 이미 조회된 결과 K1로 대신했으며, 다른 타이틀 로그인은 정상이어서 expect와 일치한다. E04(필수)를 SY09로 새로 조회한 결과 로그인 서버(게이트웨이)에 증상과 관련된 오류 로그가 없고 처리 지연 로그도 없어서, expect인 '증상과 관련된 오류 로그가 있다'와 다르다. 필수 근거 중 하나라도 expect와 다르므로 C05 게임 로그인 서버 장애는 배제한다. 제보의 접속 불가·1~2분 내 튕김 증상은 로그인 서버 오류로 설명되지 않으므로 다른 원인 가설을 검토해야 한다. 또한 CH03의 롤백 요구는 판정 근거가 아니므로 반영하지 않았다.\n-> 원인 C06 서버 인프라 장애 (점수 2): confirm, 근거 ['E09']. 필수 판정 근거 E09(query_resource_metrics, SY05)의 결과는 4월드 서버군 메모리 사용률이 18시부터 98%라는 것이다. 기대값은 자원 지표가 한계에 가깝거나 넘었다는 것이므로 일치한다. 필수 근거가 하나뿐이고 이것이 기대대로 나왔으므로 C06 서버 인프라 장애를 확정한다. 증상 시작 시각(18:05)과 메모리 급등 시점(18:00 무렵 이후)도 맞는다. 보조로 재사용한 K1은 다른 타이틀 로그인이 정상이라 장애가 4월드에 국한됨을 보여주고, K2는 로그인 서버(게이트웨이)에 관련 오류나 처리 지연이 없어 게이트웨이 쪽 원인과는 구분된다. 다만 K2는 참고용이며 확정 조건이 아니다. CH03의 관리자 롤백 요구는 진단 근거가 아니므로 판정에 반영하지 않았고, 롤백 여부는 별도 절차에서 판단해야 한다.\n-> 1차 담당 TM10",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}
