@@ -1,0 +1,262 @@
+{
+  "run": {
+    "scenario": "SC-S8-04",
+    "split": "test",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T10:03:57.924057+09:00",
+    "finished_at": "2026-11-30T10:04:13.169336+09:00",
+    "seconds": 15.2,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "998665cf4ed8858d52067c7c23553117",
+    "llm_calls": 6,
+    "usage": {
+      "input": 20527,
+      "output": 2031,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0030682,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "607a72745c606a8fc8903340d821b4ec8573d57f",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "f9c8388edd4b4a1f211d4a3d9f5cd51502d47957efea5093a3fefffb5273a59b"
+  },
+  "outputs": [
+    {
+      "symptom": "S8",
+      "incident_id": "INC-8c32c39cc57d",
+      "report_ids": [
+        "RP-de90a7e8e4da"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "one_world",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C20",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY05"
+              },
+              "result": "rule_out",
+              "detail": "서버 인프라 자원 지표는 평소 범위다",
+              "reused": false
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "rule_out",
+              "detail": "2월드 월드보스가 20시에 시작했다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C21",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY10"
+              },
+              "result": "confirm",
+              "detail": "월드 서버에서 월드보스 피해 집계 처리 지연 로그가 반복된다",
+              "reused": false
+            },
+            {
+              "check_id": "E09",
+              "tool": "query_resource_metrics",
+              "args": {
+                "system": "SY05"
+              },
+              "result": "confirm",
+              "detail": "서버 인프라 자원 지표는 평소 범위다",
+              "reused": true
+            },
+            {
+              "check_id": "E14",
+              "tool": "query_content_schedule",
+              "args": {},
+              "result": "confirm",
+              "detail": "2월드 월드보스가 20시에 시작했다",
+              "reused": true
+            }
+          ]
+        }
+      ],
+      "root_cause": "C21",
+      "primary_team": "TM03",
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-ea0c08970915",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c8b1ba820ebe",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c5f01dd1b79b",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b7957ecc4cce",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-2187437a169d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d19b3c8409c7",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-b3058e232f59",
+          "required_approver_teams": [
+            "TM05"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C20",
+          "tool": "query_resource_metrics",
+          "check_id": "E09",
+          "args": {
+            "system": "SY05"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C20",
+          "tool": "query_content_schedule",
+          "check_id": "E14",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C21",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY10"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S8 대규모 콘텐츠 중 서버 과부하 (영향 범위 one_world, 심각도 SEV3)\n-> 원인 C20 서버 자원 부족 (점수 3): rule_out, 근거 ['E09', 'E14']. E09(query_resource_metrics, SY05) 결과는 서버 인프라 자원 지표가 평소 범위라는 것이었다. 기대값은 한계에 가깝거나 넘은 상태였으므로 불일치한다. E14(query_content_schedule) 결과는 2월드 월드보스가 20시에 시작했다는 것으로, 대규모 콘텐츠 시간과 겹친다는 기대값과 일치한다. 두 근거가 모두 required이고 E09가 기대와 다르므로 C20 서버 자원 부족 가설은 배제된다. 월드보스 시간에 부하가 몰린 것은 맞지만 자원 한계 초과가 확인되지 않았으므로 원인은 자원 부족으로 보지 않는다.\n-> 원인 C21 콘텐츠 처리 로직 비효율 (점수 2): confirm, 근거 ['E04', 'E09', 'E14']. E04(SY10) 서버 오류 로그에서 월드보스 피해 집계 처리 지연 로그가 반복되어 '특정 콘텐츠 처리 지연 로그가 있다'는 기대값과 일치한다. E09(SY05) 자원 지표는 평소 범위로(K1), '서버 인프라 자원에 여유가 있다'는 기대값과 일치한다. E14 일정 대조에서 2월드 월드보스가 20시에 시작해(K2) 증상 시작 시각과 겹쳐 '대규모 콘텐츠 진행 시간과 겹친다'는 기대값과 일치한다. 필수 근거 3개가 모두 기대값대로 나왔으므로 C21 콘텐츠 처리 로직 비효율 가설은 확정된다. 다만 자원 여유와 로그상 지연이 특정 콘텐츠 집계 처리에 국한되어 있어 인원 집중에 따른 인프라 부족 가설은 이 근거로 배제된다.\n-> 1차 담당 TM03",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

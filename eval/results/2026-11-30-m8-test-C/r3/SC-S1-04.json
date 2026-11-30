@@ -1,0 +1,296 @@
+{
+  "run": {
+    "scenario": "SC-S1-04",
+    "split": "test",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T09:51:21.676131+09:00",
+    "finished_at": "2026-11-30T09:51:37.719579+09:00",
+    "seconds": 16.0,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "2bf0941d700e0f039fa9e3b0b43e5ca4",
+    "llm_calls": 6,
+    "usage": {
+      "input": 19957,
+      "output": 2510,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0032507,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "607a72745c606a8fc8903340d821b4ec8573d57f",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "fbec45251394459f5ff34f348f57621cac83a648408d7f3ee9482d6eaa5d9fd7"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-636ee68e62b8",
+      "report_ids": [
+        "RP-fad7368f538d"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV1",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "제보자의 결제 승인 기록이 12:40에 정상으로 남아 있다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "결제 건마다 우편함 지급 기록은 정상으로 남아 있다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 2,
+          "score": 3,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "confirm",
+              "detail": "캐시 상점의 신규 패키지 상품 설정이 오늘 10:00에 변경됐다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 3,
+          "score": 2,
+          "status": "candidate",
+          "result": null,
+          "findings": []
+        }
+      ],
+      "root_cause": "C03",
+      "primary_team": "TM06",
+      "collaborators": [
+        {
+          "team_id": "TM03",
+          "why": "같은 시스템의 다른 부분 담당"
+        }
+      ],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P6",
+        "P10"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-611918a7a697",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-1f45c5c9a69e",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-bc1a56360dea",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-4d1628deb557",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-f43b93d7029d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-f597cc4caad7",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-e9f1fc5d624c",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-2dead6ec09cd",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-36ac1946e1cb",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-2b2878867ce9",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A10",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-450decb71ed7",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C03",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 all_service, 심각도 SEV1)\n-> 원인 C02 우편함 지급 누락 (점수 3): rule_out, 근거 ['E01', 'E02']. E01 결제 기록 조회에서 제보자의 결제 승인 기록이 12:40에 정상으로 남아 있어 기대값(결제 승인 기록 있음)과 일치했다. E02 우편함, 보상 지급 기록 조회에서는 결제 건마다 우편함 지급 기록이 정상으로 남아 있어, 기대값(우편함 지급 기록 없음)과 달랐다. 필수 근거 E02가 expect와 다르므로 C02 우편함 지급 누락은 배제된다. 다만 지급 기록이 정상이라는 것은 지급 처리 자체는 이루어졌다는 뜻이므로, 우편에 구성품이 비어 보이는 현상은 지급 데이터 누락이 아닌 다른 원인(예: 우편 내용 구성 또는 표시 문제)을 별도로 봐야 한다.\n-> 원인 C03 상품 설정 오류 (점수 3): confirm, 근거 ['E07']. E07(query_config_change, SY12)을 새로 조회했다. 결과는 캐시 상점의 신규 패키지 상품 설정이 2027-01-06 10:00에 변경됐다는 것이다. 판정 근거 E07의 expect는 '증상 시작 전에 해당 상품의 설정 변경 이력이 있다'이고, 변경 시각 10:00이 증상 시작 13:05보다 앞서므로 조건과 맞다. E07은 required=true이며 유일한 근거이므로 확정 조건이 모두 충족된다. 다만 이 조회는 변경 이력의 존재와 시점만 확인하며, 변경 내용에 구성품 누락이 있었는지는 직접 확인하지 않았다. K1(결제 승인 정상)과 K2(우편 지급 기록 정상)는 이번 판정 근거가 아니므로 재사용하지 않았다.\n-> 1차 담당 TM06",
+      "needs_human": [],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

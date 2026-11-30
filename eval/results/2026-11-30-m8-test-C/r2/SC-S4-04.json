@@ -1,0 +1,305 @@
+{
+  "run": {
+    "scenario": "SC-S4-04",
+    "split": "test",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T09:45:12.091814+09:00",
+    "finished_at": "2026-11-30T09:45:35.838529+09:00",
+    "seconds": 23.7,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "b83ab421219f26014e4549750d243274",
+    "llm_calls": 6,
+    "usage": {
+      "input": 20485,
+      "output": 3329,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.003713,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "607a72745c606a8fc8903340d821b4ec8573d57f",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "4a5ac90b4d7ab286e1981acf260704f9e6e454d5c3b3b610b51af53196215756"
+  },
+  "outputs": [
+    {
+      "symptom": "S4",
+      "incident_id": "INC-cabb4b9a6394",
+      "report_ids": [
+        "RP-531a89027acd"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "all_service",
+      "severity": "SEV2",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH01",
+        "channel_name": "공식 커뮤니티 게시글",
+        "role_id": "RL01",
+        "role_name": "CM",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C11",
+          "rank": 1,
+          "score": 3,
+          "status": "candidate",
+          "result": "inconclusive",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY15"
+              },
+              "result": "inconclusive",
+              "detail": "이벤트 시스템 설정은 지난주 이후 변경이 없다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C12",
+          "rank": 2,
+          "score": 2,
+          "status": "confirmed",
+          "result": "confirm",
+          "findings": [
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "confirm",
+              "detail": "주말 이벤트 보상 우편이 1인당 설정 수량의 3배로 지급됐다",
+              "reused": false
+            },
+            {
+              "check_id": "E04",
+              "tool": "query_server_log",
+              "args": {
+                "system": "SY15"
+              },
+              "result": "confirm",
+              "detail": "이벤트 시스템에서 지급 재시도 중복 처리 오류 로그가 있다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": "C12",
+      "primary_team": "TM03",
+      "collaborators": [
+        {
+          "team_id": "TM01",
+          "why": "같은 시스템의 다른 부분 담당"
+        }
+      ],
+      "next_check": null,
+      "procedures": [
+        "P1",
+        "P3",
+        "P4",
+        "P7",
+        "P10"
+      ],
+      "resolved_conditions": [
+        "과지급"
+      ],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-9fbe473b4f3d",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-6af2a1a827e2",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d6ac1507bbb4",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-74754f8298b3",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-b4e210716b37",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A06",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-85f4b1d19923",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A07",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-ed0802a82941",
+          "required_approver_teams": [
+            "TM06"
+          ]
+        },
+        {
+          "action_id": "A08",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-5f6cae96698e",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A14",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-3e777bfb52c1",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A15",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-42bb5522fc86",
+          "required_approver_teams": [
+            "TM06",
+            "TM10"
+          ]
+        },
+        {
+          "action_id": "A11",
+          "requested_mode": "approval",
+          "status": "pending_approval",
+          "gate_blocked": false,
+          "run_id": "AR-22c31f4436f6",
+          "required_approver_teams": [
+            "TM06",
+            "TM11"
+          ]
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C11",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY15"
+          },
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C12",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C12",
+          "tool": "query_server_log",
+          "check_id": "E04",
+          "args": {
+            "system": "SY15"
+          },
+          "is_error": false
+        },
+        {
+          "step": "9.condition",
+          "cause_id": "C12",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S4 이벤트 보상 오지급, 과지급 (영향 범위 all_service, 심각도 SEV2)\n-> 원인 C11 이벤트 설정 오류 (점수 3): inconclusive, 근거 ['E07']. E07(query_config_change, SY15) 결과는 '이벤트 시스템 설정은 지난주 이후 변경이 없다'였다. 확정 조건인 'expect: 증상 시작 전에 이벤트 설정 변경 이력이 있다'를 확인할 수 없었다. 결과는 지난주 이후 변경이 없다는 내용뿐이라 증상 시작(2027-01-20 10:30) 직전에 설정 변경이 있었는지는 드러나지 않는다. 최근 변경이 없다는 점은 가설의 '최근 변경 없음'과 맞지만, 이것만으로 expect가 충족됐다고 볼 수 없고 expect와 명확히 다르다고 볼 수도 없다. 따라서 확정도 배제도 할 수 없다. 설정 오류 가설을 판단하려면 증상 시작 전후의 이벤트 설정 변경 이력을 날짜와 함께 확인해야 한다. 참고용 근거가 주어지지 않아 추가 근거는 쓰지 않았다.\n-> 원인 C12 이벤트 지급 로직 오류 (점수 2): confirm, 근거 ['E02', 'E04']. E02(required, expect: 지급 기록이 설정과 다름 - 누락 또는 중복)에서 주말 이벤트 보상 우편이 설정 수량의 3배로 지급된 것으로 나타나 기대값과 일치한다. E04(required, expect: 이벤트 시스템에 지급 처리 오류 로그)에서 SY15에 지급 재시도 중복 처리 오류 로그가 있어 기대값과 일치한다. 두 필수 근거가 모두 expect와 맞으므로 C12 이벤트 지급 로직 오류로 확정한다. K1(E07 SY15 설정 변경 이력: 지난주 이후 변경 없음)은 참고용으로 재사용했으며, 설정 자체 변경이 없었다는 점은 설정 실수가 아니라 지급 로직의 중복 처리 문제임을 뒷받침한다. 다만 E02와 E04의 결과가 같은 중복 지급을 가리키므로 회수 여부와 지급 로직 수정 범위는 별도 확인이 필요하다.\n-> 1차 담당 TM03",
+      "needs_human": [
+        "상위 가설 ['C11']가 불명확인 채로 C12가 확정됐다"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}

@@ -1,0 +1,240 @@
+{
+  "run": {
+    "scenario": "SC-S1-09",
+    "split": "test",
+    "config": "C",
+    "org": "org-a",
+    "mode": "eval",
+    "started_at": "2026-11-30T09:40:52.032895+09:00",
+    "finished_at": "2026-11-30T09:41:09.422074+09:00",
+    "seconds": 17.4,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_version": "diagnosis-v7",
+    "trace_id": "0ca2b1dd03497a0b336ed5858e25b1e0",
+    "llm_calls": 7,
+    "usage": {
+      "input": 21854,
+      "output": 2157,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "cost_usd": 0.0032639,
+    "knowledge_errors": [],
+    "knowledge_prompt_version": null,
+    "search_settings": null,
+    "voyage_usage": null,
+    "package": {
+      "id": "org-a",
+      "version": 1
+    },
+    "git_commit": "607a72745c606a8fc8903340d821b4ec8573d57f",
+    "git_dirty": false,
+    "prices": {
+      "checked": "2026-11-24",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "models": {
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "long_prompt": {
+            "threshold": 100000,
+            "input": 0.5,
+            "output": 2.5,
+            "cache_write_5m": 0.625,
+            "cache_write_1h": 1.0,
+            "cache_read": 0.05
+          }
+        }
+      }
+    },
+    "seed_hash": "7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13",
+    "scenario_hash": "cb18006608e8faa266b084452006dd94f2632df6cff5d0069aca11e24c62ad73"
+  },
+  "outputs": [
+    {
+      "symptom": "S1",
+      "incident_id": "INC-bd00f71df6c4",
+      "report_ids": [
+        "RP-19048709b388"
+      ],
+      "report_indexes": [
+        0
+      ],
+      "scope": "some_users",
+      "severity": "SEV3",
+      "escalated": false,
+      "first_handler": {
+        "channel_id": "CH02",
+        "channel_name": "1:1 문의, 장애 접수 시스템",
+        "role_id": "RL02",
+        "role_name": "CS 상담",
+        "team_id": "TM07",
+        "team_name": "게임서비스팀"
+      },
+      "hypotheses": [
+        {
+          "cause_id": "C02",
+          "rank": 1,
+          "score": 3,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 승인 기록이 정상이다",
+              "reused": false
+            },
+            {
+              "check_id": "E02",
+              "tool": "query_mailbox_log",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 우편함 지급 기록이 20:12에 정상으로 남아 있다",
+              "reused": false
+            }
+          ]
+        },
+        {
+          "cause_id": "C01",
+          "rank": 2,
+          "score": 2,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E01",
+              "tool": "query_payment_record",
+              "args": {},
+              "result": "rule_out",
+              "detail": "해당 결제 건의 승인 기록이 정상이다",
+              "reused": true
+            }
+          ]
+        },
+        {
+          "cause_id": "C03",
+          "rank": 3,
+          "score": 1,
+          "status": "ruled_out",
+          "result": "rule_out",
+          "findings": [
+            {
+              "check_id": "E07",
+              "tool": "query_config_change",
+              "args": {
+                "system": "SY12"
+              },
+              "result": "rule_out",
+              "detail": "캐시 상점 상품 설정은 최근 변경이 없다",
+              "reused": false
+            }
+          ]
+        }
+      ],
+      "root_cause": null,
+      "primary_team": null,
+      "collaborators": [],
+      "next_check": null,
+      "procedures": [
+        "P1"
+      ],
+      "resolved_conditions": [],
+      "actions": [
+        {
+          "action_id": "A01",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-a0275fc980e8",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A02",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-d542b2b9e1c3",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A03",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-c872f8d223e5",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A04",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-3e1319bfde56",
+          "required_approver_teams": []
+        },
+        {
+          "action_id": "A05",
+          "requested_mode": "auto",
+          "status": "auto_done",
+          "gate_blocked": false,
+          "run_id": "AR-e75864d0b866",
+          "required_approver_teams": []
+        }
+      ],
+      "excluded_procedures": [],
+      "merge_replies": [],
+      "tool_calls": [
+        {
+          "step": "1.intake",
+          "cause_id": null,
+          "tool": "query_reports",
+          "check_id": "E15",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_payment_record",
+          "check_id": "E01",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C02",
+          "tool": "query_mailbox_log",
+          "check_id": "E02",
+          "args": {},
+          "is_error": false
+        },
+        {
+          "step": "7.check",
+          "cause_id": "C03",
+          "tool": "query_config_change",
+          "check_id": "E07",
+          "args": {
+            "system": "SY12"
+          },
+          "is_error": false
+        }
+      ],
+      "explanation": "증상 S1 결제 후 아이템 미지급 (영향 범위 some_users, 심각도 SEV3)\n-> 원인 C02 우편함 지급 누락 (점수 3): rule_out, 근거 ['E01', 'E02']. E01 결제 기록 조회 결과는 해당 결제 건의 승인 기록이 정상이라서 expect(결제 승인 기록이 있다)와 일치한다. E02 우편함 지급 기록 조회 결과는 해당 결제 건의 우편함 지급 기록이 20:12에 정상으로 남아 있다는 것이라서 expect(우편함 지급 기록이 없다)와 다르다. 두 항목 모두 required가 true이므로 하나라도 expect와 다르면 배제해야 하며, 우편함 지급 누락 가설은 배제된다. 지급 기록은 제보 시점(20:40) 이전에 이미 남아 있다.\n-> 원인 C01 결제 승인, 기록 오류 (점수 2): rule_out, 근거 ['E01']. 필수 판정 근거 E01의 기대값은 결제 승인 기록이 없거나 승인 오류가 남아 있는 것이었다. 이미 조회한 K1 결과는 해당 결제 건의 승인 기록이 정상이라는 것이므로 기대값과 다르다. 필수 근거가 하나라도 기대와 다르면 배제이므로 C01 결제 승인, 기록 오류는 배제한다. K2(우편함 지급 기록 20:12 정상)는 참고용이며 판정에 쓰지 않았다.\n-> 원인 C03 상품 설정 오류 (점수 1): rule_out, 근거 ['E07']. E07(query_config_change, system SY12) 결과, 캐시 상점 상품 설정에 최근 변경이 없었다. 확정 조건(required=true)은 증상 시작 전 해당 상품의 설정 변경 이력이 있을 것인데, 실제 결과는 변경 이력이 없어 expect와 다르다. 필수 근거 하나가 어긋났으므로 C03 상품 설정 오류는 배제된다. 참고로 이미 조회한 K1(결제 승인 정상)과 K2(20:12 우편함 지급 기록 정상)는 이 가설의 판정 근거가 아니므로 판단에 사용하지 않았다.",
+      "needs_human": [
+        "원인이 확정되지 않았다. 상위 가설: []"
+      ],
+      "retrieved_docs": null,
+      "retrieval": null
+    }
+  ],
+  "unclassified": []
+}
