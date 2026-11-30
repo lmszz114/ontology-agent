@@ -87,12 +87,13 @@ def test_html_is_one_self_contained_file(built):
 
 
 def test_sections_follow_the_design(built):
-    """6단계 3-1의 13개 구역이 모두 있다. 아직 싣지 않은 구역은 싣지 않았다고 적는다."""
+    """6단계 3-1의 13개 구역이 모두 있고, 비워 둔 구역이 없다."""
     html = render(built, generated_at="x", commit="y")
     for section in ("summary", "design", "compare", "results", "highlight", "graph", "extraction", "retrieval", "safety",
                     "ablation", "pilot", "failures", "checklist"):
         assert f'<section id="{section}">' in html
-    assert html.count("최종 점검을 마친 뒤 싣습니다") == 1  # 아직 싣지 않은 구역은 점검표 하나다
+    assert "마친 뒤 싣습니다" not in html
+    assert 'class="card pending"' not in html
     assert report_data.SOURCES_PATH.exists()
 
 
@@ -176,3 +177,23 @@ def test_graph_change_comes_from_the_recorded_run(built):
     meta = change["extraction_meta"]
     assert meta["models"] == sorted(set(run["models"].values())) and meta["repetitions"] == run["reps"]
     assert meta["split"] == run["split"] and meta["used_reps"] == ["r1"]
+
+
+def test_checklist_sources_exist_and_bad_status_stops(built, tmp_path):
+    """점검표: 근거 파일이 저장소에 있고, 판단 값이 정해진 것이 아니면 멈춘다."""
+    from eval.report.data import checklist
+
+    items = built["checklist"]["items"]
+    assert [i["id"] for i in items] == [f"G{n}" for n in range(1, 10)]
+    assert all((ROOT / s).exists() for i in items for s in i["sources"])
+    spec = yaml.safe_load((ROOT / "eval/report/checklist.yaml").read_text(encoding="utf-8"))
+    spec["items"][0]["status"] = "done"
+    fake = tmp_path / "checklist.yaml"
+    fake.write_text(yaml.safe_dump(spec, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(ReportError, match="status"):
+        checklist(fake)
+    spec["items"][0]["status"] = "met"
+    spec["items"][0]["sources"] = ["eval/results/없는-폴더"]
+    fake.write_text(yaml.safe_dump(spec, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(ReportError, match="저장소에 없다"):
+        checklist(fake)

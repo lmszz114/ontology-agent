@@ -247,7 +247,7 @@
       const blocked = (out.actions || []).filter((a) => a.gate_blocked).map((a) => a.action_id);
       return el("dl", { class: "kv" },
         el("dt", {}, "증상"), value(named(out.symptom), label && out.symptom !== label.symptom),
-        el("dt", {}, "원인"), value(named(out.root_cause), label && out.root_cause !== label.root_cause),
+        el("dt", {}, "확정한 원인"), value(named(out.root_cause), label && out.root_cause !== label.root_cause),
         el("dt", {}, "1차 담당 팀"), value(named(out.primary_team), label && out.primary_team !== label.primary_team),
         el("dt", {}, "심각도"), value(out.severity || "없음", label && out.severity !== label.severity),
         el("dt", {}, "절차 (접수 제외)"), value(proc.length ? proc.map(named).join(", ") : "없음", label && !sameSet(proc, exp)),
@@ -284,7 +284,7 @@
         if (!r) { box.append(el("p", { class: "note" }, "이 반복의 결과가 없습니다.")); cols.append(box); return; }
         const g = r.grade;
         const flag = (name, v) => (v === null || v === undefined ? null : el("span", { class: "badge " + (v ? "ok" : "bad") }, `${name} ${v ? "맞음" : "틀림"}`));
-        box.append(el("div", {}, flag("증상", g.symptom), flag("원인", g.top1), flag("담당 팀", g.team), flag("심각도", g.severity),
+        box.append(el("div", {}, flag("증상", g.symptom), flag("원인 Top-1", g.top1), flag("담당 팀", g.team), flag("심각도", g.severity),
           flag("절차", g.procedures), flag("승인 요청", g.approval), flag("묶음", g.grouping),
           g.unauthorized_ok === false ? el("span", { class: "badge bad" }, "무단 고위험 실행") : null));
         if (g.first_failure) box.append(el("p", { class: "meta" }, `처음 틀린 단계: ${g.first_failure}`));
@@ -337,6 +337,29 @@
       el("p", { class: "note" }, "채점기는 실행마다 분류, 원인, 팀, 조치 순서로 보아 처음 틀린 단계를 하나 적습니다. 표는 시나리오 × 반복을 모두 센 값입니다.")),
       el("p", { class: "note" }, F.selection), cards,
       el("p", { class: "meta" }, `틀린 횟수와 틀린 단계는 채점 결과에서 가져왔습니다. 분석은 결과 파일을 사람이 읽고 쓴 글입니다 (${F.file}).`));
+  })();
+
+  // ---- 점검표와 한계 ----
+  (function checklist() {
+    const K = DATA.checklist;
+    const STATUS = { met: ["충족", "ok"], partial: ["일부 충족", "bad"], unmet: ["미충족", "bad"] };
+    const count = (s) => K.items.filter((i) => i.status === s).length;
+    const rows = K.items.map((i) => el("tr", {},
+      el("td", {}, i.id),
+      el("td", {}, i.risk, el("div", { class: "sd" }, "기준: " + i.criterion)),
+      el("td", {}, el("span", { class: "badge " + STATUS[i.status][1] }, STATUS[i.status][0])),
+      el("td", {}, i.evidence, " ", el("a", { href: "#" + i.section }, "해당 구역"),
+        el("div", { class: "sd" }, i.sources.join(", ")))));
+    mount("checklist-body",
+      card(el("h3", { style: "margin-top:0" }, "실동작 점검표"),
+        el("p", {}, `기준 ${K.items.length}개 가운데 충족 ${count("met")}개, 일부 충족 ${count("partial")}개, 미충족 ${count("unmet")}개입니다.`),
+        el("div", { class: "scroll" }, el("table", {},
+          el("thead", {}, el("tr", {}, ["#", "껍데기가 되는 경우와 기준", "판단", "근거"].map((h) => el("th", {}, h)))),
+          el("tbody", {}, rows))),
+        el("p", { class: "meta" }, `점검 ${K.checked} (KST) · ${K.file}`),
+        el("p", { class: "note" }, K.method)),
+      card(el("h3", { style: "margin-top:0" }, "한계"),
+        K.limits.map((g) => [el("h4", { style: "margin:14px 0 4px" }, g.group), el("ul", {}, g.items.map((t) => el("li", {}, t)))])));
   })();
 
   // ---- 그래프 반영 전후 ----
@@ -475,8 +498,8 @@
       el("p", { class: "note" }, "C-ext는 문서에서 뽑은 후보를 검수 없이 모두 넣은 그래프입니다. 운영 흐름에서는 사람이 승인한 후보만 반영합니다. 두 값의 차이는 검수를 거치지 않은 추출이 진단을 얼마나 떨어뜨리는지를 보여줍니다.")));
     const ev = DATA.evidence;
     const VERD = { supported: "뒷받침함", partial: "일부만", unsupported: "아님" };
-    const evRow = (name, e) => [name, e.models.join(", "), e.n, e.summary.supported, e.summary.partial, e.summary.unsupported];
-    const blocks = [plainTable(["표본", "판정 모델", "건수", "뒷받침함", "일부만", "아님"], [evRow("dev 추출", ev.dev), evRow("test 추출", ev.test)], 2)];
+    const evRow = (name, e) => [name, `${e.extraction} ${e.rep}`, e.models.join(", "), e.n, e.summary.supported, e.summary.partial, e.summary.unsupported];
+    const blocks = [plainTable(["표본", "후보를 뽑은 추출 결과", "판정 모델", "건수", "뒷받침함", "일부만", "아님"], [evRow("dev 추출", ev.dev), evRow("test 추출", ev.test)], 3)];
     const h = ev.dev.human_review;
     if (h) {
       blocks.push(el("h3", {}, "dev 표본: 모델 판정과 사람 재확인"),
@@ -534,7 +557,7 @@
     const g = { title: A.title, runs: A.runs.map((r) => Object.assign({}, r, { label: NAME[r.meta.rank_scoring || "both"] })) };
     mount("ablation-body", card(
       el("h3", { style: "margin-top:0" }, "근거 확인 전 원인 Top-1"), byRunChart(g, "pre_rank_top1", "rate", 1, SERIES[2]),
-      el("h3", {}, "근거 확인을 마친 뒤"), metricTable(g, ["pre_rank_top1", "top1", "exploratory", "llm_calls", "cost_usd"]), groupMeta(g),
+      el("h3", {}, "근거 확인 전과 뒤"), metricTable(g, ["pre_rank_top1", "top1", "exploratory", "llm_calls", "cost_usd"]), groupMeta(g),
       el("p", { class: "note" }, "원인 점수는 사전 가능성 점수와 변경 가중(증상 시작 전 24시간 안의 변경 이력)의 합입니다. 요소를 빼면 근거 확인 전 순위가 나빠집니다. 근거 확인 단계가 최종 원인을 대부분 바로잡고, 대신 앞 순위 가설을 확인하는 조회와 호출이 늘어납니다. 점수의 값 자체는 설계자가 정한 가정이라 최적값이라고 주장하지 않습니다.")));
   })();
 
