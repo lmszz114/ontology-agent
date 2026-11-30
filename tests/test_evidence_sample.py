@@ -81,3 +81,18 @@ def test_incomplete_rep_is_refused(tmp_path):
         load_rep(tmp_path, "r1")
     (tmp_path / "r1" / "PM-02.yaml").write_text(done.replace("PM-01", "PM-02"), encoding="utf-8")
     assert [c["candidate"] for c in load_rep(tmp_path, "r1")] == ["PM-01:001", "PM-02:001"]
+
+
+def test_incomplete_rep_is_refused_without_document_list(tmp_path):
+    """문서 목록이 없는 예전 기록은 반복들의 합집합과 견준다. 다른 반복에 있는 문서가 빠진 반복은 받지 않는다."""
+    import pytest
+
+    (tmp_path / "run.yaml").write_text("split: dev\n", encoding="utf-8")
+    done = "document_id: PM-01\ncandidates:\n- {relation: OWNS}\n"
+    for rep, docs in (("r1", ["PM-01"]), ("r2", ["PM-01", "PM-02"])):
+        (tmp_path / rep).mkdir()
+        for doc in docs:
+            (tmp_path / rep / f"{doc}.yaml").write_text(done.replace("PM-01", doc), encoding="utf-8")
+    with pytest.raises(SystemExit, match="PM-02"):
+        load_rep(tmp_path, "r1")
+    assert len(load_rep(tmp_path, "r2")) == 2

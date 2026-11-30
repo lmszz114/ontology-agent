@@ -70,8 +70,12 @@ def load_rep(folder: Path, rep: str) -> list[dict]:
         raise SystemExit(f"{folder / rep}: 반복 폴더가 없다")
     # 문서를 모두 돈 반복만 받는다. 추출이 끝나기 전의 반복에서 표본을 뽑으면 일부 문서만 본 결과가 되고, test 문서라면
     # 최종 실행이 끝나기 전에 원문 일부가 판정 모델로 나간다 (PR #47 리뷰). C-ext 빌더(ontology/cext)와 같은 확인이다
+    # 문서 목록(documents)을 남기기 전의 실행 기록(M4 dev 추출)은 모든 반복 폴더에 있는 문서의 합집합을 기준으로 삼는다.
+    # 이때는 모든 반복에서 똑같이 빠진 문서를 찾지 못한다. 지금의 추출 명령은 항상 목록을 남긴다
+    found = {p.name: {f.stem for f in p.glob("*.yaml")} for p in folder.glob("r*") if p.is_dir()}
     expected = set(yaml.safe_load((folder / "run.yaml").read_text(encoding="utf-8")).get("documents") or [])
-    missing = sorted(expected - {p.stem for p in (folder / rep).glob("*.yaml")})
+    expected = expected or set().union(*found.values())
+    missing = sorted(expected - found[rep])
     if missing:
         raise SystemExit(f"{folder / rep}: 문서를 모두 돌지 않은 반복이다. 빠진 문서 {missing}")
     out = []
