@@ -113,7 +113,7 @@ def check_basis(result: dict, seed: dict) -> None:
         from ontology import cext
 
         try:
-            _, source = cext.load_candidates(Path(run["cext_from"]), graph["source"]["rep"])
+            _, source = cext.load_candidates(Path(run["cext_from"]), graph["source"]["rep"], run.get("split", "dev"))
         except (cext.CextError, OSError) as exc:
             raise GradeError(f"{run['scenario']}: C-ext 추출 결과를 읽을 수 없다: {exc}") from exc
         if graph.get("builder") != cext.BUILDER_VERSION or cext.cext_hash(seed, source) != graph["hash"]:

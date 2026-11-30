@@ -172,6 +172,10 @@ def test_load_candidates_refuses_test_split(tmp_path):
     (out / "run.yaml").write_text(yaml.safe_dump(run, allow_unicode=True), encoding="utf-8")
     with pytest.raises(cext.CextError, match="dev"):
         cext.load_candidates(out, "r1")
+    # test 시나리오를 돌릴 때는 test 문서 추출 결과를 받고, dev 추출 결과는 받지 않는다 (M8 본 실험)
+    assert cext.load_candidates(out, "r1", "test")[1]["rep"] == "r1"
+    with pytest.raises(cext.CextError, match="test"):
+        cext.load_candidates(EXTRACT_DEV, "r1", "test")
 
 
 def test_runner_requires_cext_from_only_for_cext():
