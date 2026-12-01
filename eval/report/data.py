@@ -155,6 +155,7 @@ def highlight(folder: Path, rep: str) -> list[dict]:
 def evidence(path: Path) -> dict:
     data = _yaml(path)
     return {"file": path.relative_to(ROOT).as_posix(), "n": data["n"], "prompt_version": data["prompt_version"],
+            "extraction": data["folder"], "rep": data["rep"],
             "summary": data["summary"], "by_relation": data["by_relation"], "human_review": data.get("human_review"),
             "models": sorted({s["model"] for s in data["samples"]})}
 
@@ -199,6 +200,25 @@ def failures(path: Path, compared: dict) -> dict:
                     distribution[config][step] = distribution[config].get(step, 0) + 1
     totals = {config: sum(len(s["runs"][config]) for s in compared["scenarios"]) for config in compared["configs"]}
     return {"selection": spec["selection"].strip(), "cases": cases, "distribution": distribution, "totals": totals,
+            "file": path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name}
+
+
+CHECK_STATUS = ("met", "partial", "unmet")
+
+
+def checklist(path: Path) -> dict:
+    """점검표와 한계: 사람이 쓴 판단과 글(checklist.yaml). 근거로 든 파일이 저장소에 있는지만 확인한다."""
+    spec = _yaml(path)
+    for item in spec["items"]:
+        if item["status"] not in CHECK_STATUS:
+            raise ReportError(f"{path}: {item['id']}의 status가 {CHECK_STATUS} 중 하나가 아니다")
+        for source in item["sources"]:
+            if not (ROOT / source).exists():
+                raise ReportError(f"{path}: {item['id']}의 근거 {source}가 저장소에 없다")
+    return {"checked": spec["checked"], "method": spec["method"].strip(), "limits": spec["limits"],
+            "items": [{key: (item[key].strip() if isinstance(item[key], str) else item[key])
+                       for key in ("id", "risk", "criterion", "status", "evidence", "section", "sources")}
+                      for item in spec["items"]],
             "file": path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name}
 
 
@@ -271,6 +291,7 @@ def build(sources: dict | None = None) -> dict:
         "pilot": run_group(results, sources["pilot"]),
         "compare": compared,
         "failures": failures(Path(__file__).parent / "failures.yaml", compared),
+        "checklist": checklist(Path(__file__).parent / "checklist.yaml"),
         "graph_change": graph_change(results / sources["graph_change"]["folder"],
                                      results / sources["graph_change"]["extraction"]),
         "extraction": {key: extraction_summary(results / ext[key]) for key in ("final", "dev", "pilot")},
