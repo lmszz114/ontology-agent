@@ -65,7 +65,7 @@ def write_lock(note: str, directory: Path = TEST_DIR, path: Path = LOCK_PATH) ->
     lock = {"locked_at": datetime.now(KST).strftime("%Y-%m-%dT%H:%M+09:00"), "note": note,
             "files": file_hashes(directory)}
     header = "# test 세트 정답 라벨 잠금 (eval/lock.py). 손으로 고치지 않는다\n"
-    path.write_text(header + yaml.safe_dump(lock, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    path.write_text(header + yaml.safe_dump(lock, allow_unicode=True, sort_keys=False), encoding="utf-8", newline="\n")
     return lock
 
 

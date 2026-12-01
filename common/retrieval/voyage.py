@@ -7,7 +7,6 @@
 다시 부르지 않는다. 무료 토큰을 아끼고 색인을 다시 만들 때 같은 값을 쓰기 위해서다.
 """
 
-import fcntl
 import hashlib
 import json
 import os
@@ -16,6 +15,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import httpx
+
+from common.filelock import locked
 
 API = "https://api.voyageai.com/v1"
 EMBED_MODEL = "voyage-4"
@@ -58,13 +59,9 @@ class Voyage:
         여러 프로세스(검색 채점기와 진단 실행의 검색 서버)가 같은 파일을 쓰므로 읽고 고치는 동안 파일을 잠근다.
         잠그지 않으면 다른 프로세스가 쓰는 중인 마지막 줄을 깨진 줄로 보고 잘라 낸다 (M5 점검)
         """
-        with self._cache_path.open("r+b") as f:
-            fcntl.flock(f, fcntl.LOCK_EX)
-            try:
-                self._read_cache(f)
-                f.flush()  # 복구용 줄바꿈을 잠금을 풀기 전에 파일에 쓴다 (PR #36 리뷰)
-            finally:
-                fcntl.flock(f, fcntl.LOCK_UN)
+        with self._cache_path.open("r+b") as f, locked(f):
+            self._read_cache(f)
+            f.flush()  # 복구용 줄바꿈을 잠금을 풀기 전에 파일에 쓴다 (PR #36 리뷰)
 
     def _read_cache(self, f) -> None:
         data = f.read()
@@ -136,14 +133,10 @@ class Voyage:
             if self._cache_path:
                 self._cache_path.parent.mkdir(parents=True, exist_ok=True)
                 lines = "".join(json.dumps({"key": k, "embedding": emb}) + "\n" for k, emb in new.items())
-                with self._cache_path.open("a", encoding="utf-8") as f:
-                    # 다른 프로세스의 기록과 줄이 섞이지 않게 잠그고 한 번에 쓴다 (M5 점검)
-                    fcntl.flock(f, fcntl.LOCK_EX)
-                    try:
-                        f.write(lines)
-                        f.flush()
-                    finally:
-                        fcntl.flock(f, fcntl.LOCK_UN)
+                # 다른 프로세스의 기록과 줄이 섞이지 않게 잠그고 한 번에 쓴다 (M5 점검)
+                with self._cache_path.open("a", encoding="utf-8", newline="\n") as f, locked(f):
+                    f.write(lines)
+                    f.flush()
         return [self._cache[k] for k in keys]
 
     def rerank(self, query: str, documents: list[str], top_k: int) -> list[tuple[int, float]]:

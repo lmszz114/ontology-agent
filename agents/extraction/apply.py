@@ -16,7 +16,6 @@ M8 최종 실행 전까지 이 반영으로 바뀐 시드는 main에 머지하�
 (M4 PR 5 결정 5). 그래서 커밋은 지금 브랜치에만 하고 푸시하지 않는다 (결정 4).
 """
 
-import fcntl
 import io
 import subprocess
 from contextlib import contextmanager
@@ -28,6 +27,7 @@ from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from agents.extraction.rules import name_key
+from common.filelock import locked
 from common.writers.extraction import classify
 from ontology.seed import PROVENANCE_FILE, SEED_DIR, load_seed, validate_seed
 
@@ -108,6 +108,7 @@ def apply_to_seed(seed_dir: Path, candidates: list[dict], org: str = "org-a") ->
     """후보를 seed_dir의 시드 파일에 반영하고 시드 검증을 거친다. 검증에 실패하면 파일을 되돌리고 멈춘다."""
     y = _yaml()
     paths = {name: seed_dir / name for name in SEED_EDIT_FILES}
+    raw = {name: p.read_bytes() for name, p in paths.items()}  # 되돌릴 때 줄바꿈까지 원래 바이트로 쓴다
     originals = {name: p.read_text(encoding="utf-8") for name, p in paths.items()}
     docs = {name: y.load(text) for name, text in originals.items()}
     result = ApplyResult()
@@ -183,7 +184,7 @@ def apply_to_seed(seed_dir: Path, candidates: list[dict], org: str = "org-a") ->
         out = io.StringIO()
         y.dump(data, out)
         if out.getvalue() != originals[name]:
-            paths[name].write_text(out.getvalue(), encoding="utf-8")
+            paths[name].write_text(out.getvalue(), encoding="utf-8", newline="\n")
             result.changed_files.append(name)
     try:
         seed = load_seed(org, seed_dir=seed_dir)
@@ -191,8 +192,8 @@ def apply_to_seed(seed_dir: Path, candidates: list[dict], org: str = "org-a") ->
         from ontology.load import build_graph  # 출처가 시드의 관계와 맞는지 본다
         build_graph(seed)
     except Exception as exc:
-        for name, text in originals.items():
-            paths[name].write_text(text, encoding="utf-8")
+        for name in result.changed_files:
+            paths[name].write_bytes(raw[name])
         raise ApplyError(f"반영한 시드가 검증을 통과하지 못해 되돌렸다: {exc}") from exc
     return result
 
@@ -266,12 +267,8 @@ def repo_lock(root: Path = ROOT):
     운영 화면은 한 머신의 한 저장소에서 돈다고 가정하고 파일 잠금(.git 안)을 쓴다. 다른 머신은 막지 못한다.
     """
     path = Path(_git("rev-parse", "--absolute-git-dir", root=root)) / "kb-apply.lock"
-    with open(path, "w") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(f, fcntl.LOCK_UN)
+    with open(path, "w") as f, locked(f):
+        yield
 
 
 def execute(driver, *, run_id: str, tracer, now: datetime, org: str = "org-a", root: Path = ROOT,

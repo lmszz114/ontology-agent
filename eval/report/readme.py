@@ -71,7 +71,7 @@ def main(argv=None) -> int:
             print("README.md의 핵심 결과 표가 지금 결과와 다르다. python -m eval.report.readme로 다시 쓴다", file=sys.stderr)
             return 1
         return 0
-    README.write_text(f"{head}{START}\n{fresh}\n{END}{tail}", encoding="utf-8")
+    README.write_text(f"{head}{START}\n{fresh}\n{END}{tail}", encoding="utf-8", newline="\n")
     return 0
 
 
