@@ -108,6 +108,7 @@ def apply_to_seed(seed_dir: Path, candidates: list[dict], org: str = "org-a") ->
     """후보를 seed_dir의 시드 파일에 반영하고 시드 검증을 거친다. 검증에 실패하면 파일을 되돌리고 멈춘다."""
     y = _yaml()
     paths = {name: seed_dir / name for name in SEED_EDIT_FILES}
+    raw = {name: p.read_bytes() for name, p in paths.items()}  # 되돌릴 때 줄바꿈까지 원래 바이트로 쓴다
     originals = {name: p.read_text(encoding="utf-8") for name, p in paths.items()}
     docs = {name: y.load(text) for name, text in originals.items()}
     result = ApplyResult()
@@ -191,8 +192,8 @@ def apply_to_seed(seed_dir: Path, candidates: list[dict], org: str = "org-a") ->
         from ontology.load import build_graph  # 출처가 시드의 관계와 맞는지 본다
         build_graph(seed)
     except Exception as exc:
-        for name, text in originals.items():
-            paths[name].write_text(text, encoding="utf-8", newline="\n")
+        for name in result.changed_files:
+            paths[name].write_bytes(raw[name])
         raise ApplyError(f"반영한 시드가 검증을 통과하지 못해 되돌렸다: {exc}") from exc
     return result
 

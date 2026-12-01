@@ -420,3 +420,21 @@ def test_execute_without_seed_change_completes_without_commit(db, repo):
     out = A.execute(db, run_id=run["run_id"], tracer=tracer, now=NOW, root=root, seed_dir=seed_dir)
     assert out["commit"] is None and [m["candidate_id"] for m in out["manual"]] == [cid]
     assert out["run"]["status"] == "done" and out["run"]["manual_candidate_ids"] == [cid]
+
+
+def test_failed_validation_restores_original_bytes(repo, monkeypatch):
+    """검증에 실패하면 바뀐 시드 파일을 원래 바이트(줄바꿈 포함)로 되돌린다. CRLF로 받은 체크아웃도 해시가 그대로다."""
+    _, seed_dir = repo
+    for name in A.SEED_EDIT_FILES:
+        path = seed_dir / name
+        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+    before = {name: (seed_dir / name).read_bytes() for name in A.SEED_EDIT_FILES}
+
+    def broken(seed):
+        raise ValueError("검증 실패")
+
+    monkeypatch.setattr(A, "validate_seed", broken)
+    a, b = _new_dependency()
+    with pytest.raises(A.ApplyError, match="되돌렸다"):
+        A.apply_to_seed(seed_dir, [cand("x1", "DEPENDS_ON", a, b)])
+    assert {name: (seed_dir / name).read_bytes() for name in A.SEED_EDIT_FILES} == before
