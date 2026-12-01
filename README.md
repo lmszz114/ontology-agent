@@ -44,7 +44,7 @@
 - 검수하지 않은 추출 지식(C-ext)으로 진단하면 정확도가 크게 떨어졌습니다. 사람이 검수해 반영한 지식으로 진단한 결과는 재지 않았습니다.
 - 정답 라벨과 기준 지식을 같은 사람이 만들었기 때문에 사람이 만든 그래프를 쓰는 C에 유리한 조건입니다. 규모가 작아 구성 사이의 작은 차이는 우연일 수 있습니다.
 
-이 표는 `python -m eval.report.readme`가 결과 파일에서 만들어 넣습니다. 구성별 답 비교, 반복 사이의 편차, 실패 사례, 추출과 검색 품질, 제거 실험, 모델별 비용은 [평가 리포트](https://lmszz114.github.io/ontology-agent/report/)에 있습니다.
+이 표는 `uv run python -m eval.report.readme`가 결과 파일에서 만들어 넣습니다. 구성별 답 비교, 반복 사이의 편차, 실패 사례, 추출과 검색 품질, 제거 실험, 모델별 비용은 [평가 리포트](https://lmszz114.github.io/ontology-agent/report/)에 있습니다.
 
 ## 구조
 
@@ -184,8 +184,8 @@ uv run python -m eval.grader eval/results/내-실행-dev-C
 uv run python -m eval.report
 ```
 
-- 구성 B는 먼저 문서 색인을 적재해야 합니다 (`python -m common.retrieval.index`, Voyage 호출).
-- 구성 C-ext는 추출 결과가 먼저 있어야 하고(`python -m agents.extraction.run`), 실행기에 `--cext-from <추출 결과 폴더>`를 넘겨야 하며, C-ext용 Neo4j(`docker compose up -d neo4j-ext`)가 필요합니다.
+- 구성 B는 먼저 문서 색인을 적재해야 합니다 (`uv run python -m common.retrieval.index`, Voyage 호출).
+- 구성 C-ext는 추출 결과가 먼저 있어야 하고(`uv run python -m agents.extraction.run`), 실행기에 `--cext-from <추출 결과 폴더>`를 넘겨야 하며, C-ext용 Neo4j(`docker compose up -d neo4j-ext`)가 필요합니다.
 - test 세트는 `--allow-test`를 붙여야 돕니다. 이 저장소의 test 결과는 한 번 실행한 값이고, 결과를 본 뒤 고쳐서 다시 돌리지 않았습니다.
 - 실제로 든 비용은 위 표의 반복당 비용과 평가 리포트의 비용 구역에 있습니다. 모델 단가는 `common/models/prices.yaml`에 확인한 날짜와 함께 적혀 있고, 단가가 바뀌면 비용도 달라집니다.
 - 모델 출력은 실행마다 달라져서 다시 돌리면 수치가 조금 달라질 수 있습니다.
