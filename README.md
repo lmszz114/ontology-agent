@@ -37,7 +37,9 @@
 
 읽는 법은 다음과 같습니다.
 
-- 온톨로지(C)와 지식 전체 입력(A)은 정확도 지표가 같았습니다. 두 구성 모두 같은 시나리오 두 건에서 틀렸습니다. 이 평가에서 온톨로지가 정확도를 더 높였다고 말할 수 없습니다. 차이가 난 것은 비용입니다.
+- 온톨로지(C)와 지식 전체 입력(A)은 위 표의 정확도 지표가 같았습니다. 두 구성 모두 같은 시나리오 두 건에서만 틀렸습니다. 표에 없는 증상 분류 정확도와 판정 일치율은 조금 달랐고 리포트에 있습니다. 이 평가에서 온톨로지가 정확도를 더 높였다고 말할 수 없습니다. 뚜렷하게 차이가 난 것은 비용입니다.
+- 표는 가상 회사 A의 test 시나리오 32개의 결과입니다. test 세트의 나머지 3개는 조직 설정만 바꾼 가상 회사 B의 시나리오이고 결과는 리포트에 따로 있습니다.
+- 구성 C는 다른 세 구성보다 앞선 커밋에서 돌았습니다. 그 사이의 변경은 C-ext가 test 문서의 추출 결과를 읽게 한 것으로 C의 동작은 바꾸지 않지만, 엄밀히 같은 코드에서 돌린 비교는 아닙니다.
 - 문서 검색(B)은 원인과 담당 팀은 대체로 맞혔지만 절차와 승인 요청에서 많이 틀렸습니다. 고위험 조치를 자동 실행으로 요청한 경우는 승인 게이트가 막았고, 승인 없이 실행된 고위험 조치는 모든 구성에서 없었습니다.
 - 검수하지 않은 추출 지식(C-ext)으로 진단하면 정확도가 크게 떨어졌습니다. 사람이 검수해 반영한 지식으로 진단한 결과는 재지 않았습니다.
 - 정답 라벨과 기준 지식을 같은 사람이 만들었기 때문에 사람이 만든 그래프를 쓰는 C에 유리한 조건입니다. 규모가 작아 구성 사이의 작은 차이는 우연일 수 있습니다.
@@ -79,7 +81,8 @@ flowchart LR
   KP --> DS
   DX --> MT
   DX --> GT
-  GT --> SL
+  SL --> DX
+  DX --> NEO
   DX --> WR
   EX --> WR
   DOC --> EX
@@ -140,10 +143,12 @@ uv run pytest
 
 | 환경 변수 | 쓰는 곳 |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | 모든 LLM 호출 |
-| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | 실행 기록. `LANGFUSE_TRACING_ENABLED=false`로 끌 수 있습니다 |
-| `VOYAGE_API_KEY` | 문서 검색 색인과 구성 B |
+| `ONTOLOGY_ANTHROPIC_API_KEY` | 모든 LLM 호출. 이름이 `ANTHROPIC_API_KEY`가 아닙니다 |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | 실행 기록. 필수입니다. 실행기, 데모, 추출, 운영 화면 모두 이 값이 없거나 기록이 꺼져 있으면 시작하지 않습니다. 모든 실행을 남긴다는 원칙 때문에 끄는 설정을 두지 않았습니다 |
+| `VOYAGE_API_KEY` | 문서 검색 색인, 구성 B, 검색 채점 |
+| `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `NEO4J_EXT_URI` | Neo4j 연결. 기본값이 `docker-compose.yml`과 맞아 로컬에서는 정하지 않아도 됩니다 |
 | `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`, `SLACK_APPROVAL_CHANNEL` | 슬랙 승인 버튼 (데모) |
+| `JSM_EMAIL`, `JSM_API_TOKEN` | JSM 접수 (데모). 사이트 주소와 프로젝트 키는 실행 인자로 넘깁니다 |
 
 시나리오 한 건을 데모 모드로 돌립니다. LLM을 부르므로 비용이 듭니다. 고위험 조치에서 멈추고 터미널에서 승인이나 반려를 받습니다.
 
@@ -180,7 +185,7 @@ uv run python -m eval.report
 ```
 
 - 구성 B는 먼저 문서 색인을 적재해야 합니다 (`python -m common.retrieval.index`, Voyage 호출).
-- 구성 C-ext는 추출 결과가 먼저 있어야 하고(`python -m agents.extraction.run`), C-ext용 Neo4j(`docker compose up -d neo4j-ext`)가 필요합니다.
+- 구성 C-ext는 추출 결과가 먼저 있어야 하고(`python -m agents.extraction.run`), 실행기에 `--cext-from <추출 결과 폴더>`를 넘겨야 하며, C-ext용 Neo4j(`docker compose up -d neo4j-ext`)가 필요합니다.
 - test 세트는 `--allow-test`를 붙여야 돕니다. 이 저장소의 test 결과는 한 번 실행한 값이고, 결과를 본 뒤 고쳐서 다시 돌리지 않았습니다.
 - 실제로 든 비용은 위 표의 반복당 비용과 평가 리포트의 비용 구역에 있습니다. 모델 단가는 `common/models/prices.yaml`에 확인한 날짜와 함께 적혀 있고, 단가가 바뀌면 비용도 달라집니다.
 - 모델 출력은 실행마다 달라져서 다시 돌리면 수치가 조금 달라질 수 있습니다.
@@ -198,6 +203,8 @@ uv run python -m eval.report
 | `packages/` | 조직별 배포 패키지 (가상 회사 A, B) |
 | `eval/` | 시나리오와 정답 라벨, 현장 문서 묶음, 실행기, 채점기, 리포트 생성기, 결과 파일 |
 | `docs/` | 설계 문서와 평가 리포트 |
+| `demo/` | JSM 접수 데모에 쓰는 상황 파일 |
+| `scripts/` | 개발용 Neo4j를 띄우는 스크립트 |
 | `tests/` | 테스트 |
 
 ## 실동작 점검표
@@ -213,12 +220,12 @@ uv run python -m eval.report
 
 - 조직, 시스템, 절차, 시나리오, 문서는 모두 가상입니다.
 - 정답 라벨, 시나리오, 문서, 기준 지식, 프롬프트를 모두 같은 사람이 만들었습니다.
-- 규모가 작습니다. test 시나리오는 35건이고 반복은 3회입니다.
+- 규모가 작습니다. test 시나리오는 35건(가상 회사 A 32건, 가상 회사 B 3건)이고 반복은 3회입니다.
 - 조치 실행과 판정 근거 조회는 시뮬레이션입니다.
 - 진단은 원인 가설을 점수 순으로 세 개까지만 확인합니다.
 - 실제 사용자를 상대로 오래 운영한 결과가 아닙니다.
 
-전체 목록은 [평가 리포트의 한계](https://lmszz114.github.io/ontology-agent/report/#checklist)와 [docs/03-evaluation-design.md](docs/03-evaluation-design.md)에 있습니다.
+전체 목록은 [평가 리포트의 점검표와 한계 구역](https://lmszz114.github.io/ontology-agent/report/#checklist)과 [docs/03-evaluation-design.md](docs/03-evaluation-design.md)에 있습니다.
 
 ## 사용한 AI와 오픈소스
 
@@ -233,7 +240,7 @@ uv run python -m eval.report
 | 실행 기록 | Langfuse |
 | 접수, 승인 (데모) | Jira Service Management, 슬랙 |
 
-- 오픈소스: LangGraph, MCP Python SDK, Neo4j Python 드라이버, Anthropic Python SDK, Langfuse SDK, Streamlit, Slack Bolt, PyYAML, ruamel.yaml, aiohttp, pytest. 버전은 `pyproject.toml`과 `uv.lock`에 있습니다.
+- 오픈소스: LangGraph와 SQLite 체크포인터, MCP Python SDK, Neo4j Python 드라이버, Anthropic Python SDK, Langfuse SDK, Streamlit, Slack Bolt, PyYAML, ruamel.yaml, aiohttp, httpx, pytest. 버전은 `pyproject.toml`과 `uv.lock`에 있습니다.
 
 ## 설계 문서
 
