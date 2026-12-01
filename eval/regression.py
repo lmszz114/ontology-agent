@@ -112,7 +112,7 @@ def write_baseline(grades: dict, path: Path | None = None) -> dict:
     if not sep:
         raise RegressionError(f"{path.name}에 baseline 항목이 없다")
     dumped = yaml.safe_dump({"baseline": baseline}, allow_unicode=True, sort_keys=False)
-    path.write_text(head + "\n" + dumped, encoding="utf-8")
+    path.write_text(head + "\n" + dumped, encoding="utf-8", newline="\n")
     return baseline
 
 

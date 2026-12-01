@@ -103,7 +103,7 @@ def write_pending(key: str, left: list[dict], path: Path = STATE) -> None:
     else:
         state.pop(key, None)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
 def start_since(key: str, now: datetime, include_existing: bool, path: Path = STATE) -> datetime | None:

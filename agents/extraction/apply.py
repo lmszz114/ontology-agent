@@ -183,7 +183,7 @@ def apply_to_seed(seed_dir: Path, candidates: list[dict], org: str = "org-a") ->
         out = io.StringIO()
         y.dump(data, out)
         if out.getvalue() != originals[name]:
-            paths[name].write_text(out.getvalue(), encoding="utf-8")
+            paths[name].write_text(out.getvalue(), encoding="utf-8", newline="\n")
             result.changed_files.append(name)
     try:
         seed = load_seed(org, seed_dir=seed_dir)
@@ -192,7 +192,7 @@ def apply_to_seed(seed_dir: Path, candidates: list[dict], org: str = "org-a") ->
         build_graph(seed)
     except Exception as exc:
         for name, text in originals.items():
-            paths[name].write_text(text, encoding="utf-8")
+            paths[name].write_text(text, encoding="utf-8", newline="\n")
         raise ApplyError(f"반영한 시드가 검증을 통과하지 못해 되돌렸다: {exc}") from exc
     return result
 

@@ -1,4 +1,4 @@
-"""파일 잠금 도움 함수 (common/filelock). 리눅스, 맥, 윈도우에서 같은 테스트를 돌린다."""
+"""파일 잠금과 줄바꿈 (common/filelock, common/files). 리눅스, 맥, 윈도우에서 같은 테스트를 돌린다."""
 
 import subprocess
 import sys
@@ -52,9 +52,18 @@ def test_append_and_read_positions_are_kept(tmp_path):
     """잠금이 첫 바이트를 잠그려고 위치를 옮겨도 덧붙여 쓰기와 처음부터 읽기는 그대로다 (임베딩 캐시의 쓰임새)."""
     path = tmp_path / "cache.jsonl"
     path.write_text("one\n", encoding="utf-8")
-    with open(path, "a", encoding="utf-8") as f, locked(f):
+    with open(path, "a", encoding="utf-8", newline="\n") as f, locked(f):
         f.write("two\n")
-    with open(path, "a", encoding="utf-8") as f, locked(f):
+    with open(path, "a", encoding="utf-8", newline="\n") as f, locked(f):
         f.write("three\n")
     with open(path, "r+b") as f, locked(f):
         assert f.read() == b"one\ntwo\nthree\n"
+
+
+def test_text_files_are_written_with_lf(tmp_path):
+    """윈도우에서도 LF로 쓴다. 저장소 파일은 LF이고 시드와 라벨은 바이트 해시로 확인한다."""
+    from common.files import write_text_atomic
+
+    path = tmp_path / "a.yaml"
+    write_text_atomic(path, "one\ntwo\n")
+    assert path.read_bytes() == b"one\ntwo\n"

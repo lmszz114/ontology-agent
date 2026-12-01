@@ -134,7 +134,7 @@ class Voyage:
                 self._cache_path.parent.mkdir(parents=True, exist_ok=True)
                 lines = "".join(json.dumps({"key": k, "embedding": emb}) + "\n" for k, emb in new.items())
                 # 다른 프로세스의 기록과 줄이 섞이지 않게 잠그고 한 번에 쓴다 (M5 점검)
-                with self._cache_path.open("a", encoding="utf-8") as f, locked(f):
+                with self._cache_path.open("a", encoding="utf-8", newline="\n") as f, locked(f):
                     f.write(lines)
                     f.flush()
         return [self._cache[k] for k in keys]
