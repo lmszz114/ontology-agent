@@ -197,3 +197,13 @@ def test_checklist_sources_exist_and_bad_status_stops(built, tmp_path):
     fake.write_text(yaml.safe_dump(spec, allow_unicode=True), encoding="utf-8")
     with pytest.raises(ReportError, match="저장소에 없다"):
         checklist(fake)
+
+
+def test_readme_key_results_match_result_files(built):
+    """README의 핵심 결과 표는 결과 파일에서 만든 것과 같다. 손으로 고친 숫자가 남지 않는다."""
+    from eval.report.readme import README, key_results, split_readme
+
+    _, block, _ = split_readme(README.read_text(encoding="utf-8"))
+    assert block == key_results(built)
+    for run in built["final"]["runs"]:
+        assert f"| {run['label']} | {run['summary']['top1']['mean']:.4f} |" in block

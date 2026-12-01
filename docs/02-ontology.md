@@ -9,7 +9,7 @@
 - 조직, 시스템, 담당 배정, 원인과 판정 근거, 수치는 모두 가정입니다. 실제 운영 데이터로 확인한 값이 아닙니다
 - 시간창, 임계값, 점수 같은 수치는 초기 가정값이고 10장에 모았습니다
 - 저장 방식은 Neo4j 속성 그래프(LPG)입니다. 정적 지식의 원본은 저장소의 YAML 시드 파일이고 Neo4j는 그 사본입니다
-- 측정 결과는 이 문서에 싣지 않았습니다. 수치는 [평가 리포트](report/index.html)에 있습니다
+- 측정 결과는 이 문서에 싣지 않았습니다. 수치는 [평가 리포트](https://lmszz114.github.io/ontology-agent/report/)에 있습니다
 
 | 무엇 | 저장소 위치 |
 | --- | --- |
@@ -446,4 +446,4 @@ LLM은 조치를 요청만 하고 자동 실행인지 승인 요청인지 표시
 | 지식 반영 실행 팀, 정할 수 없는 후보의 검수 팀 | 개발PM팀 | R8 | 실행 팀은 `ontology/seed/actions.yaml`, 검수 팀은 `agents/extraction/rules.py` |
 | 담당 배정, 시스템 의존 관계, 확정 조건 | 전부 가정 | R4, R5 | `ontology/seed/` |
 
-prior 점수와 변경 가중은 한 요소씩 빼고 순위를 낼 수 있게 만들었고 (`rank_causes`의 scoring 인자), 요소를 하나씩 뺀 제거 실험을 dev 세트로 했습니다. 값 자체는 가정이라 최적값이라고 주장하지 않습니다. 실험 방법과 결과는 [03-evaluation-design.md](03-evaluation-design.md)와 [평가 리포트](report/index.html)에 있습니다.
+prior 점수와 변경 가중은 한 요소씩 빼고 순위를 낼 수 있게 만들었고 (`rank_causes`의 scoring 인자), 요소를 하나씩 뺀 제거 실험을 dev 세트로 했습니다. 값 자체는 가정이라 최적값이라고 주장하지 않습니다. 실험 방법과 결과는 [03-evaluation-design.md](03-evaluation-design.md)와 [평가 리포트](https://lmszz114.github.io/ontology-agent/report/)에 있습니다.
