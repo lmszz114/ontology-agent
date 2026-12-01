@@ -136,3 +136,16 @@ def test_windows_flush_error_is_not_turned_into_busy(win, tmp_path):
     with pytest.raises(OSError) as info:
         module.lock(Broken(), blocking=False)
     assert not isinstance(info.value, BlockingIOError) and fake.calls == []
+
+
+def test_windows_seek_error_is_not_turned_into_busy(win, tmp_path, monkeypatch):
+    """위치 옮기기가 EACCES를 내도 잠금 경합으로 보지 않는다."""
+    module, fake = win
+
+    def broken(fd, pos, how):
+        raise OSError(errno.EACCES, "seek")
+
+    monkeypatch.setattr(module.os, "lseek", broken)
+    with open(tmp_path / "x.lock", "w") as f, pytest.raises(OSError) as info:
+        module.lock(f, blocking=False)
+    assert not isinstance(info.value, BlockingIOError) and fake.calls == []
