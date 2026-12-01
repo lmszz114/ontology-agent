@@ -1323,7 +1323,7 @@ def test_demo_command_end_to_end_with_mcp_processes(db, seed, tmp_path, monkeypa
     # dev가 아닌 시나리오는 명령에서 거부한다
     test_path = Path(__file__).resolve().parents[1] / "eval" / "scenarios" / "test" / "SC-T7-01.yaml"
     assert demo.main(["--scenario", str(test_path), "--org", "org-b"]) == 1
-    assert "dev 시나리오만" in capsys.readouterr().err
+    assert "dev 시나리오나 데모 입력" in capsys.readouterr().err
 
 
 def test_demo_command_with_slack_approval(db, seed, tmp_path, monkeypatch, capsys):
@@ -1446,3 +1446,22 @@ def test_refused_requests_are_kept_in_demo_output(db, seed, monkeypatch):
     refused = sorted(a["action_id"] for a in out["actions"] if a["status"] == "refused")
     assert refused == ["A01", "A02"]
     assert {a["status"] for a in out["actions"] if a["action_id"] in ("A10", "A15")} == {"done"}
+
+
+def test_demo_accepts_dev_and_demo_inputs_only(tmp_path, monkeypatch, capsys):
+    """데모는 dev 시나리오와 데모 입력(split: demo)만 돌린다. test 세트는 LLM을 부르기 전에 막는다."""
+    from agents.diagnosis import demo
+
+    calls = []
+
+    async def fake_run(scenario, path, **kwargs):
+        calls.append(scenario["id"])
+        return {"thread": "t", "outputs": [], "unclassified": [], "cost_usd": 0.0}
+
+    monkeypatch.setattr(demo, "run_demo", fake_run)
+    root = Path(__file__).resolve().parents[1]
+    assert demo.main(["--scenario", str(root / "demo" / "scenarios" / "DEMO-s1-alias.yaml")]) == 0
+    test_file = tmp_path / "t.yaml"
+    test_file.write_text("id: X\nsplit: test\nreports: []\nenvironment: {checks: []}\n", encoding="utf-8")
+    assert demo.main(["--scenario", str(test_file)]) == 1
+    assert calls == ["DEMO-s1-alias"]

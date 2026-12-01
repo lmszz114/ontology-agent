@@ -216,7 +216,7 @@ uv run python -m eval.report
 | `packages/` | 조직별 배포 패키지 (가상 회사 A, B) |
 | `eval/` | 시나리오와 정답 라벨, 현장 문서 묶음, 실행기, 채점기, 리포트 생성기, 결과 파일 |
 | `docs/` | 설계 문서와 평가 리포트 |
-| `demo/` | JSM 접수 데모에 쓰는 상황 파일 |
+| `demo/` | 데모 입력. JSM 접수 데모에 쓰는 상황 파일과 평가 세트에 없는 데모 제보(`demo/scenarios`, 정답 라벨 없음) |
 | `scripts/` | 개발용 Neo4j를 띄우는 스크립트 |
 | `tests/` | 테스트 |
 
