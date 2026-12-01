@@ -95,7 +95,7 @@ flowchart TD
 | 노드 | 설명 | 주요 속성 |
 | --- | --- | --- |
 | Report | 채널로 들어온 접수 1건 | id, channel_id, reporter_id, raw_text, received_at, extracted_symptom_id, extracted_scope |
-| Incident | 실제 문제 1건. 여러 Report가 묶임 | id, status(open, investigating, mitigated, closed), severity_id, opened_at, report_count |
+| Incident | 실제 문제 1건. 여러 Report가 묶임 | id, status(지금 구현은 open만 기록), severity_id, opened_at, report_count |
 | Finding | 판정 근거 조회 결과 하나와 그 근거로 판단한 원인 가설 하나 | id, check_id, cause_id, result(confirm, rule_out, inconclusive), detail, checked_at, tool, args |
 | ActionRun | 조치 실행 기록 (감사 기록) | id, action_id, status, actor(agent, human), requested_at, requested_mode, gate_blocked, required_approver_teams, approved_by_teams, executed_by_team, target_report_id |
 | Change | 변경 이력 | id, kind(deploy, table_change, event_config, product_config, patch), changed_at |
@@ -142,13 +142,13 @@ flowchart TD
 | HAS_ACTION | Procedure → Action | 절차에 포함된 조치 | order |
 | LED_BY | Procedure → Team | 절차 주관 팀 | 없음 |
 | EXECUTED_BY | Action → Team | 조치를 실제로 실행하는 팀. 에이전트가 실행하면 없음 | 없음 |
-| REQUIRES_APPROVAL_FROM | Action → Team | 승인권자. 해당 팀 리드가 승인 | condition |
+| REQUIRES_APPROVAL_FROM | Action → Team | 승인권자. 승인은 팀 단위로 기록 | condition |
 | TRIGGERS | Severity → Procedure | 등급에 따라 자동으로 열리는 절차 | 없음 |
 
 - scope는 logic, data, config, operation, execution 다섯입니다. 한 시스템을 여러 팀이 나눠 맡을 때 누가 어느 부분을 맡는지 가릅니다. 시드는 scope마다 OWNS 관계를 하나씩 만듭니다
 - area는 같은 scope를 다시 영역으로 나눌 때 씁니다. 게임 데이터 테이블의 data는 콘텐츠 영역(content)과 확률 영역(probability)으로 나뉘고 맡는 팀이 다릅니다
 - CHECKED_BY의 required가 참이면 확정 조건이고 거짓이면 참고용 근거입니다. 참고용 근거는 확정과 배제에 쓰지 않고 규모를 재거나 먼저 살필 곳을 알려줍니다
-- RESOLVED_BY는 원인에 연결된 절차를 나타낼 뿐이고 실제로 여는 절차는 규칙이 정합니다. 접수와 분류(P1)는 모든 사건에서 엽니다. 원인 수정과 반영(P10)은 원인이 확정되면 엽니다. 긴급 공지(P3)와 긴급 점검(P4)은 원인 연결이 아니라 심각도가 SEV1이나 SEV2일 때 엽니다. 에스컬레이션(P2)은 심각도가 상향된 사건에서 엽니다. 롤백(P5)은 사람만 여는 절차라 에이전트가 열지 않습니다. 그 밖에 확정된 원인에 조건 없이 연결된 절차는 열고, 조건이 붙은 절차는 조건이 맞을 때만 엽니다
+- RESOLVED_BY는 원인에 연결된 절차를 나타낼 뿐이고 실제로 여는 절차는 규칙이 정합니다. 접수와 분류(P1)는 모든 사건에서 엽니다. 원인 수정과 반영(P10)은 원인이 확정되면 엽니다. 긴급 공지(P3)와 긴급 점검(P4)은 심각도가 SEV1이나 SEV2이면 코드가 반드시 엽니다. 그보다 낮은 등급에서 원인에 연결된 P3나 P4를 열지 않는 것은 코드가 아니라 프롬프트의 지시로 지킵니다. 에스컬레이션(P2)은 심각도가 상향된 사건에서 엽니다. 롤백(P5)은 사람만 여는 절차라 에이전트가 열지 않습니다. 그 밖에 확정된 원인에 조건 없이 연결된 절차는 열고, 조건이 붙은 절차는 조건이 맞을 때만 엽니다
 - RESOLVED_BY에 조건이 붙으면 그 조건을 무엇으로 판단할지도 관계에 함께 둡니다. 조건은 미지급과 과지급 둘이고 둘 다 우편함 지급 기록 조회로 가릅니다
 - 모든 정적 관계에 출처 속성 source(manual, extracted)와 source_doc_ids를 둡니다. 사람이 직접 넣은 관계와 문서에서 추출해 승인된 관계를 구분합니다. 출처의 원본은 `ontology/seed/provenance.yaml`이고 지금은 비어 있습니다. 문서 추출로 반영된 관계가 시드에 없다는 뜻입니다
 - 관계로 정의하지 않은 연결은 노드 속성(id 값)으로 둡니다. 채널의 원천 시스템, 판정 근거의 데이터 출처 시스템과 판단 팀, 조치의 실행 수단 시스템이 그렇습니다
@@ -227,7 +227,7 @@ R1~R8은 접수부터 지식 반영까지 에이전트가 따르는 규칙의 �
 
 ### R2 중복 판정
 
-비교 대상은 닫히지 않은 사건 중 시간창(6시간, 가정) 안에 열린 것입니다.
+비교 대상은 시간창(6시간, 가정) 안에 열린 사건입니다. 닫힌 사건을 빼는 조건이 있지만 지금 구현은 사건을 닫지 않으므로 실제로 걸러지는 것은 없습니다.
 
 | 판정 | 조건 | 처리 |
 | --- | --- | --- |
@@ -301,9 +301,9 @@ R1~R8은 접수부터 지식 반영까지 에이전트가 따르는 규칙의 �
 7. 반영(A17): 승인된 후보만 시드 파일 변경으로 반영하고 Git 이력에 남깁니다
 8. 반려된 후보도 지우지 않고 남깁니다
 
-- 자동으로 반영하는 것은 existing(출처만 추가)과 new 중 OWNS, DEPENDS_ON, OBSERVED_IN, MAY_BE_CAUSED_BY, 별칭입니다
+- 자동으로 반영하는 것은 existing(출처만 추가)과 new 중 OWNS, DEPENDS_ON, OBSERVED_IN, MAY_BE_CAUSED_BY, 별칭입니다. 다만 범위가 없는 OWNS, 사전 가능성이 없는 MAY_BE_CAUSED_BY, 반영 시점에 시드와 부딪히는 후보(사전 가능성이 다르거나 이미 다른 팀이 맡은 자리)는 사람이 직접 반영할 목록으로 넘깁니다
 - CHECKED_BY, RESOLVED_BY, LOCATED_IN의 new와 모든 conflict, 새 엔티티 후보는 승인돼도 자동 반영하지 않고 사람이 직접 반영할 목록으로 남깁니다. 문서에서 뽑을 수 없는 값이 필요하거나 기존 사실을 바꿔야 하기 때문입니다
-- 평가에는 검수 없이 후보를 모두 넣은 실험용 그래프 구성이 따로 있습니다. 추출 품질이 진단에 주는 영향을 재기 위한 것이고 운영 흐름에서는 6번과 7번을 반드시 거칩니다. 상세는 [03-evaluation-design.md](03-evaluation-design.md)에 있습니다
+- 평가에는 검수 없이 후보를 넣은 실험용 그래프 구성이 따로 있습니다. 새 엔티티 후보는 이 그래프에도 넣지 않습니다. 추출 품질이 진단에 주는 영향을 재기 위한 것이고 운영 흐름에서는 6번과 7번을 반드시 거칩니다. 상세는 [03-evaluation-design.md](03-evaluation-design.md)에 있습니다
 
 ## 7. 증상, 원인, 판정 근거
 
@@ -364,7 +364,7 @@ tool은 모의 조회 도구의 이름입니다. 실제 시스템과 연동하�
 | E14 | 콘텐츠 일정 대조 | query_content_schedule | 에이전트 | 없음 |
 | E15 | 접수 내역 조회 (CS 문의, 커뮤니티 글) | query_reports | 에이전트 | 없음 |
 
-- 판정 근거마다 관측 필드와 허용 값을 시드에 정의했습니다. 예를 들어 E06은 배포 여부와 결과를 한 필드(없음, 정상, 일부 적용, 실패)로 둡니다
+- 판정 근거 15개 가운데 14개에 관측 필드와 허용 값을 시드에 정의했습니다. E10에는 관측 필드가 없습니다. 예를 들어 E06은 배포 여부와 결과를 한 필드(없음, 정상, 일부 적용, 실패)로 둡니다
 - 원인의 확정 조건은 이 필드의 값으로 적습니다. 한 원인의 조건이 모두 맞으면 확정이고 하나라도 다르면 배제입니다
 - 구조화한 조건은 시드 검증과 시나리오 검증에만 씁니다. 에이전트에게는 문장만 돌려주고 확정과 배제는 LLM이 판단합니다
 - 저장소 테스트(`tests/test_seed.py`)는 같은 증상에서 한 원인이 확정될 때 다른 원인도 반드시 확정되는 경우가 없는지 확인합니다. 조건이 같아 두 원인이 갈리지 않는 설계 오류를 잡기 위해서입니다
@@ -375,7 +375,7 @@ tool은 모의 조회 도구의 이름입니다. 실제 시스템과 연동하�
 
 ### 8-1. 조치 타입 17개
 
-실행 주체는 조치를 실제로 하는 쪽이고 승인권자는 실행해도 된다고 허락하는 쪽입니다. 승인은 해당 팀의 리드가 합니다.
+실행 주체는 조치를 실제로 하는 쪽이고 승인권자는 실행해도 된다고 허락하는 쪽입니다. 설계에서는 해당 팀의 리드가 승인한다고 보았고, 구현은 사람을 구분하지 않고 팀 단위로 승인을 기록합니다. 사후 리뷰와 지식화 절차(P9)는 진단 에이전트가 열지 않으므로, 그 절차에 속한 A13은 시드에 정의만 있고 에이전트가 요청하지 않습니다.
 
 | ID | 조치 | 종류 | 절차 | 위험도 | 실행 주체 | 승인권자 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -443,7 +443,7 @@ LLM은 조치를 요청만 하고 자동 실행인지 승인 요청인지 표시
 | 확인하는 가설 수 | 점수 순으로 3개까지 | R4 | `agents/diagnosis/graph.py` |
 | 원인마다의 prior | 높음, 중간, 낮음 | R4 | `ontology/seed/symptoms.yaml` |
 | 접수 분류 담당 | 개발PM팀 (가상 회사 A) | R1 | `packages/org-a/org.yaml` |
-| 지식 반영 실행 팀, 정할 수 없는 후보의 검수 팀 | 개발PM팀 | R8 | `ontology/seed/actions.yaml` |
+| 지식 반영 실행 팀, 정할 수 없는 후보의 검수 팀 | 개발PM팀 | R8 | 실행 팀은 `ontology/seed/actions.yaml`, 검수 팀은 `agents/extraction/rules.py` |
 | 담당 배정, 시스템 의존 관계, 확정 조건 | 전부 가정 | R4, R5 | `ontology/seed/` |
 
 prior 점수와 변경 가중은 한 요소씩 빼고 순위를 낼 수 있게 만들었고 (`rank_causes`의 scoring 인자), 요소를 하나씩 뺀 제거 실험을 dev 세트로 했습니다. 값 자체는 가정이라 최적값이라고 주장하지 않습니다. 실험 방법과 결과는 [03-evaluation-design.md](03-evaluation-design.md)와 [평가 리포트](report/index.html)에 있습니다.
