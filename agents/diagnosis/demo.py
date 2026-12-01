@@ -12,7 +12,7 @@ interrupt) 승인권자의 승인, 반려를 받아 이어간다. 반려되면 �
 승인 판단 목록을 넘긴다. 슬랙은 SLACK_BOT_TOKEN, SLACK_APP_TOKEN, SLACK_APPROVAL_CHANNEL 환경 변수가 필요하다.
 JSM 접수(M7 PR 3)도 같은 그래프를 다른 입력으로 쓴다.
 모의 도구는 시나리오 파일의 environment로 답한다. JSM 접수(apps/jsm_intake)는 데모 상황 파일(demo/situations)을 넘긴다.
-LLM을 부르므로 비용이 든다. test 세트는 돌릴 수 없다 (4단계 4-2).
+LLM을 부르므로 비용이 든다. test 세트는 돌릴 수 없다 (4단계 4-2). 평가 세트에 없는 데모 입력은 demo/scenarios에 split: demo로 둔다.
 """
 
 import argparse
@@ -40,6 +40,8 @@ from ontology.db import get_driver
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINTS = ROOT / ".cache" / "demo" / "checkpoints.sqlite"
+# dev 시나리오와 데모 입력(demo/scenarios, 정답 라벨 없음, 채점하지 않음)만 돌린다. test 세트는 최종 실행에만 쓴다
+DEMO_SPLITS = ("dev", "demo")
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -139,8 +141,8 @@ def main(argv=None) -> int:
     args = parse_args(argv)
     path = Path(args.scenario)
     scenario = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if scenario.get("split") != "dev":
-        print("실행할 수 없다: dev 시나리오만 쓴다 (4단계 4-2)", file=sys.stderr)
+    if scenario.get("split") not in DEMO_SPLITS:
+        print("실행할 수 없다: dev 시나리오나 데모 입력(split: demo)만 쓴다 (4단계 4-2)", file=sys.stderr)
         return 1
     if scenario_org(scenario) != args.org:
         print(f"실행할 수 없다: 시나리오의 조직({scenario_org(scenario)})과 --org가 다르다", file=sys.stderr)

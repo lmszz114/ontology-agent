@@ -1,0 +1,27 @@
+# 데모 입력: 추출한 증상 별칭이 들어간 결제 미지급 제보 (G3 연결 확인용, 2026-12-01).
+#
+# 평가 세트(eval/scenarios)와 별개다. 정답 라벨이 없고 채점하지 않는다. 가상 데이터다.
+# 쓰임: 현장 문서 CH-01에서 추출한 증상 별칭(S1 = "결제는 됐는데 아이템이 안 왔다")을 사람이 검수하고 지식 반영(A17)으로
+# 시드에 넣은 뒤, 반영 전과 반영 후에 이 제보로 진단해 그 별칭이 진단 입력(접수 단계의 증상 목록)에 실제로 들어가는지 본다.
+# 별칭이 들어간 제보를 일부러 고른 입력이라 정확도가 좋아졌다는 근거로 쓰지 않는다.
+# 제보 문장 말고는 dev 시나리오 SC-S1-01(우편함 지급 누락)의 환경을 그대로 썼다.
+id: DEMO-s1-alias
+split: demo
+org: org-a
+reports:
+  - channel: CH02
+    reporter: U1042
+    at: "2026-12-07T20:14+09:00"
+    text: "결제는 됐는데 아이템이 안 왔어요. 30분 전에 캐시 상점에서 패키지를 샀고 캐시는 빠져나갔습니다."
+environment:
+  checks:
+    - check: E01
+      observations: {approval: present}
+      detail: "해당 유저의 결제 승인 기록이 19:44에 정상으로 남아 있다"
+    - check: E02
+      observations: {delivery: absent}
+      detail: "해당 결제 건에 대한 우편함 지급 기록이 없다"
+    - check: E15
+      observations: {scope: some_users}
+      detail: "같은 증상(결제 후 아이템 미지급) 문의는 이 제보 1건뿐이다"
+  changes: []
