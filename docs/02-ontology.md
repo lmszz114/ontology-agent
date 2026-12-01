@@ -138,7 +138,7 @@ flowchart TD
 | MAY_BE_CAUSED_BY | SymptomType → Cause | 증상의 원인 후보 | prior(높음, 중간, 낮음) |
 | LOCATED_IN | Cause → System | 원인이 있는 시스템. 한 원인에 하나 | scope, area |
 | CHECKED_BY | Cause → EvidenceCheck | 원인을 확정하거나 배제하는 확인 항목 | required, expect, note, args |
-| RESOLVED_BY | Cause → Procedure | 원인이 확정되면 적용할 절차 | condition, condition_check, condition_expect, condition_args |
+| RESOLVED_BY | Cause → Procedure | 원인에 연결된 해결 절차. 연결돼 있다고 항상 여는 것은 아니며 여는 조건은 아래에 적음 | condition, condition_check, condition_expect, condition_args |
 | HAS_ACTION | Procedure → Action | 절차에 포함된 조치 | order |
 | LED_BY | Procedure → Team | 절차 주관 팀 | 없음 |
 | EXECUTED_BY | Action → Team | 조치를 실제로 실행하는 팀. 에이전트가 실행하면 없음 | 없음 |
@@ -148,6 +148,7 @@ flowchart TD
 - scope는 logic, data, config, operation, execution 다섯입니다. 한 시스템을 여러 팀이 나눠 맡을 때 누가 어느 부분을 맡는지 가릅니다. 시드는 scope마다 OWNS 관계를 하나씩 만듭니다
 - area는 같은 scope를 다시 영역으로 나눌 때 씁니다. 게임 데이터 테이블의 data는 콘텐츠 영역(content)과 확률 영역(probability)으로 나뉘고 맡는 팀이 다릅니다
 - CHECKED_BY의 required가 참이면 확정 조건이고 거짓이면 참고용 근거입니다. 참고용 근거는 확정과 배제에 쓰지 않고 규모를 재거나 먼저 살필 곳을 알려줍니다
+- RESOLVED_BY는 원인에 연결된 절차를 나타낼 뿐이고 실제로 여는 절차는 규칙이 정합니다. 접수와 분류(P1)는 모든 사건에서 엽니다. 원인 수정과 반영(P10)은 원인이 확정되면 엽니다. 긴급 공지(P3)와 긴급 점검(P4)은 원인 연결이 아니라 심각도가 SEV1이나 SEV2일 때 엽니다. 에스컬레이션(P2)은 심각도가 상향된 사건에서 엽니다. 롤백(P5)은 사람만 여는 절차라 에이전트가 열지 않습니다. 그 밖에 확정된 원인에 조건 없이 연결된 절차는 열고, 조건이 붙은 절차는 조건이 맞을 때만 엽니다
 - RESOLVED_BY에 조건이 붙으면 그 조건을 무엇으로 판단할지도 관계에 함께 둡니다. 조건은 미지급과 과지급 둘이고 둘 다 우편함 지급 기록 조회로 가릅니다
 - 모든 정적 관계에 출처 속성 source(manual, extracted)와 source_doc_ids를 둡니다. 사람이 직접 넣은 관계와 문서에서 추출해 승인된 관계를 구분합니다. 출처의 원본은 `ontology/seed/provenance.yaml`이고 지금은 비어 있습니다. 문서 추출로 반영된 관계가 시드에 없다는 뜻입니다
 - 관계로 정의하지 않은 연결은 노드 속성(id 값)으로 둡니다. 채널의 원천 시스템, 판정 근거의 데이터 출처 시스템과 판단 팀, 조치의 실행 수단 시스템이 그렇습니다
