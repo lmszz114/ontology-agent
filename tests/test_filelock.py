@@ -51,7 +51,7 @@ def test_other_process_cannot_lock_while_held(tmp_path):
 def test_append_and_read_positions_are_kept(tmp_path):
     """잠금이 첫 바이트를 잠그려고 위치를 옮겨도 덧붙여 쓰기와 처음부터 읽기는 그대로다 (임베딩 캐시의 쓰임새)."""
     path = tmp_path / "cache.jsonl"
-    path.write_text("one\n", encoding="utf-8")
+    path.write_bytes(b"one\n")
     with open(path, "a", encoding="utf-8", newline="\n") as f, locked(f):
         f.write("two\n")
     with open(path, "a", encoding="utf-8", newline="\n") as f, locked(f):

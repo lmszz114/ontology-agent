@@ -3,6 +3,7 @@
 import asyncio
 import json
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,21 @@ from eval.grader.grade import load_results
 from eval.runner import __main__ as cli
 from eval.runner.runner import GitState, RunnerError, check_out_dir, file_hash, git_state, plan, run_all
 from ontology.seed import load_seed, seed_hash
+
+
+def _can_symlink() -> bool:
+    """이 컴퓨터에서 심볼릭 링크를 만들 수 있는지. 윈도우는 관리자 권한이나 개발자 모드가 있어야 만든다."""
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            (Path(d) / "link").symlink_to(Path(d) / "target")
+        except OSError:
+            return False
+    return True
+
+
+# 결과 폴더에 심은 링크를 따라가지 않는지 보는 테스트는 링크를 직접 만든다. 링크를 만들 수 없는 컴퓨터에서는
+# 그 링크가 생길 수도 없으므로 건너뛰고, 건너뛴 이유를 테스트 결과에 남긴다.
+needs_symlink = pytest.mark.skipif(not _can_symlink(), reason="이 컴퓨터는 심볼릭 링크를 만들 권한이 없다 (윈도우는 개발자 모드)")
 
 DEV = Path(__file__).resolve().parents[1] / "eval" / "scenarios" / "dev"
 PATHS = [DEV / "SC-S1-01.yaml", DEV / "SC-S7-02.yaml"]
@@ -215,6 +231,7 @@ def test_git_state_ignores_other_result_folders(tmp_path):
     assert state.dirty and state.changed == ["eval/scenarios/dev/SC-X.yaml"]
 
 
+@needs_symlink
 def test_git_state_does_not_follow_symlinks_into_results(tmp_path):
     """결과 폴더 밖의 추적 파일을 결과 폴더 안을 가리키는 링크로 바꿔도 변경으로 잡는다 (PR #20 리뷰)."""
     repo = _repo(tmp_path)
@@ -249,6 +266,7 @@ def _commit_all(repo: Path) -> None:
                    cwd=repo, check=True, capture_output=True)
 
 
+@needs_symlink
 def test_git_state_input_checks_content_against_head(tmp_path):
     """입력은 내용이 HEAD와 같아야 깨끗하다. 링크로 저장소 밖을 가리키거나 무시 규칙에 걸려도 잡는다 (PR #20 리뷰)."""
     repo = _repo(tmp_path)
@@ -277,6 +295,7 @@ def test_git_state_input_checks_content_against_head(tmp_path):
     assert state.dirty and state.changed == ["ignored/SC-H.yaml (커밋에 없는 입력)"]
 
 
+@needs_symlink
 def test_git_state_input_replaced_by_link_to_other_committed_file(tmp_path):
     """커밋된 A.yaml을 다른 내용의 B.yaml을 가리키는 링크로 바꾸면 변경이다. B.yaml이 HEAD와 같아도 그렇다 (PR #20 리뷰)."""
     repo = _repo(tmp_path)
@@ -294,6 +313,7 @@ def test_git_state_input_replaced_by_link_to_other_committed_file(tmp_path):
     assert state.dirty and state.changed == ["eval/results/inputs/A.yaml (심볼릭 링크를 거친 입력)"]
 
 
+@needs_symlink
 def test_git_state_dotdot_through_link_is_a_link_input(tmp_path):
     """alias가 링크인 alias/../A.yaml은 abspath로는 inputs/A.yaml이지만 실제로는 다른 파일을 읽는다 (PR #20 리뷰)."""
     repo = _repo(tmp_path)
@@ -307,6 +327,7 @@ def test_git_state_dotdot_through_link_is_a_link_input(tmp_path):
     assert state.dirty and state.changed == ["eval/results/inputs/A.yaml (심볼릭 링크를 거친 입력)"]
 
 
+@needs_symlink
 def test_git_state_dotdot_through_link_to_sibling_is_a_link_input(tmp_path):
     """alias가 같은 폴더의 real을 가리키면 alias/../A.yaml은 실제로도 inputs/A.yaml이다. 최종 경로가 같아도
     링크를 거쳤으므로 변경이다 (PR #20 리뷰). 경로를 한 단계씩 따라가며 링크를 찾아야 잡힌다."""
@@ -336,6 +357,7 @@ def test_run_accepts_matching_graph(monkeypatch):
     cli.check_loaded_seed(None, "org-a", SEED_HASH)
 
 
+@needs_symlink
 def test_out_dir_link_inside_results_pointing_outside_is_refused(tmp_path):
     """eval/results 안의 링크가 밖을 가리키면 결과가 그곳에 써진다. 링크를 푼 경로도 결과 폴더 아래여야 한다 (PR #23 리뷰)."""
     results = tmp_path / "repo" / "eval" / "results"
@@ -366,6 +388,7 @@ def test_scenario_hash_is_of_the_bytes_that_ran(tmp_path):
     assert run["scenario_hash"] == hashlib.sha256(original).hexdigest() != file_hash(path)
 
 
+@needs_symlink
 def test_rep_folder_link_pointing_outside_is_refused(tmp_path):
     """반복 폴더(r1)가 결과 폴더 밖을 가리키는 링크면 쓰지 않는다 (PR #23 리뷰)."""
     out = tmp_path / "out"
@@ -378,6 +401,7 @@ def test_rep_folder_link_pointing_outside_is_refused(tmp_path):
     assert list(outside.iterdir()) == []
 
 
+@needs_symlink
 def test_result_file_link_is_replaced_not_followed(tmp_path):
     """결과 파일 자리에 링크가 있으면 원자적 쓰기의 이름 바꾸기가 링크를 새 파일로 바꾼다. 링크 대상은 그대로다."""
     out = tmp_path / "out"
