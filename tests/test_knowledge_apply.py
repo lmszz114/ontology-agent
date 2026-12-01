@@ -197,13 +197,13 @@ def test_seed_check_rejects_two_owners_for_one_slot():
 
 
 def test_repo_lock_is_exclusive(repo):
-    import fcntl
+    from common.filelock import lock
 
     root, _ = repo
     with A.repo_lock(root):
         path = root / ".git" / "kb-apply.lock"
         with open(path) as f, pytest.raises(BlockingIOError):
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock(f, blocking=False)
 
 
 def test_find_commit_reads_back_the_manual_list(repo):

@@ -16,7 +16,6 @@ M8 최종 실행 전까지 이 반영으로 바뀐 시드는 main에 머지하�
 (M4 PR 5 결정 5). 그래서 커밋은 지금 브랜치에만 하고 푸시하지 않는다 (결정 4).
 """
 
-import fcntl
 import io
 import subprocess
 from contextlib import contextmanager
@@ -28,6 +27,7 @@ from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from agents.extraction.rules import name_key
+from common.filelock import locked
 from common.writers.extraction import classify
 from ontology.seed import PROVENANCE_FILE, SEED_DIR, load_seed, validate_seed
 
@@ -266,12 +266,8 @@ def repo_lock(root: Path = ROOT):
     운영 화면은 한 머신의 한 저장소에서 돈다고 가정하고 파일 잠금(.git 안)을 쓴다. 다른 머신은 막지 못한다.
     """
     path = Path(_git("rev-parse", "--absolute-git-dir", root=root)) / "kb-apply.lock"
-    with open(path, "w") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(f, fcntl.LOCK_UN)
+    with open(path, "w") as f, locked(f):
+        yield
 
 
 def execute(driver, *, run_id: str, tracer, now: datetime, org: str = "org-a", root: Path = ROOT,
