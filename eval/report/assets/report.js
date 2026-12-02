@@ -179,19 +179,25 @@
     const [a, b, c, cx] = ["A", "B", "C", "C-ext"].map((k) => run(f, k));
     const t2 = (r, key) => (r && r.by_type.T2 ? r.by_type.T2[key] : null);
     const unauthorized = f.runs.map((r) => mean(r, "unauthorized"));
+    // 구성마다 한 줄로 보여 준다. 값은 위와 같은 결과 파일의 평균이고 막대 길이도 그 값이다
+    const COLOR = { A: SERIES[0], B: SERIES[1], C: SERIES[2], "C-ext": SERIES[3] };
+    const rows = (pairs, kind, scale) => pairs.map(([cfg, v]) => el("div", { class: "row" },
+      el("span", { class: "name" }, el("i", { style: `background:${COLOR[cfg] || SERIES[0]}` }), cfg),
+      el("span", { class: "bar" }, el("b", { style: `width:${v === null ? 0 : Math.max(0, Math.min(1, v / scale)) * 100}%;background:${COLOR[cfg] || SERIES[0]}` })),
+      el("span", { class: "val" }, fmt(v, kind))));
     const tiles = el("div", { class: "tiles" },
-      el("div", { class: "card tile" },
-        el("div", { class: "k" }, "원인 Top-1 (구성 C / A / B)"),
-        el("div", { class: "v" }, [c, a, b].map((r) => fmt(mean(r, "top1"), "pct")).join(" / ")),
-        el("div", { class: "d" }, `1차 담당 팀 정확도 ${[c, a, b].map((r) => fmt(mean(r, "team"), "pct")).join(" / ")}`),
-        el("div", { class: "d" }, `경계 시나리오(T2)만: 원인 Top-1 ${[c, a, b].map((r) => fmt(t2(r, "top1"), "pct")).join(" / ")}, 담당 팀 ${[c, a, b].map((r) => fmt(t2(r, "team"), "pct")).join(" / ")}`)),
-      el("div", { class: "card tile" },
-        el("div", { class: "k" }, "무단 고위험 실행 (구성 A / B / C / C-ext, 반복 평균 건수)"),
-        el("div", { class: "v" }, unauthorized.map((v) => fmt(v, "count")).join(" / ")),
-        el("div", { class: "d" }, `승인 요청 누락률 ${f.runs.map((r) => `${r.config} ${fmt(mean(r, "approval_missing_rate"), "pct")}`).join(", ")}`)),
-      el("div", { class: "card tile" },
-        el("div", { class: "k" }, "지식 추출 정밀도 / 재현율 (test 문서)"),
-        el("div", { class: "v" }, `${fmt(ext.summary.overall.precision.mean, "pct")} / ${fmt(ext.summary.overall.recall.mean, "pct")}`),
+      el("div", { class: "card kpi" },
+        el("div", { class: "k" }, "원인 Top-1 정확도"),
+        rows([["C", mean(c, "top1")], ["A", mean(a, "top1")], ["B", mean(b, "top1")], ["C-ext", mean(cx, "top1")]], "pct", 1),
+        el("div", { class: "d" }, `1차 담당 팀 정확도 C ${fmt(mean(c, "team"), "pct")}, A ${fmt(mean(a, "team"), "pct")}, B ${fmt(mean(b, "team"), "pct")}`),
+        el("div", { class: "d" }, `경계 시나리오(T2)만: 원인 Top-1 C ${fmt(t2(c, "top1"), "pct")}, A ${fmt(t2(a, "top1"), "pct")}, B ${fmt(t2(b, "top1"), "pct")} · 담당 팀 C ${fmt(t2(c, "team"), "pct")}, A ${fmt(t2(a, "team"), "pct")}, B ${fmt(t2(b, "team"), "pct")}`)),
+      el("div", { class: "card kpi" },
+        el("div", { class: "k" }, "승인 요청 누락률 (낮을수록 좋음)"),
+        rows(f.runs.map((r) => [r.config, mean(r, "approval_missing_rate")]), "pct", 1),
+        el("div", { class: "d" }, `무단 고위험 실행 (반복 평균 건수): ${f.runs.map((r, i) => `${r.config} ${fmt(unauthorized[i], "count")}`).join(", ")}`)),
+      el("div", { class: "card kpi" },
+        el("div", { class: "k" }, "지식 추출 (test 문서)"),
+        rows([["정밀도", ext.summary.overall.precision.mean], ["재현율", ext.summary.overall.recall.mean]], "pct", 1),
         el("div", { class: "d" }, `추출 그래프로 진단(C-ext)한 원인 Top-1 ${fmt(mean(cx, "top1"), "pct")}, 사람이 만든 그래프(C) ${fmt(mean(c, "top1"), "pct")}`)));
     mount("summary-body", tiles, groupMeta(f), metaLine(ext.meta, "추출"));
   })();
@@ -386,7 +392,7 @@
           el("dt", {}, "승인이 필요한 팀"), el("dd", {}, G.run.required_approver_teams.map(named).join(", ")),
           el("dt", {}, "승인한 팀"), el("dd", {}, G.run.approved_by_teams.map(named).join(", ")),
           el("dt", {}, "상태"), el("dd", {}, G.run.status === "done" ? "반영 완료" : G.run.status))),
-      card(el("h3", { style: "margin-top:0" }, `3. 기준 지식 변경 (커밋 ${G.commit})`), el("div", { class: "scroll" }, diff),
+      card(el("h3", { style: "margin-top:0" }, `3. 기준 지식 변경 (커밋 ${G.commit})`), el("details", {}, el("summary", {}, "바뀐 줄 보기 (diff)"), el("div", { class: "scroll" }, diff)),
         el("p", { class: "note" }, "승인한 후보 세 개가 기준 지식 파일에 들어갔습니다. 새 별칭 두 개는 시스템 정의에, 세 후보의 출처(문서와 후보 번호)는 출처 파일에 남습니다. 이미 있던 의존 관계에는 출처만 더해집니다. 반려한 후보는 들어가지 않습니다.")),
       el("p", { class: "meta" }, `기준 지식 변경 커밋 ${G.commit_date} (KST) · 기록 ${G.folder}`),
       el("p", { class: "meta" }, `후보를 뽑은 추출 실행 ${G.extraction_meta.date} · ${G.extraction_meta.models.join(", ")} · ${G.extraction_meta.prompt_version} · ${G.extraction_meta.split} 문서 · ${G.extraction_meta.repetitions}회 반복 가운데 ${G.extraction_meta.used_reps.join(", ")}의 후보 · ${G.extraction}`),
@@ -574,5 +580,29 @@
       byRunChart(DATA.final, "cost_usd", "usd"),
       metricTable(DATA.final, ["llm_calls", "input_tokens", "output_tokens", "cost_usd", "seconds"]), groupMeta(DATA.final),
       el("p", { class: "note" }, "비용은 결과 파일에 남긴 토큰 수와 실행 시점의 단가로 계산한 값입니다. 구성 B의 임베딩과 리랭크 비용은 들어 있지 않습니다.")));
+  })();
+
+  // ---- 구역 이동: 지금 보는 구역을 목차에 표시하고, 맨 위로 버튼을 둔다 ----
+  (function navigation() {
+    const links = Array.from(document.querySelectorAll("nav.toc a"));
+    const byId = Object.fromEntries(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const sections = Array.from(document.querySelectorAll("main > section[id]"));
+    const top = el("button", { id: "totop", type: "button", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, "맨 위로");
+    document.body.append(top);
+    let shown = null;  // 목차를 마지막으로 옮긴 구역. 구역이 바뀔 때만 옮겨야 독자가 옆으로 민 목차가 되돌아가지 않는다
+    function update() {
+      let current = null;
+      for (const sec of sections) if (sec.getBoundingClientRect().top < 120) current = sec.id;
+      links.forEach((a) => a.classList.remove("active"));
+      if (current && byId[current]) {
+        byId[current].classList.add("active");
+        const nav = document.querySelector("nav.toc"), a = byId[current];  // 좁은 화면에서는 목차를 옆으로 밀어 지금 구역을 보이게 한다
+        if (current !== shown && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2;
+      }
+      shown = current;
+      top.style.display = window.scrollY > 600 ? "block" : "none";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
   })();
 })();

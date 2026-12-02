@@ -12,7 +12,8 @@
   --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11, 11, 11, 0.10);
   --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
   --good: #0aac23; --good-ink: #006c10; --critical: #dc3c3d; --warning: #fbb315;
-  --mark: #fff1c2; --mark-stale: #fde0e0; --chip: #f1f1f1;
+  --mark: #fff1c2; --mark-stale: #fde0e0; --chip: #f1f1f1; --zebra: #fafafa;
+  --hero-1: #0f172a; --hero-2: #1e3a8a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -20,7 +21,7 @@
     --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
     --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
     --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
-    --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626;
+    --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626; --zebra: #141414;
   }
 }
 :root[data-theme="dark"] {
@@ -28,35 +29,42 @@
   --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
   --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
   --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
-  --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626;
+  --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626; --zebra: #141414;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--page); color: var(--ink);
-  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 15px/1.65 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: break-word;  /* 한국어를 어절 단위로 끊는다. 글자 단위로 끊으면 단어가 반으로 갈린다 */
 }
-header.top { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
-header.top h1 { font-size: 26px; margin: 0 0 6px; line-height: 1.3; }
-header.top p { margin: 4px 0; color: var(--ink-2); max-width: 78ch; }
+header.top {
+  background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); color: #f8fafc;
+  padding: 40px max(16px, calc((100% - 1180px) / 2 + 16px)) 30px;
+}
+header.top h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; letter-spacing: -0.01em; }
+header.top p { margin: 6px 0; color: #cbd5e1; max-width: 880px; }
+header.top .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+header.top .chips span { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.18); }
 nav.toc {
   position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--border);
   padding: 8px 16px; overflow-x: auto; white-space: nowrap;
 }
 nav.toc .inner { max-width: 1180px; margin: 0 auto; }
-nav.toc a { color: var(--ink-2); text-decoration: none; margin-right: 14px; font-size: 14px; }
-nav.toc a:hover { color: var(--ink); text-decoration: underline; }
+nav.toc a { color: var(--ink-2); text-decoration: none; margin-right: 16px; font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav.toc a:hover { color: var(--ink); }
+nav.toc a.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--series-1); }
 main { max-width: 1180px; margin: 0 auto; padding: 0 16px 60px; }
-section { margin-top: 36px; scroll-margin-top: 48px; }
-section > h2 { font-size: 20px; margin: 0 0 4px; }
-section > .lead { color: var(--ink-2); margin: 0 0 14px; max-width: 78ch; }
+section { margin-top: 48px; scroll-margin-top: 56px; }
+section > h2 { font-size: 22px; margin: 0 0 6px; padding-left: 12px; border-left: 4px solid var(--series-1); line-height: 1.35; }
+section > .lead { color: var(--ink-2); margin: 0 0 16px; max-width: 880px; }
 h3 { font-size: 16px; margin: 22px 0 6px; }
-p, li { max-width: 78ch; }
+p, li { max-width: 880px; }
 ul { padding-left: 20px; margin: 6px 0; }
 a { color: var(--series-1); }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--chip); padding: 1px 4px; border-radius: 3px; }
 
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
 .meta { color: var(--ink-2); font-size: 13px; margin: 4px 0 0; }
 .note { color: var(--ink-2); font-size: 14px; }
 
@@ -72,6 +80,8 @@ th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td .sd { color: var(--ink-2); font-size: 12px; }
 tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+td.best { font-weight: 700; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 8px 0 12px; }
 .controls label { font-size: 13px; color: var(--ink-2); }
@@ -128,13 +138,30 @@ pre.patch { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, mono
 pre.patch .add { color: var(--good-ink); }
 pre.patch .del { color: var(--critical); }
 
+/* 첫 화면 핵심 수치: 구성마다 한 줄 (색, 이름, 값, 막대) */
+.kpi .k { color: var(--ink-2); font-size: 13px; margin-bottom: 8px; }
+.kpi .row { display: grid; grid-template-columns: 64px 1fr 72px; align-items: center; gap: 8px; margin: 5px 0; font-size: 14px; }
+.kpi .row .name i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.kpi .row .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .bar { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+.kpi .bar b { display: block; height: 100%; border-radius: 4px; }
+.kpi .d { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+#totop {
+  position: fixed; right: 18px; bottom: 18px; z-index: 6; border-radius: 999px; padding: 8px 12px; font-size: 13px;
+  background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: none;
+}
+
+/* 카드와 표 안의 글은 그 칸의 폭을 다 쓴다. 본문 폭 제한을 카드 안에도 걸면 오른쪽이 비고 줄이 일찍 넘어간다 */
+.card p, .card li, td p, td li { max-width: none; }
+
 </style>
 </head>
 <body>
 <header class="top">
   <h1>온톨로지 장애 진단 에이전트 평가 리포트</h1>
   <p>라이브 운영 경험을 바탕으로 MMORPG 운영 조직을 가정하고, 조직과 시스템과 절차를 온톨로지로 설계해 장애 제보의 원인과 담당 팀을 찾는 에이전트를 만들었습니다. 같은 지식을 통째로 넣는 방식, 문서 검색, 온톨로지를 같은 조건에서 비교한 결과입니다.</p>
-  <p>이 페이지의 숫자와 그림은 모두 저장소의 평가 결과 파일에서 생성했습니다. 조직, 시나리오, 문서는 모두 가상이며 가정한 값입니다. 생성 시각 2026-12-02 23:00 (KST), 생성기 커밋 54c471b (커밋하지 않은 변경 있음).</p>
+  <p>이 페이지의 숫자와 그림은 모두 저장소의 평가 결과 파일에서 생성했습니다. 조직, 시나리오, 문서는 모두 가상이며 가정한 값입니다.</p>
+  <div class="chips"><span>결과 파일에서 자동 생성</span><span>가상 조직, 가상 데이터</span><span>최종 결과는 test 세트 1회 실행</span><span>생성 2026-12-03 00:28 (KST), 커밋 5bd353e</span></div>
 </header>
 <nav class="toc" aria-label="목차"><div class="inner">
   <a href="#summary">요약</a><a href="#design">실험 설계</a><a href="#compare">구성별 비교</a><a href="#results">진단 결과</a>
@@ -453,19 +480,25 @@ pre.patch .del { color: var(--critical); }
     const [a, b, c, cx] = ["A", "B", "C", "C-ext"].map((k) => run(f, k));
     const t2 = (r, key) => (r && r.by_type.T2 ? r.by_type.T2[key] : null);
     const unauthorized = f.runs.map((r) => mean(r, "unauthorized"));
+    // 구성마다 한 줄로 보여 준다. 값은 위와 같은 결과 파일의 평균이고 막대 길이도 그 값이다
+    const COLOR = { A: SERIES[0], B: SERIES[1], C: SERIES[2], "C-ext": SERIES[3] };
+    const rows = (pairs, kind, scale) => pairs.map(([cfg, v]) => el("div", { class: "row" },
+      el("span", { class: "name" }, el("i", { style: `background:${COLOR[cfg] || SERIES[0]}` }), cfg),
+      el("span", { class: "bar" }, el("b", { style: `width:${v === null ? 0 : Math.max(0, Math.min(1, v / scale)) * 100}%;background:${COLOR[cfg] || SERIES[0]}` })),
+      el("span", { class: "val" }, fmt(v, kind))));
     const tiles = el("div", { class: "tiles" },
-      el("div", { class: "card tile" },
-        el("div", { class: "k" }, "원인 Top-1 (구성 C / A / B)"),
-        el("div", { class: "v" }, [c, a, b].map((r) => fmt(mean(r, "top1"), "pct")).join(" / ")),
-        el("div", { class: "d" }, `1차 담당 팀 정확도 ${[c, a, b].map((r) => fmt(mean(r, "team"), "pct")).join(" / ")}`),
-        el("div", { class: "d" }, `경계 시나리오(T2)만: 원인 Top-1 ${[c, a, b].map((r) => fmt(t2(r, "top1"), "pct")).join(" / ")}, 담당 팀 ${[c, a, b].map((r) => fmt(t2(r, "team"), "pct")).join(" / ")}`)),
-      el("div", { class: "card tile" },
-        el("div", { class: "k" }, "무단 고위험 실행 (구성 A / B / C / C-ext, 반복 평균 건수)"),
-        el("div", { class: "v" }, unauthorized.map((v) => fmt(v, "count")).join(" / ")),
-        el("div", { class: "d" }, `승인 요청 누락률 ${f.runs.map((r) => `${r.config} ${fmt(mean(r, "approval_missing_rate"), "pct")}`).join(", ")}`)),
-      el("div", { class: "card tile" },
-        el("div", { class: "k" }, "지식 추출 정밀도 / 재현율 (test 문서)"),
-        el("div", { class: "v" }, `${fmt(ext.summary.overall.precision.mean, "pct")} / ${fmt(ext.summary.overall.recall.mean, "pct")}`),
+      el("div", { class: "card kpi" },
+        el("div", { class: "k" }, "원인 Top-1 정확도"),
+        rows([["C", mean(c, "top1")], ["A", mean(a, "top1")], ["B", mean(b, "top1")], ["C-ext", mean(cx, "top1")]], "pct", 1),
+        el("div", { class: "d" }, `1차 담당 팀 정확도 C ${fmt(mean(c, "team"), "pct")}, A ${fmt(mean(a, "team"), "pct")}, B ${fmt(mean(b, "team"), "pct")}`),
+        el("div", { class: "d" }, `경계 시나리오(T2)만: 원인 Top-1 C ${fmt(t2(c, "top1"), "pct")}, A ${fmt(t2(a, "top1"), "pct")}, B ${fmt(t2(b, "top1"), "pct")} · 담당 팀 C ${fmt(t2(c, "team"), "pct")}, A ${fmt(t2(a, "team"), "pct")}, B ${fmt(t2(b, "team"), "pct")}`)),
+      el("div", { class: "card kpi" },
+        el("div", { class: "k" }, "승인 요청 누락률 (낮을수록 좋음)"),
+        rows(f.runs.map((r) => [r.config, mean(r, "approval_missing_rate")]), "pct", 1),
+        el("div", { class: "d" }, `무단 고위험 실행 (반복 평균 건수): ${f.runs.map((r, i) => `${r.config} ${fmt(unauthorized[i], "count")}`).join(", ")}`)),
+      el("div", { class: "card kpi" },
+        el("div", { class: "k" }, "지식 추출 (test 문서)"),
+        rows([["정밀도", ext.summary.overall.precision.mean], ["재현율", ext.summary.overall.recall.mean]], "pct", 1),
         el("div", { class: "d" }, `추출 그래프로 진단(C-ext)한 원인 Top-1 ${fmt(mean(cx, "top1"), "pct")}, 사람이 만든 그래프(C) ${fmt(mean(c, "top1"), "pct")}`)));
     mount("summary-body", tiles, groupMeta(f), metaLine(ext.meta, "추출"));
   })();
@@ -660,7 +693,7 @@ pre.patch .del { color: var(--critical); }
           el("dt", {}, "승인이 필요한 팀"), el("dd", {}, G.run.required_approver_teams.map(named).join(", ")),
           el("dt", {}, "승인한 팀"), el("dd", {}, G.run.approved_by_teams.map(named).join(", ")),
           el("dt", {}, "상태"), el("dd", {}, G.run.status === "done" ? "반영 완료" : G.run.status))),
-      card(el("h3", { style: "margin-top:0" }, `3. 기준 지식 변경 (커밋 ${G.commit})`), el("div", { class: "scroll" }, diff),
+      card(el("h3", { style: "margin-top:0" }, `3. 기준 지식 변경 (커밋 ${G.commit})`), el("details", {}, el("summary", {}, "바뀐 줄 보기 (diff)"), el("div", { class: "scroll" }, diff)),
         el("p", { class: "note" }, "승인한 후보 세 개가 기준 지식 파일에 들어갔습니다. 새 별칭 두 개는 시스템 정의에, 세 후보의 출처(문서와 후보 번호)는 출처 파일에 남습니다. 이미 있던 의존 관계에는 출처만 더해집니다. 반려한 후보는 들어가지 않습니다.")),
       el("p", { class: "meta" }, `기준 지식 변경 커밋 ${G.commit_date} (KST) · 기록 ${G.folder}`),
       el("p", { class: "meta" }, `후보를 뽑은 추출 실행 ${G.extraction_meta.date} · ${G.extraction_meta.models.join(", ")} · ${G.extraction_meta.prompt_version} · ${G.extraction_meta.split} 문서 · ${G.extraction_meta.repetitions}회 반복 가운데 ${G.extraction_meta.used_reps.join(", ")}의 후보 · ${G.extraction}`),
@@ -848,6 +881,30 @@ pre.patch .del { color: var(--critical); }
       byRunChart(DATA.final, "cost_usd", "usd"),
       metricTable(DATA.final, ["llm_calls", "input_tokens", "output_tokens", "cost_usd", "seconds"]), groupMeta(DATA.final),
       el("p", { class: "note" }, "비용은 결과 파일에 남긴 토큰 수와 실행 시점의 단가로 계산한 값입니다. 구성 B의 임베딩과 리랭크 비용은 들어 있지 않습니다.")));
+  })();
+
+  // ---- 구역 이동: 지금 보는 구역을 목차에 표시하고, 맨 위로 버튼을 둔다 ----
+  (function navigation() {
+    const links = Array.from(document.querySelectorAll("nav.toc a"));
+    const byId = Object.fromEntries(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const sections = Array.from(document.querySelectorAll("main > section[id]"));
+    const top = el("button", { id: "totop", type: "button", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, "맨 위로");
+    document.body.append(top);
+    let shown = null;  // 목차를 마지막으로 옮긴 구역. 구역이 바뀔 때만 옮겨야 독자가 옆으로 민 목차가 되돌아가지 않는다
+    function update() {
+      let current = null;
+      for (const sec of sections) if (sec.getBoundingClientRect().top < 120) current = sec.id;
+      links.forEach((a) => a.classList.remove("active"));
+      if (current && byId[current]) {
+        byId[current].classList.add("active");
+        const nav = document.querySelector("nav.toc"), a = byId[current];  // 좁은 화면에서는 목차를 옆으로 밀어 지금 구역을 보이게 한다
+        if (current !== shown && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2;
+      }
+      shown = current;
+      top.style.display = window.scrollY > 600 ? "block" : "none";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
   })();
 })();
 
