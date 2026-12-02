@@ -135,7 +135,7 @@ def apply_tab(team: str, run_id: str | None) -> None:
     executor = gate.queries.get_action_policy(driver(), gate.KNOWLEDGE_ACTION)["executed_by"]["team_id"]
     by_id = {c["id"]: c for c in list_candidates(driver())}
     docs = documents()
-    st.info("반영은 지금 브랜치에 시드 변경을 커밋한다. M8 최종 실행 전까지 이 커밋은 main에 머지하지 않는다.")
+    st.info("반영은 지금 브랜치에 시드 변경을 커밋한다. 평가에 쓴 기준 지식과 정답 라벨이 흔들리지 않게 이 커밋은 main에 바로 머지하지 않는다.")
 
     st.subheader("1. 반영 요청")
     ready = [c for c in list_candidates(driver(), run_id=run_id, status="approved") if c["id"] not in busy]

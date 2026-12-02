@@ -1,0 +1,60 @@
+{
+  "scenario": "demo/scenarios/DEMO-s1-alias.yaml",
+  "config": "C",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "diagnosis-v7",
+  "source": "Langfuse 실행 기록에서 옮김 (2026-12-02 KST). 접수 단계(1.intake) 입력의 S1 줄과 출력",
+  "runs": [
+    {
+      "run": "반영 전 1",
+      "langfuse_trace_id": "c16984ae49dbeb83f0b9bf99585c3321",
+      "started_at_utc": "2026-12-02T13:37:15.931Z",
+      "prompt_symptom_S1": "- S1 결제 후 아이템 미지급 (유사 표현: 결제했는데 아이템이 안 들어옴, 캐시 차감됐는데 아이템 없음, 구매 아이템 미지급, 상점 구매가 안 돼요; 드러나는 시스템: SY12, SY13)",
+      "alias_in_prompt": false,
+      "intake_output": {
+        "symptom_id": "S1",
+        "scope": "some_users",
+        "system_ids": [
+          "SY12",
+          "SY13"
+        ],
+        "reason": "캐시 차감은 됐는데 구매 아이템이 지급되지 않은 결제 후 미지급 증상이며, 같은 증상 접수가 이 제보 1건뿐이므로 전체나 월드 단위가 아닌 일부 유저 범위로 판단한다."
+      },
+      "cost_usd": 0.00187
+    },
+    {
+      "run": "반영 전 2 (반영 실행 전)",
+      "langfuse_trace_id": "aee00db308588a9763d89bfbfcd7a2ea",
+      "started_at_utc": "2026-12-02T13:46:31.373Z",
+      "prompt_symptom_S1": "- S1 결제 후 아이템 미지급 (유사 표현: 결제했는데 아이템이 안 들어옴, 캐시 차감됐는데 아이템 없음, 구매 아이템 미지급, 상점 구매가 안 돼요; 드러나는 시스템: SY12, SY13)",
+      "alias_in_prompt": false,
+      "intake_output": {
+        "symptom_id": "S1",
+        "scope": "some_users",
+        "system_ids": [
+          "SY12",
+          "SY13"
+        ],
+        "reason": "캐시 차감 후 아이템 미지급 증상으로 S1에 해당하며, 캐시 상점과 우편함이 드러난 시스템이다. 같은 증상 접수가 이 제보 1건뿐이므로 특정 월드 전체나 전체 서비스가 아니라 일부 유저 범위로 본다."
+      },
+      "cost_usd": 0.00192
+    },
+    {
+      "run": "반영 후",
+      "langfuse_trace_id": "86f1389bac0669bb6983e48c3c4f7760",
+      "started_at_utc": "2026-12-02T13:57:14.608Z",
+      "prompt_symptom_S1": "- S1 결제 후 아이템 미지급 (유사 표현: 결제했는데 아이템이 안 들어옴, 캐시 차감됐는데 아이템 없음, 구매 아이템 미지급, 상점 구매가 안 돼요, 결제는 됐는데 아이템이 안 왔다; 드러나는 시스템: SY12, SY13)",
+      "alias_in_prompt": true,
+      "intake_output": {
+        "symptom_id": "S1",
+        "scope": "some_users",
+        "system_ids": [
+          "SY12",
+          "SY13"
+        ],
+        "reason": "결제 후 캐시는 차감됐지만 아이템이 지급되지 않은 S1 유형이며 캐시 상점과 우편함이 관련 시스템이다. 같은 증상 접수가 이 1건뿐이므로 특정 월드 전체나 전체 서비스 장애가 아니라 일부 유저 사례로 본다."
+      },
+      "cost_usd": 0.00185
+    }
+  ]
+}

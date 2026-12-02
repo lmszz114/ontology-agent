@@ -1,0 +1,100 @@
+commit 333ed5d15b574a618d97296d04001d90227a5ad7
+Author: lmszz114 (실행한 사람의 로컬 git 설정, 메일 주소는 지웠다)
+Date:   Wed Dec 2 22:56:27 2026 +0900
+
+    지식 반영 A17: 후보 9개 (AR-587acc6854a8)
+    
+    승인: TM03, TM05, TM06 / 실행: TM05
+    반영: 2026-12-01-g3-extract-dev-r1:CH-01:001, 2026-12-01-g3-extract-dev-r1:CH-01:002, 2026-12-01-g3-extract-dev-r1:CH-01:003, 2026-12-01-g3-extract-dev-r1:CH-01:004, 2026-12-01-g3-extract-dev-r1:CH-01:005, 2026-12-01-g3-extract-dev-r1:CH-01:006, 2026-12-01-g3-extract-dev-r1:CH-01:007, 2026-12-01-g3-extract-dev-r1:CH-01:008, 2026-12-01-g3-extract-dev-r1:CH-01:009
+
+diff --git a/ontology/seed/causes.yaml b/ontology/seed/causes.yaml
+index a8a5107..0d481a8 100644
+--- a/ontology/seed/causes.yaml
++++ b/ontology/seed/causes.yaml
+@@ -29,7 +29,8 @@ causes:
+       - {procedure: P10}
+   - id: C02
+     name: 우편함 지급 누락
+-    aliases: []
++    aliases:
++      - 메일함 지급 누락
+     located_in: {system: SY13, scope: logic}
+     checked_by:
+       - {check: E01, when: {approval: present}, expect: 결제 승인 기록이 있다}
+diff --git a/ontology/seed/provenance.yaml b/ontology/seed/provenance.yaml
+index 0285972..8cf66e3 100644
+--- a/ontology/seed/provenance.yaml
++++ b/ontology/seed/provenance.yaml
+@@ -6,4 +6,58 @@
+ # 이미 있던 관계에 출처만 더한 것은 manual), docs(근거 문서 id), candidates(반영한 후보 id).
+ # 별칭(ALIAS)은 노드 속성이라 그래프의 관계 출처에는 들어가지 않고 이 파일에만 남는다.
+ # 비어 있으면 시드 해시에 들어가지 않는다. 그래서 이 파일을 더해도 이전 실행 결과를 그대로 채점할 수 있다.
+-provenance: []
++provenance:
++  - rel: OBSERVED_IN
++    start: S1
++    end: SY12
++    source: manual
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:001]
++  - rel: MAY_BE_CAUSED_BY
++    start: S1
++    end: C02
++    source: manual
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:002]
++  - rel: LOCATED_IN
++    start: C02
++    end: SY13
++    source: manual
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:003]
++  - rel: CHECKED_BY
++    start: C02
++    end: E01
++    source: manual
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:004]
++  - rel: CHECKED_BY
++    start: C02
++    end: E02
++    source: manual
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:005]
++  - rel: DEPENDS_ON
++    start: SY12
++    end: SY13
++    source: manual
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:006]
++  - rel: ALIAS
++    start: S1
++    end: 결제는 됐는데 아이템이 안 왔다
++    source: extracted
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:007]
++  - rel: ALIAS
++    start: C02
++    end: 메일함 지급 누락
++    source: extracted
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:008]
++  - rel: ALIAS
++    start: SY13
++    end: 메일함
++    source: manual
++    docs: [CH-01]
++    candidates: [2026-12-01-g3-extract-dev-r1:CH-01:009]
+diff --git a/ontology/seed/symptoms.yaml b/ontology/seed/symptoms.yaml
+index 69a1ee8..93df588 100644
+--- a/ontology/seed/symptoms.yaml
++++ b/ontology/seed/symptoms.yaml
+@@ -5,7 +5,7 @@
+ symptoms:
+   - id: S1
+     name: 결제 후 아이템 미지급
+-    aliases: [결제했는데 아이템이 안 들어옴, 캐시 차감됐는데 아이템 없음, 구매 아이템 미지급, 상점 구매가 안 돼요]
++    aliases: [결제했는데 아이템이 안 들어옴, 캐시 차감됐는데 아이템 없음, 구매 아이템 미지급, 상점 구매가 안 돼요, 결제는 됐는데 아이템이 안 왔다]
+     core_function: true
+     observed_in: [SY12, SY13]
+     causes:

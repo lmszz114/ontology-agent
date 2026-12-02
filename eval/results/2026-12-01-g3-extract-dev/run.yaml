@@ -1,0 +1,35 @@
+org: org-a
+split: dev
+prompt_version: extraction-v1
+git_commit: 54c471b1a6b991e1ef1fbb2d16189b681b47797a
+git_dirty: false
+seed_hash: 7d356fcaf58412ff42d1a716bfc7abd1dcc4dde0a5d18635d280b16a46b18d13
+plan_hash: 61fda18f65883ab001466ca6bc84006af6db3d25b672cc8cca3f3d890df32e19
+models:
+  extraction: claude-haiku-5-5
+  normalization: claude-haiku-5-5
+package:
+  id: org-a
+  version: 1
+model_preset: null
+started_at: '2026-12-02T22:37:54+09:00'
+reps: 1
+documents:
+- CH-01
+prices:
+  checked: '2026-11-30'
+  source: https://platform.claude.com/docs/en/about-claude/pricing
+  models:
+    claude-haiku-5-5:
+      input: 0.1
+      output: 0.5
+      cache_write_5m: 0.125
+      cache_write_1h: 0.2
+      cache_read: 0.01
+      long_prompt:
+        threshold: 100000
+        input: 0.5
+        output: 2.5
+        cache_write_5m: 0.625
+        cache_write_1h: 1.0
+        cache_read: 0.05
