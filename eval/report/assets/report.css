@@ -5,7 +5,8 @@
   --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11, 11, 11, 0.10);
   --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
   --good: #0aac23; --good-ink: #006c10; --critical: #dc3c3d; --warning: #fbb315;
-  --mark: #fff1c2; --mark-stale: #fde0e0; --chip: #f1f1f1;
+  --mark: #fff1c2; --mark-stale: #fde0e0; --chip: #f1f1f1; --zebra: #fafafa;
+  --hero-1: #0f172a; --hero-2: #1e3a8a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -13,7 +14,7 @@
     --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
     --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
     --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
-    --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626;
+    --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626; --zebra: #141414;
   }
 }
 :root[data-theme="dark"] {
@@ -21,35 +22,42 @@
   --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
   --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
   --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
-  --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626;
+  --good-ink: #53c556; --mark: #4a3d0c; --mark-stale: #4a1c1c; --chip: #262626; --zebra: #141414;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--page); color: var(--ink);
-  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 15px/1.65 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: break-word;  /* 한국어를 어절 단위로 끊는다. 글자 단위로 끊으면 단어가 반으로 갈린다 */
 }
-header.top { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
-header.top h1 { font-size: 26px; margin: 0 0 6px; line-height: 1.3; }
-header.top p { margin: 4px 0; color: var(--ink-2); max-width: 78ch; }
+header.top {
+  background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); color: #f8fafc;
+  padding: 40px max(16px, calc((100% - 1180px) / 2 + 16px)) 30px;
+}
+header.top h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; letter-spacing: -0.01em; }
+header.top p { margin: 6px 0; color: #cbd5e1; max-width: 880px; }
+header.top .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+header.top .chips span { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.18); }
 nav.toc {
   position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--border);
   padding: 8px 16px; overflow-x: auto; white-space: nowrap;
 }
 nav.toc .inner { max-width: 1180px; margin: 0 auto; }
-nav.toc a { color: var(--ink-2); text-decoration: none; margin-right: 14px; font-size: 14px; }
-nav.toc a:hover { color: var(--ink); text-decoration: underline; }
+nav.toc a { color: var(--ink-2); text-decoration: none; margin-right: 16px; font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav.toc a:hover { color: var(--ink); }
+nav.toc a.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--series-1); }
 main { max-width: 1180px; margin: 0 auto; padding: 0 16px 60px; }
-section { margin-top: 36px; scroll-margin-top: 48px; }
-section > h2 { font-size: 20px; margin: 0 0 4px; }
-section > .lead { color: var(--ink-2); margin: 0 0 14px; max-width: 78ch; }
+section { margin-top: 48px; scroll-margin-top: 56px; }
+section > h2 { font-size: 22px; margin: 0 0 6px; padding-left: 12px; border-left: 4px solid var(--series-1); line-height: 1.35; }
+section > .lead { color: var(--ink-2); margin: 0 0 16px; max-width: 880px; }
 h3 { font-size: 16px; margin: 22px 0 6px; }
-p, li { max-width: 78ch; }
+p, li { max-width: 880px; }
 ul { padding-left: 20px; margin: 6px 0; }
 a { color: var(--series-1); }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--chip); padding: 1px 4px; border-radius: 3px; }
 
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
 .meta { color: var(--ink-2); font-size: 13px; margin: 4px 0 0; }
 .note { color: var(--ink-2); font-size: 14px; }
 
@@ -65,6 +73,8 @@ th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td .sd { color: var(--ink-2); font-size: 12px; }
 tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+td.best { font-weight: 700; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 8px 0 12px; }
 .controls label { font-size: 13px; color: var(--ink-2); }
@@ -120,3 +130,19 @@ button.pick { font-size: 13px; padding: 2px 7px; white-space: nowrap; }
 pre.patch { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0; white-space: pre; }
 pre.patch .add { color: var(--good-ink); }
 pre.patch .del { color: var(--critical); }
+
+/* 첫 화면 핵심 수치: 구성마다 한 줄 (색, 이름, 값, 막대) */
+.kpi .k { color: var(--ink-2); font-size: 13px; margin-bottom: 8px; }
+.kpi .row { display: grid; grid-template-columns: 64px 1fr 72px; align-items: center; gap: 8px; margin: 5px 0; font-size: 14px; }
+.kpi .row .name i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.kpi .row .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .bar { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+.kpi .bar b { display: block; height: 100%; border-radius: 4px; }
+.kpi .d { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+#totop {
+  position: fixed; right: 18px; bottom: 18px; z-index: 6; border-radius: 999px; padding: 8px 12px; font-size: 13px;
+  background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: none;
+}
+
+/* 카드와 표 안의 글은 그 칸의 폭을 다 쓴다. 본문 폭 제한을 카드 안에도 걸면 오른쪽이 비고 줄이 일찍 넘어간다 */
+.card p, .card li, td p, td li { max-width: none; }

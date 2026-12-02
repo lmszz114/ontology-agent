@@ -1,11 +1,27 @@
 # 온톨로지 장애 진단 에이전트
 
+[![CI](https://github.com/lmszz114/ontology-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lmszz114/ontology-agent/actions/workflows/ci.yml)
+[![회귀 테스트](https://github.com/lmszz114/ontology-agent/actions/workflows/regression.yml/badge.svg)](https://github.com/lmszz114/ontology-agent/actions/workflows/regression.yml)
+[![평가 리포트](https://img.shields.io/badge/%ED%8F%89%EA%B0%80_%EB%A6%AC%ED%8F%AC%ED%8A%B8-%EC%97%B4%EA%B8%B0-1e3a8a)](https://lmszz114.github.io/ontology-agent/report/)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+![Claude API](https://img.shields.io/badge/Claude_API-D97757?logo=anthropic&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-4581C3?logo=neo4j&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-000000?logo=modelcontextprotocol&logoColor=white)
+![Langfuse](https://img.shields.io/badge/Langfuse-0A0A0A)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
 라이브 운영 경험을 바탕으로 MMORPG 운영 조직을 가정하고, 조직과 시스템과 절차를 온톨로지로 설계해 장애 제보의 원인과 담당 팀을 찾는 에이전트를 만들었습니다. 같은 지식을 통째로 넣는 방식, 문서 검색(RAG), 온톨로지를 같은 조건에서 비교했습니다.
 
 조직, 시스템, 절차, 시나리오, 문서는 모두 가상이며 가정한 값입니다. 실제 운영 자료로 검증한 결과가 아닙니다.
 
 - 평가 리포트: https://lmszz114.github.io/ontology-agent/report/
 - 설계 문서: [docs/](docs/README.md)
+
+**목차** · [시연 영상](#시연-영상) · [핵심 결과](#핵심-결과) · [구조](#구조) · [실제로 동작하는 것과 시뮬레이션인 것](#실제로-동작하는-것과-시뮬레이션인-것) · [빠른 실행](#빠른-실행) · [평가 재현](#평가-재현) · [저장소 구조](#저장소-구조) · [실동작 점검표](#실동작-점검표) · [한계](#한계) · [사용한 AI와 오픈소스](#사용한-ai와-오픈소스) · [설계 문서](#설계-문서) · [라이선스](#라이선스)
 
 ## 시연 영상
 
@@ -43,7 +59,7 @@ JSM 티켓 접수, 진단, 슬랙 승인과 반려, JSM 댓글, 지식 검수와
 - 표는 가상 회사 A의 test 시나리오 32개의 결과입니다. test 세트의 나머지 3개는 조직 설정만 바꾼 가상 회사 B의 시나리오이고 결과는 리포트에 따로 있습니다.
 - 구성 C는 다른 세 구성보다 앞선 커밋에서 돌았습니다. 그 사이의 변경은 C-ext가 test 문서의 추출 결과를 읽게 한 것으로 C의 동작은 바꾸지 않지만, 엄밀히 같은 코드에서 돌린 비교는 아닙니다.
 - 문서 검색(B)은 원인과 담당 팀은 대체로 맞혔지만 절차와 승인 요청에서 많이 틀렸습니다. 고위험 조치를 자동 실행으로 요청한 경우는 승인 게이트가 막았고, 승인 없이 실행된 고위험 조치는 모든 구성에서 없었습니다.
-- 검수하지 않은 추출 지식(C-ext)으로 진단하면 정확도가 크게 떨어졌습니다. 사람이 검수해 반영한 지식으로 진단한 결과는 재지 않았습니다.
+- 검수하지 않은 추출 지식(C-ext)으로 진단하면 정확도가 크게 떨어졌습니다. 사람이 검수해 반영한 지식이 다음 진단에 쓰이는 것은 데모 제보 하나로 확인했지만, 그 지식으로 평가 세트를 다시 돌려 정확도를 재지는 않았습니다.
 - 정답 라벨과 기준 지식을 같은 사람이 만들었기 때문에 사람이 만든 그래프를 쓰는 C에 유리한 조건입니다. 규모가 작아 구성 사이의 작은 차이는 우연일 수 있습니다.
 
 이 표는 `uv run python -m eval.report.readme`가 결과 파일에서 만들어 넣습니다. 구성별 답 비교, 반복 사이의 편차, 실패 사례, 추출과 검색 품질, 제거 실험, 모델별 비용은 [평가 리포트](https://lmszz114.github.io/ontology-agent/report/)에 있습니다.
@@ -141,6 +157,9 @@ uv run pytest
 
 여기까지는 API 키 없이 돕니다. 테스트는 테스트용 Neo4j(7688 포트)를 쓰고, Neo4j가 떠 있지 않으면 통합 테스트를 건너뜁니다.
 
+<details>
+<summary>테스트를 돌려 본 환경 (리눅스, 윈도우)</summary>
+
 위 순서로 테스트를 돌려 본 환경입니다 (2026-12-01 KST).
 
 | 환경 | 기준 커밋 | 결과 |
@@ -153,6 +172,8 @@ uv run pytest
 윈도우에서 건너뛴 8개는 결과 폴더에 심은 심볼릭 링크를 따라가지 않는지 보는 테스트입니다. 윈도우는 관리자 권한이나 개발자 모드가 없으면 링크를 만들지 못해서 건너뜁니다. 맥에서는 돌려 보지 않았습니다.
 
 시드, 시나리오, 정답 라벨은 파일 바이트의 해시로 바뀌지 않았는지 확인합니다. 그래서 저장소는 `.gitattributes`로 모든 텍스트 파일을 LF 줄바꿈으로 받게 해 두었습니다. 이 설정이 생기기 전에 윈도우에서 CRLF로 받아 둔 저장소라면 새로 클론해야 해시 확인을 통과합니다.
+
+</details>
 
 에이전트를 돌리려면 환경 변수가 필요합니다. 값은 저장소에 적지 않습니다.
 
@@ -266,3 +287,7 @@ uv run python -m eval.report
 | [온톨로지 스키마와 판단 규칙](docs/02-ontology.md) | 노드와 관계, 판단 규칙, 증상과 원인, 조치와 승인 |
 | [시나리오와 평가 설계](docs/03-evaluation-design.md) | 질문, 비교 구성, 시나리오와 문서, 지표, 점검 기준, 한계 |
 | [에이전트 아키텍처](docs/04-architecture.md) | 설계 원칙, 기술 스택, 공통 기반, 처리 단계, 저장소 구조 |
+
+## 라이선스
+
+[MIT](LICENSE). 코드와 문서에 나오는 조직, 시스템, 절차, 시나리오, 문서는 모두 가상입니다.
