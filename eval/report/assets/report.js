@@ -589,6 +589,7 @@
     const sections = Array.from(document.querySelectorAll("main > section[id]"));
     const top = el("button", { id: "totop", type: "button", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, "맨 위로");
     document.body.append(top);
+    let shown = null;  // 목차를 마지막으로 옮긴 구역. 구역이 바뀔 때만 옮겨야 독자가 옆으로 민 목차가 되돌아가지 않는다
     function update() {
       let current = null;
       for (const sec of sections) if (sec.getBoundingClientRect().top < 120) current = sec.id;
@@ -596,8 +597,9 @@
       if (current && byId[current]) {
         byId[current].classList.add("active");
         const nav = document.querySelector("nav.toc"), a = byId[current];  // 좁은 화면에서는 목차를 옆으로 밀어 지금 구역을 보이게 한다
-        if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2;
+        if (current !== shown && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2;
       }
+      shown = current;
       top.style.display = window.scrollY > 600 ? "block" : "none";
     }
     window.addEventListener("scroll", update, { passive: true });
